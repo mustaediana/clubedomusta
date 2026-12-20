@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Equipe · Clube do Musta</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#141310">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+main{padding:22px 0 60px}.v{display:none}.v.on{display:block}
+.list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.list li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;background:var(--card);flex-wrap:wrap}
+.nm{font-weight:700;font-size:18px}.badge{display:inline-block;background:var(--y);color:var(--k);font-weight:700;border-radius:999px;padding:2px 10px;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:10px 0 20px}
+.kpi{border-radius:16px;padding:14px 16px;background:var(--card);border:2px solid var(--line)}.kpi.hl{background:var(--y);border-color:var(--y)}
+.kpi .big{font-size:42px}
+h2{font-size:32px;margin:6px 0 10px}
+nav.top a.on{color:var(--y)}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><b>MUSTA · Equipe</b>
+  <a href="#mesa" data-v="mesa">Na mesa</a><a href="#reservas" data-v="reservas">Reservas</a><a href="#painel" data-v="painel">Painel</a><a href="#membros" data-v="membros">Membros</a><a href="#ajustes" data-v="ajustes">Ajustes</a><a href="#" id="sair">Sair</a>
+</div></nav>
+<main class="wrap">
+<form id="flogin" class="card v" style="max-width:420px">
+  <h2>Entrar</h2>
+  <label for="l_mail">E-mail</label><input id="l_mail" type="email" autocomplete="username" required>
+  <label for="l_pw">Senha</label><input id="l_pw" type="password" autocomplete="current-password" required>
+  <button style="width:100%;margin-top:14px">Entrar</button><div id="lmsg" class="msg bad"></div>
+</form>
+
+<div id="v-mesa" class="v">
+  <h2>Achar o cliente</h2>
+  <input id="busca" type="search" placeholder="Nome ou WhatsApp" autocomplete="off">
+  <ul id="achados" class="list"></ul>
+  <form id="fnovo" class="card" style="margin-top:22px">
+    <h2>Cadastrar na mesa</h2>
+    <label for="n_nome">Nome</label><input id="n_nome" required autocomplete="off">
+    <label for="n_zap">WhatsApp com DDD</label><input id="n_zap" inputmode="tel" required autocomplete="off">
+    <label>Aniversário</label><div class="two"><select id="n_dia" required></select><select id="n_mes" required></select></div>
+    <label class="ck" style="margin-top:12px"><input type="checkbox" id="n_ok" required> Cliente aceita receber avisos no WhatsApp</label>
+    <label class="ck"><input type="checkbox" id="n_vis" checked> Contar a visita de hoje</label>
+    <button class="y" style="margin-top:12px">Cadastrar</button><div id="nmsg" class="msg"></div>
+  </form>
+</div>
+
+<div id="v-reservas" class="v">
+  <h2>Reservas</h2>
+  <div class="row"><input id="rd" type="date" style="width:auto"><span id="rres" class="sm"></span></div>
+  <ul id="rlista" class="list"></ul>
+</div>
+
+<div id="v-painel" class="v">
+  <h2>Como está o Clube</h2>
+  <div class="kpis" id="kpis"></div>
+  <div class="card" style="margin-bottom:14px"><h2 id="toptit">Top 3 do mês</h2><p class="sm" style="margin:0">Ganham o box no fim do mês. Peça o endereço só para eles.</p><ul id="top3" class="list"></ul></div>
+  <div class="grid2">
+    <div class="card"><h2>Aniversariantes da semana</h2><ul id="aniv" class="list"></ul></div>
+    <div class="card"><h2>Visitas por dia</h2><div id="barras"></div></div>
+  </div>
+</div>
+
+<div id="v-membros" class="v">
+  <h2>Membros</h2>
+  <div class="row"><input id="fbusca" type="search" placeholder="Filtrar" style="flex:1"><select id="ford" style="width:auto"><option value="v">Mais visitas</option><option value="r">Mais recentes</option><option value="n">Nome</option><option value="s">Sumidos (30+ dias)</option></select></div>
+  <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Nome</th><th>WhatsApp</th><th>Aniversário</th><th>Visitas</th><th>Última</th><th>Desde</th><th>Endereço</th></tr></thead><tbody id="tb"></tbody></table></div>
+</div>
+
+<form id="v-ajustes" class="v card" style="max-width:560px">
+  <h2>Ajustes</h2>
+  <label for="a_lug">Lugares no salão</label><input id="a_lug" type="number" min="0">
+  <label for="a_pct">% do salão para reserva</label><input id="a_pct" type="number" min="0" max="100">
+  <div class="two"><div><label for="a_ini">Reservas a partir de</label><input id="a_ini" type="time"></div><div><label for="a_lim">Reservas até</label><input id="a_lim" type="time"></div></div>
+  <label for="a_cada">Prêmio a cada quantas visitas</label><input id="a_cada" type="number" min="0">
+  <label for="a_pre">Qual é o prêmio</label><input id="a_pre">
+  <label for="a_aniv">Presente de aniversário</label><input id="a_aniv">
+  <button class="y" style="margin-top:14px">Salvar</button><div id="amsg" class="msg"></div>
+</form>
+</main>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+{
+const C=window.MUSTA||{},$=i=>document.getElementById(i);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0'),dig=s=>String(s||'').replace(/\D/g,'');
+const hoje=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const addD=(s,n)=>{const[a,m,d]=s.split('-').map(Number);return hoje(new Date(a,m-1,d+n))};
+const br=s=>s?s.split('-').reverse().join('/'):'';
+const fone=s=>{const d=dig(s);return d.length===11?`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`:d.length===10?`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`:d};
+const MES=['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+$('n_dia').innerHTML='<option value="">Dia</option>'+Array.from({length:31},(_,i)=>`<option>${pad(i+1)}</option>`).join('');
+$('n_mes').innerHTML='<option value="">Mês</option>'+MES.map((m,i)=>`<option value="${pad(i+1)}">${m}</option>`).join('');
+if(!C.SUPABASE_URL){document.querySelector('main').innerHTML='<p class="msg bad">Sistema ainda não ligado ao banco de dados.</p>';throw new Error('sem config')}
+const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);
+let M=[],V=[],CFG={},logado=false;
+
+const VIEWS=['mesa','reservas','painel','membros','ajustes'];
+function rota(){document.querySelectorAll('.v').forEach(e=>e.classList.remove('on'));
+  if(!logado){$('flogin').classList.add('on');return}
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'mesa';$('v-'+v).classList.add('on');
+  document.querySelectorAll('nav.top a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='reservas')carregaReservas()}
+addEventListener('hashchange',rota);
+
+$('flogin').addEventListener('submit',async e=>{e.preventDefault();$('lmsg').textContent='';
+  const{error}=await sb.auth.signInWithPassword({email:$('l_mail').value,password:$('l_pw').value});
+  if(error)$('lmsg').textContent='E-mail ou senha não conferem.'});
+$('sair').addEventListener('click',async e=>{e.preventDefault();await sb.auth.signOut()});
+sb.auth.onAuthStateChange((_,s)=>{logado=!!s;rota();if(logado)carregar()});
+
+async function carregar(){
+  const[m,v,c]=await Promise.all([sb.from('membros').select('*'),sb.from('visitas').select('membro,data'),sb.from('config').select('*').eq('id',1).maybeSingle()]);
+  if(m.error){$('lmsg').textContent='Este e-mail não está na equipe.';await sb.auth.signOut();return}
+  M=m.data||[];V=v.data||[];CFG=c.data||{};preencheCfg();tudo()}
+// atualiza sozinho a cada minuto
+setInterval(()=>{if(logado&&!document.activeElement?.closest('form'))carregar()},60000);
+
+const resumo=m=>{const vs=V.filter(v=>v.membro===m.id).map(v=>v.data).sort();return{n:vs.length,ult:vs.at(-1)||'',hojeJa:vs.includes(hoje())}};
+const premio=n=>{const k=+CFG.premio_cada;return k>0&&n>0&&n%k===0};
+
+function linha(m){const r=resumo(m),k=+CFG.premio_cada;
+  return `<li><div><div class="nm">${esc(m.nome)} ${premio(r.n)?`<span class="badge">Ganhou ${esc(CFG.premio||'o prêmio')}</span>`:''}</div>
+  <div class="sm">${esc(fone(m.zap))} · ${r.n} visita${r.n===1?'':'s'}${r.ult?' · última '+br(r.ult):''}${k>0?` · faltam ${k-(r.n%k)} p/ prêmio`:''}</div></div>
+  ${r.hojeJa?`<div class="row"><span class="badge" style="background:var(--ok);color:#fff">Visita de hoje marcada</span><button class="ghost" data-desf="${esc(m.id)}">Desfazer</button></div>`:`<button class="y" data-vis="${esc(m.id)}">+ Visita hoje</button>`}</li>`}
+function mesa(){const q=$('busca').value.trim().toLowerCase(),qd=dig(q);
+  if(!q){$('achados').innerHTML='';return}
+  const r=M.filter(m=>m.nome.toLowerCase().includes(q)||(qd.length>=3&&m.zap.includes(qd))).slice(0,12);
+  $('achados').innerHTML=r.length?r.map(linha).join(''):'<li class="sm">Não achei. Cadastre abaixo.</li>'}
+$('busca').addEventListener('input',mesa);
+
+function painel(){const h=hoje(),s7=addD(h,-6),s30=addD(h,-29),tot=M.length,volt=M.filter(m=>resumo(m).n>=2).length;
+  const k=[['Membros',tot,1],['Novos em 7 dias',M.filter(m=>(m.criado_em||'').slice(0,10)>=s7).length],['Visitas em 7 dias',V.filter(v=>v.data>=s7).length],['Visitas em 30 dias',V.filter(v=>v.data>=s30).length],['Voltaram (2+)',(tot?Math.round(volt/tot*100):0)+'%',0,`${volt} de ${tot}`]];
+  $('kpis').innerHTML=k.map(([l,v,hl,s])=>`<div class="kpi${hl?' hl':''}"><div class="big">${esc(v)}</div><div>${esc(l)}</div>${s?`<div class="sm">${esc(s)}</div>`:''}</div>`).join('');
+  const mes=h.slice(0,7);$('toptit').textContent=`Top 3 de ${MES[+mes.slice(5)-1]}/${mes.slice(0,4)}`;
+  if(!document.activeElement?.closest('#top3')){const cnt={};V.filter(v=>v.data.startsWith(mes)).forEach(v=>cnt[v.membro]=(cnt[v.membro]||0)+1);
+    const rk=M.map(m=>({m,c:cnt[m.id]||0})).filter(x=>x.c).sort((a,b)=>b.c-a.c||a.m.nome.localeCompare(b.m.nome)),top=rk.slice(0,3),emp=top.length===3&&rk[3]?.c===top[2].c;
+    $('top3').innerHTML=top.length?top.map((x,i)=>`<li><div style="flex:1 1 240px"><div class="nm"><span class="badge">${i+1}º</span> ${esc(x.m.nome)}</div><div class="sm">${x.c} visitas no mês · ${esc(fone(x.m.zap))}</div>${x.m.endereco?`<div>${esc(x.m.endereco)}</div>`:`<div class="row" style="margin-top:6px"><input id="end_${esc(x.m.id)}" placeholder="Endereço para o box" style="flex:1 1 180px"><button class="y" data-end="${esc(x.m.id)}">Salvar</button></div>`}</div></li>`).join('')+(emp?'<li class="sm">Empate no 3º lugar: decidam quem leva.</li>':''):'<li class="sm">Ninguém visitou este mês ainda.</li>'}
+  const sem=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return pad(d.getMonth()+1)+'-'+pad(d.getDate())});
+  const an=M.filter(m=>sem.includes(m.aniv)).sort((a,b)=>sem.indexOf(a.aniv)-sem.indexOf(b.aniv));
+  $('aniv').innerHTML=an.length?an.map(m=>{const t=encodeURIComponent(`Oi, ${m.nome.split(' ')[0]}! Feliz aniversário do Clube do Musta!${CFG.cortesia_aniv?' Seu presente: '+CFG.cortesia_aniv+'.':''} Vem comemorar com a gente!`);
+    return `<li><div><div class="nm">${esc(m.nome)}</div><div class="sm">${m.aniv.slice(3)}/${m.aniv.slice(0,2)} · ${esc(fone(m.zap))}</div></div><a class="btn y" href="https://wa.me/55${esc(m.zap)}?text=${t}" target="_blank" rel="noopener">Mandar parabéns</a></li>`}).join(''):'<li class="sm">Nenhum nesta semana.</li>';
+  const dias=Array.from({length:14},(_,i)=>addD(h,i-13)),c=dias.map(d=>V.filter(v=>v.data===d).length),mx=Math.max(1,...c);
+  $('barras').innerHTML=dias.map((d,i)=>`<div class="row" style="gap:8px;flex-wrap:nowrap;margin:3px 0"><span class="sm" style="width:46px;flex:none">${br(d).slice(0,5)}</span><div style="flex:1;background:var(--line);border-radius:6px;height:20px"><div style="width:${c[i]/mx*100}%;background:var(--y);height:100%;border-radius:6px"></div></div><b style="width:28px;text-align:right">${c[i]}</b></div>`).join('')}
+
+function membros(){const q=$('fbusca').value.trim().toLowerCase(),o=$('ford').value,s30=addD(hoje(),-30);
+  let r=M.map(m=>({m,...resumo(m)})).filter(x=>!q||x.m.nome.toLowerCase().includes(q)||(dig(q)&&x.m.zap.includes(dig(q))));
+  if(o==='s')r=r.filter(x=>x.ult&&x.ult<s30);
+  r.sort(o==='v'?(a,b)=>b.n-a.n:o==='r'?(a,b)=>(b.m.criado_em||'').localeCompare(a.m.criado_em||''):o==='s'?(a,b)=>a.ult.localeCompare(b.ult):(a,b)=>a.m.nome.localeCompare(b.m.nome));
+  $('tb').innerHTML=r.map(x=>`<tr><td>${esc(x.m.nome)}</td><td>${esc(fone(x.m.zap))}</td><td>${x.m.aniv?x.m.aniv.slice(3)+'/'+x.m.aniv.slice(0,2):''}</td><td>${x.n}</td><td>${br(x.ult)}</td><td>${br((x.m.criado_em||'').slice(0,10))}</td><td>${esc(x.m.endereco||'')}</td></tr>`).join('')||'<tr><td colspan="7" class="sm">Nenhum membro.</td></tr>'}
+$('fbusca').addEventListener('input',membros);$('ford').addEventListener('change',membros);
+function tudo(){mesa();painel();membros()}
+
+let ocup=false;
+document.addEventListener('click',async e=>{const b=e.target.closest('button[data-vis],button[data-desf],button[data-end],button[data-rst]');if(!b||ocup)return;e.preventDefault();ocup=true;b.disabled=true;let r;
+  if(b.dataset.vis)r=await sb.from('visitas').insert({membro:b.dataset.vis,data:hoje()});
+  else if(b.dataset.desf)r=await sb.from('visitas').delete().eq('membro',b.dataset.desf).eq('data',hoje());
+  else if(b.dataset.end){const v=$('end_'+b.dataset.end).value.trim();if(v)r=await sb.from('membros').update({endereco:v}).eq('id',b.dataset.end);b.blur()}
+  else if(b.dataset.rst){r=await sb.from('reservas').update({status:b.dataset.st}).eq('id',b.dataset.rst);ocup=false;await carregaReservas();return}
+  ocup=false;if(r?.error){b.disabled=false;alertar('Não salvou. Tente de novo.');return}await carregar()});
+function alertar(t){$('nmsg').className='msg bad';$('nmsg').textContent=t}
+
+$('fnovo').addEventListener('submit',async e=>{e.preventDefault();const m=$('nmsg');m.className='msg bad';
+  const zap=dig($('n_zap').value);if(zap.length<10||zap.length>11){m.textContent='WhatsApp: DDD + número.';return}
+  if(M.some(x=>x.zap===zap)){m.textContent='Esse WhatsApp já é do Clube.';$('busca').value=zap;mesa();return}
+  const{data,error}=await sb.from('membros').insert({nome:$('n_nome').value.trim(),zap,aniv:$('n_mes').value+'-'+$('n_dia').value,aceita_avisos:true,origem:'mesa'}).select('id').single();
+  if(error){m.textContent='Não salvou. Tente de novo.';return}
+  if($('n_vis').checked)await sb.from('visitas').insert({membro:data.id,data:hoje()});
+  m.className='msg ok';m.textContent='Cadastrado!';e.target.reset();$('n_vis').checked=true;carregar()});
+
+// Reservas
+$('rd').value=hoje();$('rd').addEventListener('change',carregaReservas);
+const ST={confirmada:'Confirmada',chegou:'Chegou',nao_veio:'Não veio',cancelada:'Cancelada'};
+async function carregaReservas(){const{data,error}=await sb.from('reservas').select('*').eq('data',$('rd').value).order('hora');if(error)return;
+  const ativas=data.filter(r=>r.status!=='cancelada'),pes=ativas.reduce((s,r)=>s+r.pessoas,0),lim=CFG.lugares_salao?Math.floor(CFG.lugares_salao*(CFG.pct_reserva||60)/100):null;
+  $('rres').textContent=`${ativas.length} reserva(s) · ${pes} pessoas${lim!=null?` de ${lim} lugares para reserva`:''}`;
+  $('rlista').innerHTML=data.length?data.map(r=>`<li><div><div class="nm">${esc(r.hora.slice(0,5))} · ${esc(r.nome)} · ${r.pessoas} pessoa${r.pessoas>1?'s':''}</div><div class="sm">${esc(fone(r.zap))}${r.obs?' · '+esc(r.obs):''} · <b>${esc(ST[r.status]||r.status)}</b></div></div>
+    <div class="row">${['chegou','nao_veio','cancelada'].filter(s=>s!==r.status).map(s=>`<button class="ghost" data-rst="${r.id}" data-st="${s}">${ST[s]}</button>`).join('')}<a class="btn y" href="https://wa.me/55${esc(r.zap)}" target="_blank" rel="noopener">WhatsApp</a></div></li>`).join(''):'<li class="sm">Nenhuma reserva neste dia.</li>'}
+
+// Ajustes
+function preencheCfg(){if(document.activeElement?.closest('#v-ajustes'))return;$('a_lug').value=CFG.lugares_salao??'';$('a_pct').value=CFG.pct_reserva??60;$('a_ini').value=(CFG.hora_inicio||'17:00').slice(0,5);$('a_lim').value=(CFG.hora_limite||'19:30').slice(0,5);$('a_cada').value=CFG.premio_cada??'';$('a_pre').value=CFG.premio||'';$('a_aniv').value=CFG.cortesia_aniv||''}
+$('v-ajustes').addEventListener('submit',async e=>{e.preventDefault();const n=v=>v===''?null:+v;
+  const{error}=await sb.from('config').update({lugares_salao:n($('a_lug').value),pct_reserva:n($('a_pct').value)??60,hora_inicio:$('a_ini').value||'17:00',hora_limite:$('a_lim').value||'19:30',premio_cada:n($('a_cada').value),premio:$('a_pre').value.trim()||null,cortesia_aniv:$('a_aniv').value.trim()||null}).eq('id',1);
+  $('amsg').className='msg '+(error?'bad':'ok');$('amsg').textContent=error?'Não salvou.':'Salvo.';if(!error)carregar()});
+rota();
+}
+</script>
+</body>
+</html>

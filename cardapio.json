@@ -1,0 +1,351 @@
+{
+"rascunho": true,
+"origem": "Stimilus Gestão 20/12/2026 (lista parcial)",
+"itens": [
+{
+"cat": "Sucos, águas e refris",
+"nome": "Água Com Gas",
+"preco": 7.0
+},
+{
+"cat": "Sucos, águas e refris",
+"nome": "Água Sem Gas",
+"preco": 6.0
+},
+{
+"cat": "Sucos, águas e refris",
+"nome": "Água Tônica",
+"preco": 8.0
+},
+{
+"cat": "Drinks",
+"nome": "Aperol",
+"preco": 49.9
+},
+{
+"cat": "Drinks",
+"nome": "Caipirinha Morango",
+"preco": 32.0
+},
+{
+"cat": "Drinks",
+"nome": "Caipivodka Limão",
+"preco": 32.0
+},
+{
+"cat": "Drinks",
+"nome": "Caipivodka Maracujá",
+"preco": 32.0
+},
+{
+"cat": "Drinks",
+"nome": "Caipivodka Morango",
+"preco": 32.0
+},
+{
+"cat": "Drinks",
+"nome": "Camila Rocha",
+"preco": 42.0
+},
+{
+"cat": "Drinks",
+"nome": "Coquetel de maracujá com álcool",
+"preco": 42.9
+},
+{
+"cat": "Sucos, águas e refris",
+"nome": "Guaraná",
+"preco": 8.0
+},
+{
+"cat": "Sucos, águas e refris",
+"nome": "Guaraná Zero",
+"preco": 8.0
+},
+{
+"cat": "Cervejas",
+"nome": "Lata Beats Sense",
+"preco": 14.0
+},
+{
+"cat": "Cervejas",
+"nome": "Long Heineken Zero",
+"preco": 14.0
+},
+{
+"cat": "Cervejas",
+"nome": "Long Corona",
+"preco": 14.0
+},
+{
+"cat": "Cervejas",
+"nome": "Long Corona Zero",
+"preco": 14.0
+},
+{
+"cat": "Cervejas",
+"nome": "Long Heineken",
+"preco": 14.0
+},
+{
+"cat": "Cervejas",
+"nome": "Long Pure Gold",
+"preco": 14.0
+},
+{
+"cat": "Drinks",
+"nome": "Limoncello drink",
+"preco": 39.99
+},
+{
+"cat": "Drinks",
+"nome": "Mar Vermelho",
+"preco": 37.9
+},
+{
+"cat": "Drinks",
+"nome": "Margarita",
+"preco": 59.9
+},
+{
+"cat": "Drinks",
+"nome": "Mojito",
+"preco": 32.0
+},
+{
+"cat": "Sucos, águas e refris",
+"nome": "Suco Copo Polpa Manga",
+"preco": 10.0
+},
+{
+"cat": "Sucos, águas e refris",
+"nome": "Suco Copo Polpa Maracujá",
+"preco": 14.9
+},
+{
+"cat": "Sucos, águas e refris",
+"nome": "Suco copo laranja com acerola",
+"preco": 16.0
+},
+{
+"cat": "Sucos, águas e refris",
+"nome": "Suco copo laranja com morango",
+"preco": 18.9
+},
+{
+"cat": "Sucos, águas e refris",
+"nome": "Suco copo manga com maracujá",
+"preco": 18.9
+},
+{
+"cat": "Sucos, águas e refris",
+"nome": "Suco jarra laranja com acerola",
+"preco": 22.9
+},
+{
+"cat": "Sucos, águas e refris",
+"nome": "Suco jarra laranja com morango",
+"preco": 24.9
+},
+{
+"cat": "Drinks",
+"nome": "Summer green",
+"preco": 46.9
+},
+{
+"cat": "Drinks",
+"nome": "Taça Suave Galioto",
+"preco": 33.9
+},
+{
+"cat": "Drinks",
+"nome": "Tropicalia Sem Álcool",
+"preco": 32.9
+},
+{
+"cat": "Petiscos",
+"nome": "Aipim Com Parmesão",
+"preco": 36.9
+},
+{
+"cat": "Pratos",
+"nome": "Alcatra Com Crosta De Gorgonzola",
+"preco": 129.9
+},
+{
+"cat": "Pratos",
+"nome": "Arroz Sertanejo",
+"preco": 129.9
+},
+{
+"cat": "Petiscos",
+"nome": "Caldinho Feijão",
+"preco": 27.9
+},
+{
+"cat": "Petiscos",
+"nome": "Camaralho",
+"preco": 49.9
+},
+{
+"cat": "Pratos",
+"nome": "Camarão Elite",
+"preco": 269.9
+},
+{
+"cat": "Petiscos",
+"nome": "Camarão Maluco",
+"preco": 79.9
+},
+{
+"cat": "Pratos",
+"nome": "Camarão Aioli Vg",
+"preco": 139.9
+},
+{
+"cat": "Pratos",
+"nome": "Camarão À Portuguesa",
+"preco": 124.9
+},
+{
+"cat": "Pratos",
+"nome": "Carne Seca Especial Do Mou",
+"preco": 109.9
+},
+{
+"cat": "Pratos",
+"nome": "Carne de sol",
+"preco": 114.9
+},
+{
+"cat": "Fondue",
+"nome": "Combo fondue",
+"preco": 274.9
+},
+{
+"cat": "Petiscos",
+"nome": "Coxinha 3 und",
+"preco": 59.9
+},
+{
+"cat": "Sobremesas",
+"nome": "Fondue doce",
+"preco": 114.9
+},
+{
+"cat": "Fondue",
+"nome": "Fondue salgado",
+"preco": 169.99
+},
+{
+"cat": "Acompanhamentos",
+"nome": "Aligot",
+"preco": 37.9
+},
+{
+"cat": "Acompanhamentos",
+"nome": "Arroz",
+"preco": 14.9
+},
+{
+"cat": "Acompanhamentos",
+"nome": "Arroz Biro Biro",
+"preco": 39.9
+},
+{
+"cat": "Petiscos",
+"nome": "Gurjão De Peixe",
+"preco": 89.9
+},
+{
+"cat": "Pratos",
+"nome": "Kids com mignon empanado",
+"preco": 79.9
+},
+{
+"cat": "Pratos",
+"nome": "Kieber",
+"preco": 77.9
+},
+{
+"cat": "Petiscos",
+"nome": "Linguiça Artesanal Com Queijo",
+"preco": 64.9
+},
+{
+"cat": "Petiscos",
+"nome": "Mocotó Caldo",
+"preco": 36.9
+},
+{
+"cat": "Pratos",
+"nome": "Parmegiana Executiva Mignon",
+"preco": 99.9
+},
+{
+"cat": "Pratos",
+"nome": "Parmegiana File Mignon",
+"preco": 229.9
+},
+{
+"cat": "Pratos",
+"nome": "Parmegiana Frango",
+"preco": 179.9
+},
+{
+"cat": "Sobremesas",
+"nome": "Petit Gateau",
+"preco": 44.9
+},
+{
+"cat": "Pratos",
+"nome": "Picanha Com Aligot Do Musta",
+"preco": 289.9
+},
+{
+"cat": "Pratos",
+"nome": "Picanha Com Crosta De Alho",
+"preco": 139.9
+},
+{
+"cat": "Pratos",
+"nome": "Picanha Do Musta Premium",
+"preco": 249.9
+},
+{
+"cat": "Petiscos",
+"nome": "Porção Frios",
+"preco": 82.9
+},
+{
+"cat": "Acompanhamentos",
+"nome": "Salada de maionese",
+"preco": 17.9
+},
+{
+"cat": "Pratos",
+"nome": "Salada mignon",
+"preco": 89.9
+},
+{
+"cat": "Petiscos",
+"nome": "Torresmo Barriguinha",
+"preco": 39.9
+},
+{
+"cat": "Pratos",
+"nome": "Trio Da Felicidade",
+"preco": 218.9
+},
+{
+"cat": "Sobremesas",
+"nome": "Cheesecake",
+"preco": 149.9
+},
+{
+"cat": "Sobremesas",
+"nome": "Cheesecake (fatia)",
+"preco": 29.9
+}
+]
+}
