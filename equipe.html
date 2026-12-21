@@ -20,6 +20,10 @@ main{padding:22px 0 60px}.v{display:none}.v.on{display:block}
 h2{font-size:32px;margin:6px 0 10px}
 nav.top a.on{color:var(--y)}
 table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}.scroll{overflow-x:auto}
+#print{display:none}
+@media print{body>*:not(#printwrap){display:none!important}#printwrap{display:block!important}}
+#printwrap{display:none}.placa{width:48%;display:inline-block;margin:1%;border:3px solid #141310;border-radius:14px;padding:22px;text-align:center;page-break-inside:avoid;font-family:"Barlow Condensed",sans-serif}
+.placa .t{font-size:26px;font-weight:700}.placa .n{font-size:54px;font-weight:800;line-height:1}.placa .h{font-size:34px;font-weight:800}
 </style>
 </head>
 <body>
@@ -57,7 +61,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 
 <div id="v-reservas" class="v">
   <h2>Reservas</h2>
-  <div class="row"><input id="rd" type="date" style="width:auto"><span id="rres" class="sm"></span></div>
+  <div class="row"><input id="rd" type="date" style="width:auto"><span id="rres" class="sm"></span><button type="button" id="placas" class="y">Imprimir plaquinhas</button></div>
+  
   <ul id="rlista" class="list"></ul>
 </div>
 
@@ -182,11 +187,20 @@ $('fnovo').addEventListener('submit',async e=>{e.preventDefault();const m=$('nms
 // Reservas
 $('rd').value=hoje();$('rd').addEventListener('change',carregaReservas);
 const ST={confirmada:'Confirmada',chegou:'Chegou',nao_veio:'Não veio',cancelada:'Cancelada'};
-async function carregaReservas(){const{data,error}=await sb.from('reservas').select('*').eq('data',$('rd').value).order('hora');if(error)return;
-  const ativas=data.filter(r=>r.status!=='cancelada'),pes=ativas.reduce((s,r)=>s+r.pessoas,0),lim=CFG.lugares_salao?Math.floor(CFG.lugares_salao*(CFG.pct_reserva||60)/100):null;
-  $('rres').textContent=`${ativas.length} reserva(s) · ${pes} pessoas${lim!=null?` de ${lim} lugares para reserva`:''}`;
-  $('rlista').innerHTML=data.length?data.map(r=>`<li><div><div class="nm">${esc(r.hora.slice(0,5))} · ${esc(r.nome)} · ${r.pessoas} pessoa${r.pessoas>1?'s':''}</div><div class="sm">${esc(fone(r.zap))}${r.obs?' · '+esc(r.obs):''} · <b>${esc(ST[r.status]||r.status)}</b></div></div>
-    <div class="row">${['chegou','nao_veio','cancelada'].filter(s=>s!==r.status).map(s=>`<button class="ghost" data-rst="${r.id}" data-st="${s}">${ST[s]}</button>`).join('')}<a class="btn y" href="https://wa.me/55${esc(r.zap)}" target="_blank" rel="noopener">WhatsApp</a></div></li>`).join(''):'<li class="sm">Nenhuma reserva neste dia.</li>'}
+let RES=[];
+async function carregaReservas(){const{data,error}=await sb.from('reservas').select('*').eq('data',$('rd').value).order('hora');if(error)return;RES=data;
+  const ativas=data.filter(r=>r.status!=='cancelada'),pes=ativas.reduce((s,r)=>s+r.pessoas,0),lim=CFG.lugares_salao?Math.floor(CFG.lugares_salao*(CFG.pct_reserva||60)/100):null,conf=ativas.filter(r=>r.cliente_confirmou).length;
+  $('rres').textContent=`${ativas.length} reserva(s) · ${pes} pessoas${lim!=null?` de ${lim} lugares`:''} · ${conf} confirmada(s) pelo cliente`;
+  const[a,m,d]=$('rd').value.split('-');
+  $('rlista').innerHTML=data.length?data.map(r=>{const t=encodeURIComponent(`Oi, ${r.nome.split(' ')[0]}! Aqui é do Musta. Confirmando sua reserva para ${d}/${m} às ${r.hora.slice(0,5).replace(':','h')}, mesa para ${r.pessoas} pessoa${r.pessoas>1?'s':''}. A mesa fica guardada até 30 minutos depois do horário. Você confirma? Responda SIM, ou avise se não puder vir.`);
+    return `<li><div><div class="nm">${esc(r.hora.slice(0,5))} · ${esc(r.nome)} · ${r.pessoas} pessoa${r.pessoas>1?'s':''} ${r.cliente_confirmou?'<span class="badge" style="background:var(--ok);color:#fff">Cliente confirmou</span>':r.avisado?'<span class="badge">Aguardando resposta</span>':''}</div><div class="sm">${esc(fone(r.zap))}${r.obs?' · '+esc(r.obs):''} · <b>${esc(ST[r.status]||r.status)}</b></div></div>
+    <div class="row">${r.status==='confirmada'&&!r.cliente_confirmou?`<a class="btn y" data-avis="${r.id}" href="https://wa.me/55${esc(r.zap)}?text=${t}" target="_blank" rel="noopener">${r.avisado?'Mandar de novo':'Mandar confirmação'}</a><button class="ghost" data-conf="${r.id}">Cliente confirmou</button>`:''}${['chegou','nao_veio','cancelada'].filter(s=>s!==r.status).map(s=>`<button class="ghost" data-rst="${r.id}" data-st="${s}">${ST[s]}</button>`).join('')}</div></li>`}).join(''):'<li class="sm">Nenhuma reserva neste dia.</li>'}
+document.addEventListener('click',async e=>{const a=e.target.closest('a[data-avis]');if(a){await sb.from('reservas').update({avisado:true}).eq('id',a.dataset.avis);carregaReservas();return}
+  const b=e.target.closest('button[data-conf]');if(b){b.disabled=true;await sb.from('reservas').update({cliente_confirmou:true}).eq('id',b.dataset.conf);carregaReservas()}});
+$('placas').onclick=()=>{let w=document.getElementById('printwrap');if(!w){w=document.createElement('div');w.id='printwrap';document.body.append(w)}
+  const[a,m,d]=$('rd').value.split('-');
+  w.innerHTML=RES.filter(r=>r.status!=='cancelada').map(r=>`<div class="placa"><div class="t">RESERVADO</div><div class="n">${esc(r.nome.split(' ')[0])}</div><div class="h">${esc(r.hora.slice(0,5).replace(':','h'))} · ${r.pessoas} pessoas</div><div class="t">${d}/${m} · Musta</div></div>`).join('')||'<p>Nenhuma reserva.</p>';
+  window.print()};
 
 // Fila
 async function carregaFila(){if(!logado)return;const{data,error}=await sb.from('fila').select('*').eq('data',hoje()).in('status',['aguardando','chamado']).order('criado_em');if(error)return;
