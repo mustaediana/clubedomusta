@@ -110,13 +110,13 @@ addEventListener('hashchange',rota);
 
 $('flogin').addEventListener('submit',async e=>{e.preventDefault();$('lmsg').textContent='';
   const{error}=await sb.auth.signInWithPassword({email:$('l_mail').value,password:$('l_pw').value});
-  if(error)$('lmsg').textContent='E-mail ou senha não conferem.'});
+  if(error)$('lmsg').textContent=/confirm/i.test(error.message)?'Este e-mail ainda não foi confirmado no Supabase.':/invalid/i.test(error.message)?'E-mail ou senha não conferem.':'Erro: '+error.message});
 $('sair').addEventListener('click',async e=>{e.preventDefault();await sb.auth.signOut()});
 sb.auth.onAuthStateChange((_,s)=>{logado=!!s;rota();if(logado)carregar()});
 
 async function carregar(){
   const[m,v,c]=await Promise.all([sb.from('membros').select('*'),sb.from('visitas').select('membro,data'),sb.from('config').select('*').eq('id',1).maybeSingle()]);
-  if(m.error){$('lmsg').textContent='Este e-mail não está na equipe.';await sb.auth.signOut();return}
+  if(m.error){$('lmsg').textContent='Não consegui ler os dados: '+m.error.message;await sb.auth.signOut();return}
   M=m.data||[];V=v.data||[];CFG=c.data||{};preencheCfg();tudo()}
 // atualiza sozinho a cada minuto
 setInterval(()=>{if(logado&&!document.activeElement?.closest('form'))carregar()},60000);
