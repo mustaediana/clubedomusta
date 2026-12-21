@@ -9,7 +9,9 @@
      "cod": "126",
      "nome": "Croquete de Costela (12 un.)",
      "preco": 89.9,
-     "desc": "Nosso carro-chefe, criado pela chef Dona Tata. Sem massa, super crocante por fora e suculento por dentro. Acompanha molho especial."
+     "desc": "Nosso carro-chefe, criado pela chef Dona Tata. Sem massa, super crocante por fora e suculento por dentro. Acompanha molho especial.",
+     "foto": "img/croquete.jpg",
+     "top": true
     },
     {
      "cod": "137",
@@ -51,7 +53,9 @@
      "cod": "131",
      "nome": "Frango Crocante",
      "preco": 69.9,
-     "desc": "Tiras de peito de frango empanadas na panko. Acompanha molho tártaro especial."
+     "desc": "Tiras de peito de frango empanadas na panko. Acompanha molho tártaro especial.",
+     "foto": "img/frango-crocante.jpg",
+     "top": true
     },
     {
      "cod": "133",
@@ -63,7 +67,8 @@
      "cod": "135",
      "nome": "Carne Seca Especial do Musta",
      "preco": 109.9,
-     "desc": "Charque refogado no cream cheese, gratinado com muçarela. Acompanha torradas, aipim e banana-da-terra. Finalizado na mesa."
+     "desc": "Charque refogado no cream cheese, gratinado com muçarela. Acompanha torradas, aipim e banana-da-terra. Finalizado na mesa.",
+     "top": true
     },
     {
      "cod": "136",
@@ -71,7 +76,8 @@
      "desc": "Filé em cubos salteado na manteiga de garrafa com molho de gorgonzola. Acompanha torradas.",
      "preco": 179.9
     }
-   ]
+   ],
+   "capa": "img/croquete-cesta.jpg"
   },
   {
    "nome": "Comida de buteco",
@@ -93,7 +99,9 @@
      "cod": "140",
      "nome": "Torresmo Barriguinha",
      "preco": 39.9,
-     "desc": "Panceta saborosa e crocante, finalizada na mesa."
+     "desc": "Panceta saborosa e crocante, finalizada na mesa.",
+     "foto": "img/torresmo.jpg",
+     "top": true
     },
     {
      "cod": "143",
@@ -125,7 +133,8 @@
      "preco": 44.9,
      "desc": "Fígado em tiras salteado com jiló."
     }
-   ]
+   ],
+   "capa": "img/torresmo.jpg"
   },
   {
    "nome": "Pratos",
@@ -135,7 +144,8 @@
      "cod": "800",
      "nome": "Picanha com Aligot do Musta",
      "preco": 289.9,
-     "desc": "A estrela da casa. Picanha super macia, fritas e arroz biro-biro, com aligot servido na mesa."
+     "desc": "A estrela da casa. Picanha super macia, fritas e arroz biro-biro, com aligot servido na mesa.",
+     "top": true
     },
     {
      "cod": "",
@@ -189,7 +199,8 @@
      "preco": 269.9,
      "desc": "Creme de queijo com arroz e camarão, gratinado com muçarela. Acompanha batata chips."
     }
-   ]
+   ],
+   "capa": "img/gratinado-chips.jpg"
   },
   {
    "nome": "Vem chiando",
@@ -199,7 +210,9 @@
      "cod": "306",
      "nome": "Trio da Felicidade",
      "preco": 218.9,
-     "desc": "Picanha em tiras, queijo coalho e batata frita ou aipim. Acompanha goiabada caseira."
+     "desc": "Picanha em tiras, queijo coalho e batata frita ou aipim. Acompanha goiabada caseira.",
+     "foto": "img/chapa.jpg",
+     "top": true
     },
     {
      "cod": "2000",
@@ -225,7 +238,8 @@
      "preco": 159.9,
      "desc": "Baby beef, linguiça defumada, queijo coalho e pão de alho."
     }
-   ]
+   ],
+   "capa": "img/chapa.jpg"
   },
   {
    "nome": "Executivos e kids",
@@ -289,7 +303,9 @@
      "cod": "145",
      "nome": "Petit Gâteau",
      "preco": 44.9,
-     "desc": "Com sorvete de creme e morangos."
+     "desc": "Com sorvete de creme e morangos.",
+     "foto": "img/petit-gateau.jpg",
+     "top": true
     },
     {
      "cod": "146",
@@ -303,7 +319,8 @@
      "preco": 29.9,
      "desc": "Cremoso e docinho na medida."
     }
-   ]
+   ],
+   "capa": "img/petit-gateau.jpg"
   },
   {
    "nome": "Acompanhamentos",
@@ -401,7 +418,9 @@
      "cod": "801",
      "nome": "Do Lixo ao Luxo",
      "preco": 35.9,
-     "desc": "Grenadine, maracujá, laranja, Bacardi e espuma cítrica."
+     "desc": "Grenadine, maracujá, laranja, Bacardi e espuma cítrica.",
+     "foto": "img/do-lixo-ao-luxo.jpg",
+     "top": true
     },
     {
      "cod": "233",
@@ -409,7 +428,8 @@
      "preco": 32.9,
      "desc": "Maracujá, manga, laranja, leite condensado e chantilly."
     }
-   ]
+   ],
+   "capa": "img/do-lixo-ao-luxo.jpg"
   },
   {
    "nome": "Drinks",
@@ -467,7 +487,8 @@
     {
      "cod": "159",
      "nome": "Gin Tônica",
-     "preco": 35.9
+     "preco": 35.9,
+     "foto": "img/drink.jpg"
     },
     {
      "cod": "164",
@@ -508,7 +529,8 @@
       }
      ]
     }
-   ]
+   ],
+   "capa": "img/drink.jpg"
   },
   {
    "nome": "Sem álcool",
@@ -572,7 +594,8 @@
        "n": "Limonada suíça",
        "p": 16.9
       }
-     ]
+     ],
+     "foto": "img/suco.jpg"
     },
     {
      "cod": "178",
@@ -648,7 +671,8 @@
      "nome": "Água com gás",
      "preco": 7.0
     }
-   ]
+   ],
+   "capa": "img/suco.jpg"
   },
   {
    "nome": "Cervejas",
@@ -800,85 +824,99 @@
      "cod": "",
      "nome": "Lumé Brut",
      "preco": 89.0,
-     "desc": "Brasil · espumante natural brut. Refrescante e vibrante, de bolhas finas e final seco. Perfeito para brindar. Combina com feijoada, torresmo, queijo coalho frito, coxinha, gurjão e camarão maluco."
+     "desc": "Brasil · espumante natural brut. Refrescante e vibrante, de bolhas finas e final seco. Perfeito para brindar. Combina com feijoada, torresmo, queijo coalho frito, coxinha, gurjão e camarão maluco.",
+     "tipo": "espumante"
     },
     {
      "cod": "",
      "nome": "Prophecia Vinho Verde Rosé",
      "preco": 89.0,
-     "desc": "Portugal · vinho verde. Leve, fresco e levemente frisante, com notas de frutas vermelhas. Combina com camaralho, camarão maluco, aipim com parmesão, batata e tilápia."
+     "desc": "Portugal · vinho verde. Leve, fresco e levemente frisante, com notas de frutas vermelhas. Combina com camaralho, camarão maluco, aipim com parmesão, batata e tilápia.",
+     "tipo": "rose"
     },
     {
      "cod": "",
      "nome": "La Colina Sauvignon Blanc",
      "preco": 69.0,
-     "desc": "Chile · Valle Central. Fresco e cítrico. Vai muito bem com peixes, saladas e petiscos. Combina com gurjão de peixe, tilápia, camarão elite e queijo coalho frito."
+     "desc": "Chile · Valle Central. Fresco e cítrico. Vai muito bem com peixes, saladas e petiscos. Combina com gurjão de peixe, tilápia, camarão elite e queijo coalho frito.",
+     "tipo": "branco"
     },
     {
      "cod": "",
      "nome": "Prophecia Vinho Verde Branco",
      "preco": 89.0,
-     "desc": "Portugal · vinho verde. Leve e refrescante, de notas cítricas. Ótimo com frutos do mar. Combina com gurjão de peixe, tilápia, camarão elite e camaralho."
+     "desc": "Portugal · vinho verde. Leve e refrescante, de notas cítricas. Ótimo com frutos do mar. Combina com gurjão de peixe, tilápia, camarão elite e camaralho.",
+     "tipo": "branco"
     },
     {
      "cod": "",
      "nome": "Mayos Pinot Noir",
      "preco": 109.0,
-     "desc": "Chile · pinot noir · Valle Central. Leve e delicado, com frutas vermelhas. Bom com aves e carnes leves."
+     "desc": "Chile · pinot noir · Valle Central. Leve e delicado, com frutas vermelhas. Bom com aves e carnes leves.",
+     "tipo": "tinto"
     },
     {
      "cod": "",
      "nome": "La Colina Cabernet Sauvignon",
      "preco": 69.0,
-     "desc": "Chile · cabernet sauvignon · Valle Central. Equilibrado, com frutas vermelhas e taninos suaves. Combina com parmegiana de mignon, carne seca especial, quarteto mineiro e chapas."
+     "desc": "Chile · cabernet sauvignon · Valle Central. Equilibrado, com frutas vermelhas e taninos suaves. Combina com parmegiana de mignon, carne seca especial, quarteto mineiro e chapas.",
+     "tipo": "tinto"
     },
     {
      "cod": "",
      "nome": "Torre de l'Ile",
      "preco": 119.0,
-     "desc": "França · Bordeaux. Clássico de Bordeaux, com frutas vermelhas e taninos macios. Combina com parmegiana de mignon, filé mignon a 3 queijos e carne seca especial."
+     "desc": "França · Bordeaux. Clássico de Bordeaux, com frutas vermelhas e taninos macios. Combina com parmegiana de mignon, filé mignon a 3 queijos e carne seca especial.",
+     "tipo": "tinto"
     },
     {
      "cod": "",
      "nome": "Sin Rodeo",
      "preco": 139.0,
-     "desc": "Argentina · malbec · Mendoza. Frutado, macio e fácil de beber. Parceiro das carnes. Combina com picanha na chapa, carne de sol e Musta Supreme."
+     "desc": "Argentina · malbec · Mendoza. Frutado, macio e fácil de beber. Parceiro das carnes. Combina com picanha na chapa, carne de sol e Musta Supreme.",
+     "tipo": "tinto"
     },
     {
      "cod": "",
      "nome": "Alterra Reserva Especial",
      "preco": 139.0,
-     "desc": "Chile · cabernet sauvignon · Aconcágua. Frutas negras e toque de carvalho. Sofisticado e equilibrado. Combina com picanha, filé ao gorgonzola e Trio da Felicidade."
+     "desc": "Chile · cabernet sauvignon · Aconcágua. Frutas negras e toque de carvalho. Sofisticado e equilibrado. Combina com picanha, filé ao gorgonzola e Trio da Felicidade.",
+     "tipo": "tinto"
     },
     {
      "cod": "",
      "nome": "Famiglia Ricciadoro Primitivo",
      "preco": 159.0,
-     "desc": "Itália · primitivo · Puglia. Encorpado e macio, com notas de ameixa e frutas maduras. Combina com picanha com aligot, carne de sol e Musta Supreme."
+     "desc": "Itália · primitivo · Puglia. Encorpado e macio, com notas de ameixa e frutas maduras. Combina com picanha com aligot, carne de sol e Musta Supreme.",
+     "tipo": "tinto"
     },
     {
      "cod": "",
      "nome": "Chianti Granduca dei Sani",
      "preco": 169.0,
-     "desc": "Itália · Chianti DOCG · Toscana. Notas de cereja e acidez viva. Perfeito com massas e molho vermelho. Combina com parmegianas."
+     "desc": "Itália · Chianti DOCG · Toscana. Notas de cereja e acidez viva. Perfeito com massas e molho vermelho. Combina com parmegianas.",
+     "tipo": "tinto"
     },
     {
      "cod": "",
      "nome": "Finca Rivadavia Gran Reserva",
      "preco": 189.0,
-     "desc": "Argentina · malbec · Mendoza. Encorpado, com frutas maduras e toque de carvalho."
+     "desc": "Argentina · malbec · Mendoza. Encorpado, com frutas maduras e toque de carvalho.",
+     "tipo": "tinto"
     },
     {
      "cod": "",
      "nome": "La Chapelle Saint-Loup",
      "preco": 209.0,
-     "desc": "França · Bordeaux AOC. Blend francês elegante e aveludado, com frutas vermelhas e especiarias. Combina com parmegiana de mignon, filé mignon a 3 queijos e alcatra na chapa."
+     "desc": "França · Bordeaux AOC. Blend francês elegante e aveludado, com frutas vermelhas e especiarias. Combina com parmegiana de mignon, filé mignon a 3 queijos e alcatra na chapa.",
+     "tipo": "tinto"
     },
     {
      "cod": "",
      "nome": "Yoli Reserva",
      "preco": 419.0,
-     "desc": "Argentina · blend de malbecs · Mendoza. Intenso e elegante, com frutas negras e final longo. Combina com picanha com aligot, Trio da Felicidade e Musta Supreme."
+     "desc": "Argentina · blend de malbecs · Mendoza. Intenso e elegante, com frutas negras e final longo. Combina com picanha com aligot, Trio da Felicidade e Musta Supreme.",
+     "tipo": "tinto"
     },
     {
      "cod": "215",
@@ -889,7 +927,8 @@
      "cod": "219",
      "nome": "Rolha (por garrafa)",
      "preco": 20.0,
-     "desc": "Para quem traz o próprio vinho."
+     "desc": "Para quem traz o próprio vinho.",
+     "tipo": "tinto"
     }
    ]
   },
