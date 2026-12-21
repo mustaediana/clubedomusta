@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="app.css">
 </head>
 <body>
-<nav class="top"><div class="wrap"><b>MUSTA</b><a href="#clube">Clube</a><a href="#cardapio">Cardápio</a><a href="#reservas">Reservas</a><a href="#visitas">Minhas visitas</a></div></nav>
+<nav class="top"><div class="wrap"><b>MUSTA</b><a href="#clube">Clube</a><a href="cardapio.html">Cardápio</a><a href="#reservas">Reservas</a><a href="#visitas">Minhas visitas</a></div></nav>
 
 <header class="hero"><div class="wrap">
   <h1>Clube do Musta</h1>
@@ -41,11 +41,9 @@
   </form>
 </div></section>
 
-<section id="cardapio"><div class="wrap">
-  <h2>Cardápio</h2>
-  <div id="cavis"></div>
-  <div class="tabs" id="ctabs" role="tablist"></div>
-  <ul class="menu" id="clista"></ul>
+<section id="cardapio" class="dark"><div class="wrap row" style="justify-content:space-between">
+  <div><h2 style="color:var(--y)">Cardápio</h2><p style="margin:0">Petiscos, pratos para dividir, chapas que chegam chiando e drinks de foto.</p></div>
+  <a class="btn y" href="cardapio.html">Ver o cardápio</a>
 </div></section>
 
 <section id="reservas" class="dark"><div class="wrap grid2">
@@ -160,15 +158,7 @@ $('fvis').addEventListener('submit',async e=>{e.preventDefault();const r=$('vres
   r.append(box);
 });
 
-// Cardápio
-fetch('cardapio.json').then(r=>r.json()).then(c=>{
-  if(c.rascunho){const a=document.createElement('div');a.className='aviso';a.textContent='Cardápio em atualização: confirme os preços com o garçom.';$('cavis').append(a)}
-  const cats=[...new Set(c.itens.map(i=>i.cat))];let at=cats[0];
-  const draw=()=>{$('ctabs').innerHTML=cats.map(x=>`<button type="button" role="tab" class="${x===at?'on':''}">${x}</button>`).join('');
-    [...$('ctabs').children].forEach((b,i)=>b.onclick=()=>{at=cats[i];draw()});
-    $('clista').replaceChildren(...c.itens.filter(i=>i.cat===at).map(i=>{const li=document.createElement('li'),n=document.createElement('b'),p=document.createElement('span');n.textContent=i.nome;p.textContent=real(i.preco);li.append(n,p);return li}))};
-  draw();
-}).catch(()=>{$('cavis').textContent='Cardápio indisponível agora.'});
+
 }
 </script>
 </body>

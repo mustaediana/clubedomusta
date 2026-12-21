@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cardápio · Musta</title>
+<meta name="description" content="Cardápio do Musta, em Linhares: petiscos, pratos para dividir, chapas, drinks e cervejas.">
+<meta name="theme-color" content="#141310">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+body{background:#141310;color:#f5f2ea}
+.hero{background:var(--y);padding:34px 0 28px}
+.hero h1{font-size:clamp(64px,16vw,140px);letter-spacing:-.01em}
+.hero p{margin:6px 0 0;font-size:19px;font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:#141310;border-bottom:1px solid #2c2a25;padding:10px 0}
+.bar .wrap{display:grid;gap:10px}
+#busca{background:#1f1d19;color:#fff;border-color:#33312b}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.chips a{flex:none;color:#f5f2ea;text-decoration:none;border:2px solid #3a3730;border-radius:999px;padding:8px 14px;font-weight:600;min-height:44px;display:flex;align-items:center}
+.chips a.on{background:var(--y);color:#141310;border-color:var(--y)}
+.cat{padding:34px 0 8px;scroll-margin-top:130px}
+.cat h2{font-size:clamp(40px,8vw,64px);color:var(--y)}
+.cat .sub{color:#b3ae9f;margin:2px 0 14px;font-weight:600}
+.itens{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 40px}
+.it{padding:16px 0;border-bottom:1px solid #2c2a25}
+.top{display:flex;align-items:baseline;gap:10px}
+.nm{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:25px;line-height:1.1}
+.dots{flex:1;border-bottom:2px dotted #4a463d;transform:translateY(-6px);min-width:20px}
+.pr{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:25px;color:var(--y);white-space:nowrap}
+.cons{font-size:14px;color:#b3ae9f;white-space:nowrap}
+.ds{color:#cfcabb;font-size:15px;margin:4px 0 0;max-width:60ch}
+.cod{color:#7d786b;font-size:13px;font-weight:600;margin-right:6px}
+.ops{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.ops span{background:#1f1d19;border:1px solid #3a3730;border-radius:999px;padding:4px 12px;font-size:15px}
+.ops b{color:var(--y);margin-left:6px}
+.cta{background:var(--y);color:#141310;padding:40px 0;margin-top:40px}
+.cta h2{font-size:44px}
+.vazio{padding:40px 0;color:#b3ae9f}
+footer{background:#0c0b09}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><b>MUSTA</b><a href="index.html#clube">Clube</a><a href="cardapio.html" style="color:var(--y)">Cardápio</a><a href="index.html#reservas">Reservas</a></div></nav>
+<header class="hero"><div class="wrap" style="color:#141310">
+  <h1>Cardápio</h1>
+  <p>Comida não, felicidade!</p>
+</div></header>
+<div class="bar"><div class="wrap">
+  <input id="busca" type="search" placeholder="Buscar no cardápio: picanha, croquete, drink…" aria-label="Buscar no cardápio">
+  <nav class="chips" id="chips" aria-label="Categorias"></nav>
+</div></div>
+<main class="wrap" id="menu"><p class="vazio">Carregando o cardápio…</p></main>
+<section class="cta"><div class="wrap row" style="justify-content:space-between">
+  <div><h2>Entre no Clube do Musta</h2><p style="margin:4px 0 0;font-weight:600">É grátis e cada visita conta para o seu prêmio.</p></div>
+  <div class="row"><a class="btn" href="index.html#clube">Quero entrar</a><a class="btn ghost" href="index.html#reservas">Reservar mesa</a></div>
+</div></section>
+<footer><div class="wrap"><p id="end"></p><p class="sm" style="color:#8d887a">Preços em reais. Couvert artístico de R$ 10,00 por pessoa em dias de música ao vivo. Beba com moderação.</p></div></footer>
+
+<script src="config.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const real=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-');
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+$('end').textContent=(window.MUSTA||{}).ENDERECO||'';
+let D=null;
+function item(i){
+  const pr=i.preco!=null?`<span class="pr">${real(i.preco)}</span>`:(i.op?'':'<span class="cons">consulte o garçom</span>');
+  return `<li class="it"><div class="top"><span class="nm">${i.cod?`<span class="cod">${esc(i.cod)}</span>`:''}${esc(i.nome)}</span>${pr?'<span class="dots"></span>'+pr:''}</div>
+  ${i.desc?`<p class="ds">${esc(i.desc)}</p>`:''}${i.op?`<div class="ops">${i.op.map(o=>`<span>${esc(o.n)}<b>${real(o.p)}</b></span>`).join('')}</div>`:''}</li>`}
+function draw(){const q=norm($('busca').value.trim());
+  const cats=D.cats.map(c=>({...c,itens:q?c.itens.filter(i=>norm(i.nome+' '+(i.desc||'')+' '+(i.op||[]).map(o=>o.n).join(' ')).includes(q)):c.itens})).filter(c=>c.itens.length);
+  $('chips').innerHTML=cats.map(c=>`<a href="#${slug(c.nome)}">${esc(c.nome)}</a>`).join('');
+  $('menu').innerHTML=cats.length?cats.map(c=>`<section class="cat" id="${slug(c.nome)}"><h2>${esc(c.nome)}</h2>${c.sub?`<p class="sub">${esc(c.sub)}</p>`:''}<ul class="itens">${c.itens.map(item).join('')}</ul></section>`).join(''):'<p class="vazio">Nada encontrado. Tente outra palavra.</p>';
+  obs()}
+let io;
+function obs(){io?.disconnect();io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){document.querySelectorAll('#chips a').forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center'})})}},{rootMargin:'-140px 0px -60% 0px'});
+  document.querySelectorAll('.cat').forEach(s=>io.observe(s))}
+$('busca').addEventListener('input',draw);
+fetch('cardapio.json').then(r=>r.json()).then(d=>{D=d;draw()}).catch(()=>{$('menu').innerHTML='<p class="vazio">Cardápio indisponível agora. Peça ao garçom.</p>'});
+}
+</script>
+</body>
+</html>

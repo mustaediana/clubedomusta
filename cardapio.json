@@ -1,351 +1,797 @@
 {
-"rascunho": true,
-"origem": "Stimilus Gestão 20/12/2026 (lista parcial)",
-"itens": [
-{
-"cat": "Sucos, águas e refris",
-"nome": "Água Com Gas",
-"preco": 7.0
-},
-{
-"cat": "Sucos, águas e refris",
-"nome": "Água Sem Gas",
-"preco": 6.0
-},
-{
-"cat": "Sucos, águas e refris",
-"nome": "Água Tônica",
-"preco": 8.0
-},
-{
-"cat": "Drinks",
-"nome": "Aperol",
-"preco": 49.9
-},
-{
-"cat": "Drinks",
-"nome": "Caipirinha Morango",
-"preco": 32.0
-},
-{
-"cat": "Drinks",
-"nome": "Caipivodka Limão",
-"preco": 32.0
-},
-{
-"cat": "Drinks",
-"nome": "Caipivodka Maracujá",
-"preco": 32.0
-},
-{
-"cat": "Drinks",
-"nome": "Caipivodka Morango",
-"preco": 32.0
-},
-{
-"cat": "Drinks",
-"nome": "Camila Rocha",
-"preco": 42.0
-},
-{
-"cat": "Drinks",
-"nome": "Coquetel de maracujá com álcool",
-"preco": 42.9
-},
-{
-"cat": "Sucos, águas e refris",
-"nome": "Guaraná",
-"preco": 8.0
-},
-{
-"cat": "Sucos, águas e refris",
-"nome": "Guaraná Zero",
-"preco": 8.0
-},
-{
-"cat": "Cervejas",
-"nome": "Lata Beats Sense",
-"preco": 14.0
-},
-{
-"cat": "Cervejas",
-"nome": "Long Heineken Zero",
-"preco": 14.0
-},
-{
-"cat": "Cervejas",
-"nome": "Long Corona",
-"preco": 14.0
-},
-{
-"cat": "Cervejas",
-"nome": "Long Corona Zero",
-"preco": 14.0
-},
-{
-"cat": "Cervejas",
-"nome": "Long Heineken",
-"preco": 14.0
-},
-{
-"cat": "Cervejas",
-"nome": "Long Pure Gold",
-"preco": 14.0
-},
-{
-"cat": "Drinks",
-"nome": "Limoncello drink",
-"preco": 39.99
-},
-{
-"cat": "Drinks",
-"nome": "Mar Vermelho",
-"preco": 37.9
-},
-{
-"cat": "Drinks",
-"nome": "Margarita",
-"preco": 59.9
-},
-{
-"cat": "Drinks",
-"nome": "Mojito",
-"preco": 32.0
-},
-{
-"cat": "Sucos, águas e refris",
-"nome": "Suco Copo Polpa Manga",
-"preco": 10.0
-},
-{
-"cat": "Sucos, águas e refris",
-"nome": "Suco Copo Polpa Maracujá",
-"preco": 14.9
-},
-{
-"cat": "Sucos, águas e refris",
-"nome": "Suco copo laranja com acerola",
-"preco": 16.0
-},
-{
-"cat": "Sucos, águas e refris",
-"nome": "Suco copo laranja com morango",
-"preco": 18.9
-},
-{
-"cat": "Sucos, águas e refris",
-"nome": "Suco copo manga com maracujá",
-"preco": 18.9
-},
-{
-"cat": "Sucos, águas e refris",
-"nome": "Suco jarra laranja com acerola",
-"preco": 22.9
-},
-{
-"cat": "Sucos, águas e refris",
-"nome": "Suco jarra laranja com morango",
-"preco": 24.9
-},
-{
-"cat": "Drinks",
-"nome": "Summer green",
-"preco": 46.9
-},
-{
-"cat": "Drinks",
-"nome": "Taça Suave Galioto",
-"preco": 33.9
-},
-{
-"cat": "Drinks",
-"nome": "Tropicalia Sem Álcool",
-"preco": 32.9
-},
-{
-"cat": "Petiscos",
-"nome": "Aipim Com Parmesão",
-"preco": 36.9
-},
-{
-"cat": "Pratos",
-"nome": "Alcatra Com Crosta De Gorgonzola",
-"preco": 129.9
-},
-{
-"cat": "Pratos",
-"nome": "Arroz Sertanejo",
-"preco": 129.9
-},
-{
-"cat": "Petiscos",
-"nome": "Caldinho Feijão",
-"preco": 27.9
-},
-{
-"cat": "Petiscos",
-"nome": "Camaralho",
-"preco": 49.9
-},
-{
-"cat": "Pratos",
-"nome": "Camarão Elite",
-"preco": 269.9
-},
-{
-"cat": "Petiscos",
-"nome": "Camarão Maluco",
-"preco": 79.9
-},
-{
-"cat": "Pratos",
-"nome": "Camarão Aioli Vg",
-"preco": 139.9
-},
-{
-"cat": "Pratos",
-"nome": "Camarão À Portuguesa",
-"preco": 124.9
-},
-{
-"cat": "Pratos",
-"nome": "Carne Seca Especial Do Mou",
-"preco": 109.9
-},
-{
-"cat": "Pratos",
-"nome": "Carne de sol",
-"preco": 114.9
-},
-{
-"cat": "Fondue",
-"nome": "Combo fondue",
-"preco": 274.9
-},
-{
-"cat": "Petiscos",
-"nome": "Coxinha 3 und",
-"preco": 59.9
-},
-{
-"cat": "Sobremesas",
-"nome": "Fondue doce",
-"preco": 114.9
-},
-{
-"cat": "Fondue",
-"nome": "Fondue salgado",
-"preco": 169.99
-},
-{
-"cat": "Acompanhamentos",
-"nome": "Aligot",
-"preco": 37.9
-},
-{
-"cat": "Acompanhamentos",
-"nome": "Arroz",
-"preco": 14.9
-},
-{
-"cat": "Acompanhamentos",
-"nome": "Arroz Biro Biro",
-"preco": 39.9
-},
-{
-"cat": "Petiscos",
-"nome": "Gurjão De Peixe",
-"preco": 89.9
-},
-{
-"cat": "Pratos",
-"nome": "Kids com mignon empanado",
-"preco": 79.9
-},
-{
-"cat": "Pratos",
-"nome": "Kieber",
-"preco": 77.9
-},
-{
-"cat": "Petiscos",
-"nome": "Linguiça Artesanal Com Queijo",
-"preco": 64.9
-},
-{
-"cat": "Petiscos",
-"nome": "Mocotó Caldo",
-"preco": 36.9
-},
-{
-"cat": "Pratos",
-"nome": "Parmegiana Executiva Mignon",
-"preco": 99.9
-},
-{
-"cat": "Pratos",
-"nome": "Parmegiana File Mignon",
-"preco": 229.9
-},
-{
-"cat": "Pratos",
-"nome": "Parmegiana Frango",
-"preco": 179.9
-},
-{
-"cat": "Sobremesas",
-"nome": "Petit Gateau",
-"preco": 44.9
-},
-{
-"cat": "Pratos",
-"nome": "Picanha Com Aligot Do Musta",
-"preco": 289.9
-},
-{
-"cat": "Pratos",
-"nome": "Picanha Com Crosta De Alho",
-"preco": 139.9
-},
-{
-"cat": "Pratos",
-"nome": "Picanha Do Musta Premium",
-"preco": 249.9
-},
-{
-"cat": "Petiscos",
-"nome": "Porção Frios",
-"preco": 82.9
-},
-{
-"cat": "Acompanhamentos",
-"nome": "Salada de maionese",
-"preco": 17.9
-},
-{
-"cat": "Pratos",
-"nome": "Salada mignon",
-"preco": 89.9
-},
-{
-"cat": "Petiscos",
-"nome": "Torresmo Barriguinha",
-"preco": 39.9
-},
-{
-"cat": "Pratos",
-"nome": "Trio Da Felicidade",
-"preco": 218.9
-},
-{
-"cat": "Sobremesas",
-"nome": "Cheesecake",
-"preco": 149.9
-},
-{
-"cat": "Sobremesas",
-"nome": "Cheesecake (fatia)",
-"preco": 29.9
-}
-]
+ "fonte": "Cardápio Novo (Canva), 21/12/2026",
+ "cats": [
+  {
+   "nome": "Petiscos",
+   "sub": "Para começar bem",
+   "itens": [
+    {
+     "cod": "126",
+     "nome": "Croquete de Costela (12 un.)",
+     "preco": 89.9,
+     "desc": "Nosso carro-chefe, criado pela chef Dona Tata. Sem massa, super crocante por fora e suculento por dentro. Acompanha molho especial."
+    },
+    {
+     "cod": "137",
+     "nome": "Queijo Coalho Frito",
+     "preco": 54.9,
+     "desc": "Queijo em cubos empanado na farinha panko, servido com goiabada caseira."
+    },
+    {
+     "cod": "127",
+     "nome": "Gurjão de Peixe",
+     "preco": 89.9,
+     "desc": "Tiras de tilápia empanadas e fritas, crocantes e suculentas. Acompanha molho tártaro especial."
+    },
+    {
+     "cod": "128",
+     "nome": "Batata Frita",
+     "preco": 36.9,
+     "desc": "Sequinha e super crocante."
+    },
+    {
+     "cod": "129",
+     "nome": "Batata Frita com Cheddar e Bacon",
+     "preco": 47.9,
+     "desc": "Batata crocante com cheddar e bacon. Acompanha molho tártaro especial."
+    },
+    {
+     "cod": "132",
+     "nome": "Aipim com Parmesão",
+     "preco": 36.9,
+     "desc": "Aipim fritinho com parmesão de verdade. Acompanha molho tártaro especial."
+    },
+    {
+     "cod": "130",
+     "nome": "Camarão Maluco",
+     "preco": 79.9,
+     "desc": "Camarão sete-barbas G com casca, empanado e frito. Acompanha molho tártaro especial."
+    },
+    {
+     "cod": "131",
+     "nome": "Frango Crocante",
+     "preco": 69.9,
+     "desc": "Tiras de peito de frango empanadas na panko. Acompanha molho tártaro especial."
+    },
+    {
+     "cod": "133",
+     "nome": "Quarteto Mineiro",
+     "desc": "Linguicinha artesanal, queijo coalho, panceta e aipim, tudo fritinho. Acompanha molho tártaro especial."
+    },
+    {
+     "cod": "135",
+     "nome": "Carne Seca Especial do Musta",
+     "preco": 109.9,
+     "desc": "Charque refogado no cream cheese, gratinado com muçarela. Acompanha torradas, aipim e banana-da-terra. Finalizado na mesa."
+    },
+    {
+     "cod": "136",
+     "nome": "Filé ao Molho Gorgonzola",
+     "desc": "Filé em cubos salteado na manteiga de garrafa com molho de gorgonzola. Acompanha torradas."
+    }
+   ]
+  },
+  {
+   "nome": "Comida de buteco",
+   "sub": "Petiscos da casa",
+   "itens": [
+    {
+     "cod": "138",
+     "nome": "Carne de Sol (fritas ou aipim)",
+     "preco": 114.9,
+     "desc": "Carne de sol de baby beef, salteada na manteiga de garrafa e finalizada com cebola."
+    },
+    {
+     "cod": "141",
+     "nome": "Kieber (1 un.)",
+     "preco": 77.9,
+     "desc": "Criação capixaba: peito de frango, presunto e queijo. Acompanha molho tártaro especial."
+    },
+    {
+     "cod": "140",
+     "nome": "Torresmo Barriguinha",
+     "preco": 39.9,
+     "desc": "Panceta saborosa e crocante, finalizada na mesa."
+    },
+    {
+     "cod": "143",
+     "nome": "Jiló Fatiado",
+     "preco": 29.9,
+     "desc": "Fatiado e empanado com tempero especial. Servido com molho tártaro."
+    },
+    {
+     "cod": "124",
+     "nome": "Caldinho de Feijão Raiz",
+     "preco": 27.9,
+     "desc": "Caldo de feijão bem temperadinho da Dona Tata."
+    },
+    {
+     "cod": "120",
+     "nome": "Mocotó (caldo)",
+     "preco": 36.9,
+     "desc": "Servido com croutons e pimenta especial da casa."
+    },
+    {
+     "cod": "122",
+     "nome": "Bife de Fígado Acebolado",
+     "preco": 34.9,
+     "desc": "Acompanha farofinha e pimenta artesanal."
+    },
+    {
+     "cod": "025",
+     "nome": "Fígado à Mineira",
+     "preco": 44.9,
+     "desc": "Fígado em tiras salteado com jiló."
+    }
+   ]
+  },
+  {
+   "nome": "Pratos",
+   "sub": "Servem bem 2 pessoas",
+   "itens": [
+    {
+     "cod": "800",
+     "nome": "Picanha com Aligot do Musta",
+     "preco": 289.9,
+     "desc": "A estrela da casa. Picanha super macia, fritas e arroz biro-biro, com aligot servido na mesa."
+    },
+    {
+     "cod": "",
+     "nome": "Refeição na Chapa",
+     "op": [
+      {
+       "n": "Picanha",
+       "p": 229.9
+      },
+      {
+       "n": "Baby beef",
+       "p": 199.9
+      },
+      {
+       "n": "Tilápia",
+       "p": 189.9
+      }
+     ],
+     "desc": "Acompanha batata frita, feijão tropeiro, arroz branco e salada de maionese ou vinagrete."
+    },
+    {
+     "cod": "",
+     "nome": "Parmegiana",
+     "op": [
+      {
+       "n": "Frango",
+       "p": 179.9
+      },
+      {
+       "n": "Filé mignon",
+       "p": 229.9
+      }
+     ],
+     "desc": "Empanada e gratinada com molho sugo artesanal. Acompanha arroz branco e purê com queijo."
+    },
+    {
+     "cod": "11",
+     "nome": "Arroz Sertanejo",
+     "preco": 129.9,
+     "desc": "Carne seca no molho branco, gratinada com muçarela e parmesão. Acompanha arroz e batata chips."
+    },
+    {
+     "cod": "620",
+     "nome": "Baião de Dois",
+     "preco": 159.9,
+     "desc": "Feijão-fradinho, carne seca, linguiça, queijo coalho e baby beef. Acompanha vinagrete, torresmo e molho tártaro."
+    },
+    {
+     "cod": "355",
+     "nome": "Camarão Elite",
+     "preco": 269.9,
+     "desc": "Creme de queijo com arroz e camarão, gratinado com muçarela. Acompanha batata chips."
+    }
+   ]
+  },
+  {
+   "nome": "Vem chiando",
+   "sub": "Na chapa quente",
+   "itens": [
+    {
+     "cod": "306",
+     "nome": "Trio da Felicidade",
+     "preco": 218.9,
+     "desc": "Picanha em tiras, queijo coalho e batata frita ou aipim. Acompanha goiabada caseira."
+    },
+    {
+     "cod": "2000",
+     "nome": "Chapa de Picanha",
+     "preco": 172.9,
+     "desc": "Acompanha fritas ou aipim e molho especial."
+    },
+    {
+     "cod": "242",
+     "nome": "Chapa de Baby Beef",
+     "preco": 139.9,
+     "desc": "Acompanha fritas ou aipim e molho especial."
+    },
+    {
+     "cod": "106",
+     "nome": "Filé Mignon a 3 Queijos",
+     "preco": 199.9,
+     "desc": "Filé em cubos na manteiga de garrafa com molho de parmesão, muçarela e gorgonzola servido na mesa."
+    },
+    {
+     "cod": "623",
+     "nome": "Musta Supreme",
+     "preco": 159.9,
+     "desc": "Baby beef, linguiça defumada, queijo coalho e pão de alho."
+    }
+   ]
+  },
+  {
+   "nome": "Executivos e kids",
+   "sub": "Individuais",
+   "itens": [
+    {
+     "cod": "3021",
+     "nome": "Parmegiana Executiva de Frango",
+     "preco": 74.9,
+     "desc": "Acompanha purê e arroz branco."
+    },
+    {
+     "cod": "3022",
+     "nome": "Parmegiana Executiva de Mignon",
+     "preco": 99.9,
+     "desc": "Acompanha purê e arroz branco."
+    },
+    {
+     "cod": "113",
+     "nome": "Salada (monte a sua)",
+     "op": [
+      {
+       "n": "Tilápia",
+       "p": 69.9
+      },
+      {
+       "n": "Frango",
+       "p": 69.9
+      },
+      {
+       "n": "Mignon",
+       "p": 89.9
+      }
+     ]
+    },
+    {
+     "cod": "111",
+     "nome": "Kids Frango Grelhado",
+     "preco": 49.9,
+     "desc": "Arroz, feijão, batata frita e salada."
+    },
+    {
+     "cod": "112",
+     "nome": "Kids Mignon Grelhado",
+     "preco": 75.9,
+     "desc": "Arroz, feijão, batata frita e salada."
+    }
+   ]
+  },
+  {
+   "nome": "Sobremesas",
+   "sub": "Pra fechar com chave de ouro",
+   "itens": [
+    {
+     "cod": "807",
+     "nome": "Fire Bird",
+     "preco": 64.9,
+     "desc": "Na chapa quente: 2 brownies, 2 bolas de sorvete, morangos e muita ganache de chocolate."
+    },
+    {
+     "cod": "145",
+     "nome": "Petit Gâteau",
+     "preco": 44.9,
+     "desc": "Com sorvete de creme e morangos."
+    },
+    {
+     "cod": "146",
+     "nome": "Brownie",
+     "preco": 42.9,
+     "desc": "Com sorvete de creme e morangos."
+    },
+    {
+     "cod": "661",
+     "nome": "Cheesecake (fatia)",
+     "preco": 29.9,
+     "desc": "Cremoso e docinho na medida."
+    }
+   ]
+  },
+  {
+   "nome": "Acompanhamentos",
+   "sub": "Guarnições e adicionais",
+   "itens": [
+    {
+     "cod": "674",
+     "nome": "Arroz",
+     "preco": 14.9
+    },
+    {
+     "cod": "115",
+     "nome": "Purê",
+     "preco": 29.9
+    },
+    {
+     "cod": "118",
+     "nome": "Salada de Maionese",
+     "preco": 17.9
+    },
+    {
+     "cod": "116",
+     "nome": "Feijão Tropeiro"
+    },
+    {
+     "cod": "117",
+     "nome": "Vinagrete"
+    },
+    {
+     "cod": "119",
+     "nome": "Ovos Fritos (2 un.)"
+    },
+    {
+     "cod": "147",
+     "nome": "Molho Tártaro",
+     "preco": 10.0
+    },
+    {
+     "cod": "148",
+     "nome": "Molho Especial Musta",
+     "preco": 10.0
+    },
+    {
+     "cod": "149",
+     "nome": "Molho Barbecue Heinz",
+     "preco": 8.0
+    },
+    {
+     "cod": "150",
+     "nome": "Ketchup Heinz",
+     "preco": 8.0
+    },
+    {
+     "cod": "151",
+     "nome": "Cheddar 50 g",
+     "preco": 12.0
+    },
+    {
+     "cod": "152",
+     "nome": "Bacon 40 g",
+     "preco": 12.0
+    },
+    {
+     "cod": "153",
+     "nome": "Parmesão 40 g",
+     "preco": 18.0
+    }
+   ]
+  },
+  {
+   "nome": "Drinks instagramáveis",
+   "sub": "Pra foto e pro brinde",
+   "itens": [
+    {
+     "cod": "802",
+     "nome": "Mar Vermelho",
+     "preco": 37.9,
+     "desc": "Vodka, limão, Aperol e grenadine, finalizado com laranja."
+    },
+    {
+     "cod": "822",
+     "nome": "Fake Egg",
+     "preco": 37.9,
+     "desc": "Parece um ovo, mas é fake: maracujá, soda, Jack Daniels e espuma cítrica."
+    },
+    {
+     "cod": "801",
+     "nome": "Do Lixo ao Luxo",
+     "preco": 35.9,
+     "desc": "Grenadine, maracujá, laranja, Bacardi e espuma cítrica."
+    },
+    {
+     "cod": "233",
+     "nome": "Tropicália (sem álcool)",
+     "preco": 32.9,
+     "desc": "Maracujá, manga, laranja, leite condensado e chantilly."
+    }
+   ]
+  },
+  {
+   "nome": "Drinks",
+   "sub": "Clássicos e especiais",
+   "itens": [
+    {
+     "cod": "174",
+     "nome": "Camila Rocha",
+     "preco": 42.0,
+     "desc": "Morango, leite condensado, vodka, Ice limão e espuma de limão-siciliano."
+    },
+    {
+     "cod": "172",
+     "nome": "Jessica Hemilly",
+     "preco": 42.0,
+     "desc": "Gin, Red Bull Tropical, laranja-baía e morangos."
+    },
+    {
+     "cod": "170",
+     "nome": "Rhaonny Soares",
+     "preco": 39.9,
+     "desc": "Morango, suco de laranja, vodka, chopp de vinho e laranja-baía."
+    },
+    {
+     "cod": "171",
+     "nome": "Caipi Bananinha",
+     "preco": 34.9,
+     "desc": "Limão-siciliano, cachaça bananinha e hortelã."
+    },
+    {
+     "cod": "155",
+     "nome": "Caipirinha",
+     "preco": 29.0
+    },
+    {
+     "cod": "156",
+     "nome": "Caipivodka",
+     "preco": 32.0
+    },
+    {
+     "cod": "157",
+     "nome": "Caipilé",
+     "preco": 34.0
+    },
+    {
+     "cod": "160",
+     "nome": "Mojito",
+     "preco": 32.0
+    },
+    {
+     "cod": "162",
+     "nome": "Moscow Mule",
+     "preco": 35.9
+    },
+    {
+     "cod": "159",
+     "nome": "Gin Tônica",
+     "preco": 35.9
+    },
+    {
+     "cod": "164",
+     "nome": "Coronita",
+     "preco": 35.9
+    },
+    {
+     "cod": "158",
+     "nome": "Aperol",
+     "preco": 49.9
+    },
+    {
+     "cod": "161",
+     "nome": "Sex on the Beach",
+     "preco": 40.9
+    },
+    {
+     "cod": "163",
+     "nome": "Margarita",
+     "preco": 59.9
+    },
+    {
+     "cod": "167",
+     "nome": "Batidinha (dose)",
+     "preco": 10.0
+    },
+    {
+     "cod": "168",
+     "nome": "Garrafa de Batidinha",
+     "op": [
+      {
+       "n": "Maracujá",
+       "p": 80.0
+      },
+      {
+       "n": "Amendoim",
+       "p": 70.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "nome": "Sem álcool",
+   "sub": "Sucos, drinks e refris",
+   "itens": [
+    {
+     "cod": "194",
+     "nome": "Coquetel Frutas Vermelhas",
+     "preco": 32.9
+    },
+    {
+     "cod": "192",
+     "nome": "Paradise",
+     "preco": 34.9
+    },
+    {
+     "cod": "193",
+     "nome": "Soda Italiana",
+     "preco": 29.9
+    },
+    {
+     "cod": "191",
+     "nome": "Caipilé sem álcool",
+     "preco": 29.9
+    },
+    {
+     "cod": "176",
+     "nome": "Jarra de Suco Natural",
+     "op": [
+      {
+       "n": "Laranja",
+       "p": 20.9
+      },
+      {
+       "n": "Limão",
+       "p": 20.9
+      },
+      {
+       "n": "Morango",
+       "p": 19.9
+      }
+     ]
+    },
+    {
+     "cod": "177",
+     "nome": "Copo de Suco Natural",
+     "op": [
+      {
+       "n": "Laranja",
+       "p": 13.0
+      },
+      {
+       "n": "Limão",
+       "p": 15.9
+      },
+      {
+       "n": "Morango",
+       "p": 15.0
+      },
+      {
+       "n": "Limonada suíça",
+       "p": 16.9
+      }
+     ]
+    },
+    {
+     "cod": "178",
+     "nome": "Jarra de Polpa",
+     "op": [
+      {
+       "n": "Maracujá",
+       "p": 20.9
+      },
+      {
+       "n": "Graviola",
+       "p": 18.9
+      },
+      {
+       "n": "Manga",
+       "p": 18.9
+      },
+      {
+       "n": "Acerola",
+       "p": 18.9
+      }
+     ]
+    },
+    {
+     "cod": "179",
+     "nome": "Copo de Polpa",
+     "op": [
+      {
+       "n": "Maracujá",
+       "p": 14.9
+      },
+      {
+       "n": "Graviola",
+       "p": 10.0
+      },
+      {
+       "n": "Manga",
+       "p": 10.0
+      },
+      {
+       "n": "Acerola",
+       "p": 10.0
+      }
+     ]
+    },
+    {
+     "cod": "182",
+     "nome": "Refrigerante lata",
+     "preco": 8.0
+    },
+    {
+     "cod": "186",
+     "nome": "H2O",
+     "preco": 8.0
+    },
+    {
+     "cod": "190",
+     "nome": "Red Bull",
+     "preco": 17.0
+    },
+    {
+     "cod": "185",
+     "nome": "Água tônica",
+     "preco": 8.0
+    },
+    {
+     "cod": "189",
+     "nome": "Água sem gás",
+     "preco": 6.0
+    },
+    {
+     "cod": "188",
+     "nome": "Água com gás",
+     "preco": 7.0
+    }
+   ]
+  },
+  {
+   "nome": "Cervejas",
+   "sub": "Geladíssimas",
+   "itens": [
+    {
+     "cod": "195",
+     "nome": "Heineken 600 ml",
+     "preco": 19.0
+    },
+    {
+     "cod": "381",
+     "nome": "Corona 600 ml",
+     "preco": 22.0
+    },
+    {
+     "cod": "576",
+     "nome": "Stella Pure Gold 600 ml",
+     "preco": 22.0
+    },
+    {
+     "cod": "808",
+     "nome": "Stella 600 ml",
+     "preco": 17.0
+    },
+    {
+     "cod": "432",
+     "nome": "Original 600 ml",
+     "preco": 13.99
+    },
+    {
+     "cod": "196",
+     "nome": "Brahma 600 ml",
+     "preco": 12.5
+    },
+    {
+     "cod": "3196",
+     "nome": "Heineken long neck",
+     "preco": 14.0
+    },
+    {
+     "cod": "3197",
+     "nome": "Heineken Zero long neck",
+     "preco": 14.0
+    },
+    {
+     "cod": "200",
+     "nome": "Corona long neck",
+     "preco": 14.0
+    },
+    {
+     "cod": "501",
+     "nome": "Corona Zero long neck",
+     "preco": 14.0
+    },
+    {
+     "cod": "198",
+     "nome": "Stella Pure Gold long neck",
+     "preco": 14.0
+    },
+    {
+     "cod": "3198",
+     "nome": "Skol Beats Sense",
+     "preco": 14.0
+    }
+   ]
+  },
+  {
+   "nome": "Doses e vinhos",
+   "sub": "",
+   "itens": [
+    {
+     "cod": "201",
+     "nome": "Black Label (dose dupla)",
+     "preco": 37.0
+    },
+    {
+     "cod": "201",
+     "nome": "Jack Daniel's (dose dupla)",
+     "preco": 37.0
+    },
+    {
+     "cod": "201",
+     "nome": "Red Label (dose dupla)",
+     "preco": 29.0
+    },
+    {
+     "cod": "205",
+     "nome": "Gin importado",
+     "preco": 34.0
+    },
+    {
+     "cod": "556",
+     "nome": "Campari copo com laranja",
+     "preco": 36.0
+    },
+    {
+     "cod": "208",
+     "nome": "Campari (dose dupla)",
+     "preco": 32.0
+    },
+    {
+     "cod": "202",
+     "nome": "Vodka Absolut",
+     "preco": 22.0
+    },
+    {
+     "cod": "206",
+     "nome": "Gin nacional",
+     "preco": 19.0
+    },
+    {
+     "cod": "207",
+     "nome": "Tequila José Cuervo Ouro",
+     "preco": 18.0
+    },
+    {
+     "cod": "203",
+     "nome": "Vodka",
+     "preco": 15.0
+    },
+    {
+     "cod": "212",
+     "nome": "Paratudo",
+     "preco": 10.0
+    },
+    {
+     "cod": "209",
+     "nome": "Gengibre",
+     "preco": 10.0
+    },
+    {
+     "cod": "214",
+     "nome": "Bananinha",
+     "preco": 10.0
+    },
+    {
+     "cod": "204",
+     "nome": "Bacardi Prata",
+     "preco": 10.0
+    },
+    {
+     "cod": "215",
+     "nome": "Taça Suave Galiotto",
+     "preco": 33.9
+    },
+    {
+     "cod": "219",
+     "nome": "Rolha (por garrafa)",
+     "preco": 20.0,
+     "desc": "Peça a carta de vinhos ao garçom."
+    }
+   ]
+  }
+ ]
 }
