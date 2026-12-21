@@ -183,9 +183,9 @@ async function carregaReservas(){const{data,error}=await sb.from('reservas').sel
     <div class="row">${['chegou','nao_veio','cancelada'].filter(s=>s!==r.status).map(s=>`<button class="ghost" data-rst="${r.id}" data-st="${s}">${ST[s]}</button>`).join('')}<a class="btn y" href="https://wa.me/55${esc(r.zap)}" target="_blank" rel="noopener">WhatsApp</a></div></li>`).join(''):'<li class="sm">Nenhuma reserva neste dia.</li>'}
 
 // Ajustes
-function preencheCfg(){if(document.activeElement?.closest('#v-ajustes'))return;$('a_lug').value=CFG.lugares_salao??'';$('a_pct').value=CFG.pct_reserva??60;$('a_ini').value=(CFG.hora_inicio||'17:00').slice(0,5);$('a_lim').value=(CFG.hora_limite||'19:30').slice(0,5);$('a_cada').value=CFG.premio_cada??'';$('a_pre').value=CFG.premio||'';$('a_aniv').value=CFG.cortesia_aniv||''}
+function preencheCfg(){if(document.activeElement?.closest('#v-ajustes'))return;$('a_lug').value=CFG.lugares_salao??'';$('a_pct').value=CFG.pct_reserva??60;$('a_ini').value=(CFG.hora_inicio||'17:00').slice(0,5);$('a_lim').value=(CFG.hora_limite||'19:00').slice(0,5);$('a_cada').value=CFG.premio_cada??'';$('a_pre').value=CFG.premio||'';$('a_aniv').value=CFG.cortesia_aniv||''}
 $('v-ajustes').addEventListener('submit',async e=>{e.preventDefault();const n=v=>v===''?null:+v;
-  const{error}=await sb.from('config').update({lugares_salao:n($('a_lug').value),pct_reserva:n($('a_pct').value)??60,hora_inicio:$('a_ini').value||'17:00',hora_limite:$('a_lim').value||'19:30',premio_cada:n($('a_cada').value),premio:$('a_pre').value.trim()||null,cortesia_aniv:$('a_aniv').value.trim()||null}).eq('id',1);
+  const{error}=await sb.from('config').update({lugares_salao:n($('a_lug').value),pct_reserva:n($('a_pct').value)??60,hora_inicio:$('a_ini').value||'17:00',hora_limite:$('a_lim').value||'19:00',premio_cada:n($('a_cada').value),premio:$('a_pre').value.trim()||null,cortesia_aniv:$('a_aniv').value.trim()||null}).eq('id',1);
   $('amsg').className='msg '+(error?'bad':'ok');$('amsg').textContent=error?'Não salvou.':'Salvo.';if(!error)carregar()});
 rota();
 }

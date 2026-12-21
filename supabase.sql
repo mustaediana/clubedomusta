@@ -34,7 +34,7 @@ create table if not exists config (
   lugares_salao int,                 -- A CONFIRMAR
   pct_reserva int not null default 60,
   hora_inicio time not null default '17:00',
-  hora_limite time not null default '19:30',
+  hora_limite time not null default '19:00',
   premio_cada int,
   premio text,
   cortesia_aniv text,

@@ -51,8 +51,8 @@
 <section id="reservas" class="dark"><div class="wrap grid2">
   <div>
     <h2>Reserve sua mesa</h2>
-    <p>Reservas até as <b id="r_lim">19h30</b>. Depois disso, as mesas são por ordem de chegada.</p>
-    <p class="sm">Guardamos a mesa por 15 minutos depois do horário marcado.</p>
+    <p>Reservas até as <b id="r_lim">19h</b>. Depois disso, as mesas são por ordem de chegada.</p>
+    <p class="sm">A tolerância é de 30 minutos: a mesa fica guardada até meia hora depois do horário marcado.</p>
   </div>
   <form id="freserva" class="card">
     <label for="r_nome">Nome</label><input id="r_nome" autocomplete="name" required>
@@ -110,7 +110,7 @@ if(C.WHATSAPP){const a=document.createElement('a');a.href='https://wa.me/55'+dig
 // Config pública (prêmio e horários)
 let CFG={};
 const hm=t=>t?t.slice(0,5).replace(':','h'):'';
-function horarios(){const ini=(CFG.hora_inicio||'17:00').slice(0,5),fim=(CFG.hora_limite||'19:30').slice(0,5);const o=[];let[h,m]=ini.split(':').map(Number);
+function horarios(){const ini=(CFG.hora_inicio||'17:00').slice(0,5),fim=(CFG.hora_limite||'19:00').slice(0,5);const o=[];let[h,m]=ini.split(':').map(Number);
   while(pad(h)+':'+pad(m)<=fim){o.push(pad(h)+':'+pad(m));m+=30;if(m>=60){m-=60;h++}}
   $('r_hora').innerHTML=o.map(x=>`<option value="${x}">${x.replace(':','h')}</option>`).join('');$('r_lim').textContent=hm(fim)}
 horarios();
