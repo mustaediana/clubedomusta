@@ -1,5 +1,5 @@
 {
- "fonte": "Cardápio Novo (Canva), 21/12/2026",
+ "fonte": "Cardápio do salão, Carta de Vinhos, Bar da Fila e Drinks de aniversário (PDFs do Musta, dez/2026)",
  "cats": [
   {
    "nome": "Petiscos",
@@ -56,7 +56,8 @@
     {
      "cod": "133",
      "nome": "Quarteto Mineiro",
-     "desc": "Linguicinha artesanal, queijo coalho, panceta e aipim, tudo fritinho. Acompanha molho tártaro especial."
+     "desc": "Linguicinha artesanal, queijo coalho, panceta e aipim, tudo fritinho. Acompanha molho tártaro especial.",
+     "preco": 99.9
     },
     {
      "cod": "135",
@@ -67,7 +68,8 @@
     {
      "cod": "136",
      "nome": "Filé ao Molho Gorgonzola",
-     "desc": "Filé em cubos salteado na manteiga de garrafa com molho de gorgonzola. Acompanha torradas."
+     "desc": "Filé em cubos salteado na manteiga de garrafa com molho de gorgonzola. Acompanha torradas.",
+     "preco": 179.9
     }
    ]
   },
@@ -263,13 +265,13 @@
      "cod": "111",
      "nome": "Kids Frango Grelhado",
      "preco": 49.9,
-     "desc": "Arroz, feijão, batata frita e salada."
+     "desc": "Kids: arroz, feijão em calda, batata frita e salada de alface e tomate. Proteína empanada ou purê no lugar da batata: + R$ 4,00."
     },
     {
      "cod": "112",
      "nome": "Kids Mignon Grelhado",
      "preco": 75.9,
-     "desc": "Arroz, feijão, batata frita e salada."
+     "desc": "Kids: arroz, feijão em calda, batata frita e salada de alface e tomate. Proteína empanada ou purê no lugar da batata: + R$ 4,00."
     }
    ]
   },
@@ -324,15 +326,18 @@
     },
     {
      "cod": "116",
-     "nome": "Feijão Tropeiro"
+     "nome": "Feijão Tropeiro",
+     "preco": 44.9
     },
     {
      "cod": "117",
-     "nome": "Vinagrete"
+     "nome": "Vinagrete",
+     "preco": 17.9
     },
     {
      "cod": "119",
-     "nome": "Ovos Fritos (2 un.)"
+     "nome": "Ovos Fritos (2 un.)",
+     "preco": 10.0
     },
     {
      "cod": "147",
@@ -342,7 +347,7 @@
     {
      "cod": "148",
      "nome": "Molho Especial Musta",
-     "preco": 10.0
+     "preco": 8.0
     },
     {
      "cod": "149",
@@ -368,6 +373,11 @@
      "cod": "153",
      "nome": "Parmesão 40 g",
      "preco": 18.0
+    },
+    {
+     "cod": "154",
+     "nome": "Embalagem (un.)",
+     "preco": 2.5
     }
    ]
   },
@@ -707,8 +717,8 @@
    ]
   },
   {
-   "nome": "Doses e vinhos",
-   "sub": "",
+   "nome": "Doses",
+   "sub": "Dose simples, salvo indicação",
    "itens": [
     {
      "cod": "201",
@@ -779,6 +789,96 @@
      "cod": "204",
      "nome": "Bacardi Prata",
      "preco": 10.0
+    }
+   ]
+  },
+  {
+   "nome": "Vinhos",
+   "sub": "Garrafas de 750 ml. Não sabe qual escolher? Peça ao garçom a sugestão para o seu prato.",
+   "itens": [
+    {
+     "cod": "",
+     "nome": "Lumé Brut",
+     "preco": 89.0,
+     "desc": "Brasil · espumante natural brut. Refrescante e vibrante, de bolhas finas e final seco. Perfeito para brindar. Combina com feijoada, torresmo, queijo coalho frito, coxinha, gurjão e camarão maluco."
+    },
+    {
+     "cod": "",
+     "nome": "Prophecia Vinho Verde Rosé",
+     "preco": 89.0,
+     "desc": "Portugal · vinho verde. Leve, fresco e levemente frisante, com notas de frutas vermelhas. Combina com camaralho, camarão maluco, aipim com parmesão, batata e tilápia."
+    },
+    {
+     "cod": "",
+     "nome": "La Colina Sauvignon Blanc",
+     "preco": 69.0,
+     "desc": "Chile · Valle Central. Fresco e cítrico. Vai muito bem com peixes, saladas e petiscos. Combina com gurjão de peixe, tilápia, camarão elite e queijo coalho frito."
+    },
+    {
+     "cod": "",
+     "nome": "Prophecia Vinho Verde Branco",
+     "preco": 89.0,
+     "desc": "Portugal · vinho verde. Leve e refrescante, de notas cítricas. Ótimo com frutos do mar. Combina com gurjão de peixe, tilápia, camarão elite e camaralho."
+    },
+    {
+     "cod": "",
+     "nome": "Mayos Pinot Noir",
+     "preco": 109.0,
+     "desc": "Chile · pinot noir · Valle Central. Leve e delicado, com frutas vermelhas. Bom com aves e carnes leves."
+    },
+    {
+     "cod": "",
+     "nome": "La Colina Cabernet Sauvignon",
+     "preco": 69.0,
+     "desc": "Chile · cabernet sauvignon · Valle Central. Equilibrado, com frutas vermelhas e taninos suaves. Combina com parmegiana de mignon, carne seca especial, quarteto mineiro e chapas."
+    },
+    {
+     "cod": "",
+     "nome": "Torre de l'Ile",
+     "preco": 119.0,
+     "desc": "França · Bordeaux. Clássico de Bordeaux, com frutas vermelhas e taninos macios. Combina com parmegiana de mignon, filé mignon a 3 queijos e carne seca especial."
+    },
+    {
+     "cod": "",
+     "nome": "Sin Rodeo",
+     "preco": 139.0,
+     "desc": "Argentina · malbec · Mendoza. Frutado, macio e fácil de beber. Parceiro das carnes. Combina com picanha na chapa, carne de sol e Musta Supreme."
+    },
+    {
+     "cod": "",
+     "nome": "Alterra Reserva Especial",
+     "preco": 139.0,
+     "desc": "Chile · cabernet sauvignon · Aconcágua. Frutas negras e toque de carvalho. Sofisticado e equilibrado. Combina com picanha, filé ao gorgonzola e Trio da Felicidade."
+    },
+    {
+     "cod": "",
+     "nome": "Famiglia Ricciadoro Primitivo",
+     "preco": 159.0,
+     "desc": "Itália · primitivo · Puglia. Encorpado e macio, com notas de ameixa e frutas maduras. Combina com picanha com aligot, carne de sol e Musta Supreme."
+    },
+    {
+     "cod": "",
+     "nome": "Chianti Granduca dei Sani",
+     "preco": 169.0,
+     "desc": "Itália · Chianti DOCG · Toscana. Notas de cereja e acidez viva. Perfeito com massas e molho vermelho. Combina com parmegianas."
+    },
+    {
+     "cod": "",
+     "nome": "Finca Rivadavia Gran Reserva",
+     "preco": 189.0,
+     "desc": "Argentina · malbec · Mendoza. Encorpado, com frutas maduras e toque de carvalho."
+    },
+    {
+     "cod": "",
+     "nome": "La Chapelle Saint-Loup",
+     "preco": 209.0,
+     "desc": "França · Bordeaux AOC. Blend francês elegante e aveludado, com frutas vermelhas e especiarias. Combina com parmegiana de mignon, filé mignon a 3 queijos e alcatra na chapa."
+    },
+    {
+     "cod": "",
+     "nome": "Yoli Reserva",
+     "preco": 419.0,
+     "desc": "Argentina · blend de malbecs · Mendoza. Intenso e elegante, com frutas negras e final longo. Combina com picanha com aligot, Trio da Felicidade e Musta Supreme."
     },
     {
      "cod": "215",
@@ -789,7 +889,98 @@
      "cod": "219",
      "nome": "Rolha (por garrafa)",
      "preco": 20.0,
-     "desc": "Peça a carta de vinhos ao garçom."
+     "desc": "Para quem traz o próprio vinho."
+    }
+   ]
+  },
+  {
+   "nome": "Drinks de aniversário",
+   "sub": "Hoje o brinde é seu! Escolha o seu e comemore com a gente.",
+   "itens": [
+    {
+     "cod": "",
+     "nome": "Sem álcool",
+     "desc": "Coquetel de frutas vermelhas · Paradise · Soda italiana · Caipilé"
+    },
+    {
+     "cod": "",
+     "nome": "Com álcool",
+     "desc": "Sex on the beach · Caip vodka · Caipilé · Gin tônica · Mojito · Dose de batidinha"
+    }
+   ]
+  },
+  {
+   "nome": "Bar da Fila",
+   "sub": "Pra quem está esperando a mesa",
+   "itens": [
+    {
+     "cod": "452",
+     "nome": "Coxinha à lá Musta (3 un.)",
+     "preco": 59.9,
+     "desc": "Coxinha sem massa com frango desfiado super suculento."
+    },
+    {
+     "cod": "476",
+     "nome": "Camaralho",
+     "preco": 49.9,
+     "desc": "Pão de alho com muito camarão gratinado. Crocante e irresistível."
+    },
+    {
+     "cod": "624",
+     "nome": "Azeitona Surpresa",
+     "preco": 25.0,
+     "desc": "Azeitona verde com muçarela e vinagrete de abacaxi."
+    },
+    {
+     "cod": "641",
+     "nome": "Bolinho de Arroz",
+     "preco": 49.9,
+     "desc": "Bolinho de arroz com costela, finalizado com cream cheese."
+    },
+    {
+     "cod": "389",
+     "nome": "Batata Abusada",
+     "preco": 39.9,
+     "desc": "Batata frita super crocante com molho de queijo e costela desfiada."
+    },
+    {
+     "cod": "681",
+     "nome": "Camarão à Portuguesa",
+     "preco": 124.9,
+     "desc": "Camarões grandes na manteiga com alho, limão e salsa."
+    },
+    {
+     "cod": "",
+     "nome": "Costelinha à Passarinha"
+    },
+    {
+     "cod": "675",
+     "nome": "Baby Beef com Crosta de Gorgonzola",
+     "preco": 129.9,
+     "desc": "Na chapa: dois bifes de baby beef grelhados com crosta de gorgonzola gratinada."
+    },
+    {
+     "cod": "676",
+     "nome": "Picanha com Crosta de Alho",
+     "preco": 139.9,
+     "desc": "Na chapa: dois bifes de picanha grelhados com crosta de alho e parmesão gratinada."
+    },
+    {
+     "cod": "677",
+     "nome": "Baby Musta",
+     "preco": 49.9,
+     "desc": "Sanduíche: pão francês, baby beef, muçarela, molho Baby Musta, vinagrete e batata frita."
+    },
+    {
+     "cod": "680",
+     "nome": "Chicken Musta",
+     "preco": 29.9,
+     "desc": "Sanduíche: pão de sal, frango empanado no panko, coleslaw, sour cream e picles. Acompanha batata frita."
+    },
+    {
+     "cod": "",
+     "nome": "Pig Musta",
+     "desc": "Sanduíche."
     }
    ]
   }
