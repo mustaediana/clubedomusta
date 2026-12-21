@@ -3,35 +3,119 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Clube do Musta</title>
-<meta name="description" content="Clube do Musta: entre grátis, ganhe benefícios a cada visita, veja o cardápio e reserve sua mesa no Musta, em Linhares.">
+<title>Musta · Reservas, fila e Clube</title>
+<meta name="description" content="Reserve sua mesa, entre na fila de espera pelo celular e faça parte do Clube do Musta, em Linhares.">
 <meta name="theme-color" content="#FDC51C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
+<style>
+.hero{padding:34px 0 40px}
+.hero h1{font-size:clamp(56px,13vw,120px)}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:22px}
+.act{display:block;text-decoration:none;color:#fff;background:var(--k);border-radius:20px;padding:20px 20px 18px;min-height:150px;position:relative}
+.act h3{font-size:34px;color:var(--y)}.act p{margin:6px 0 0;color:#d9d4c5;font-size:16px}
+.act .tag{position:absolute;top:16px;right:16px;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:#2c2a25;color:#fff}
+.act .tag.ok{background:var(--ok)}
+.step{margin:18px 0 6px;font-weight:700;font-size:15px;color:var(--mute);text-transform:none}
+.dark .step{color:#cfcabb}
+.pick{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
+.pick button{flex:none;background:#fff;color:var(--k);border:2px solid var(--line);min-width:64px;min-height:56px;border-radius:14px;padding:6px 12px;display:flex;flex-direction:column;line-height:1.1}
+.pick button small{font-weight:500;font-size:12px;color:var(--mute)}
+.pick button.on{background:var(--y);border-color:var(--y)}
+.pick button:disabled{opacity:.35}
+.grid-h{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.grid-h button{background:#fff;color:var(--k);border:2px solid var(--line);min-height:50px;border-radius:12px;padding:0}
+.grid-h button.on{background:var(--y);border-color:var(--y)}
+.stepper{display:flex;align-items:center;gap:14px}
+.stepper button{width:56px;height:56px;border-radius:50%;font-size:28px;padding:0;background:var(--y);color:var(--k)}
+.stepper output{font-family:"Barlow Condensed";font-weight:800;font-size:48px;min-width:56px;text-align:center}
+.resumo{background:#fff3c4;border-radius:14px;padding:12px 16px;font-weight:600;margin-top:16px;color:var(--k)}
+.ok-card{text-align:center;padding:26px 10px}.ok-card .big{font-size:64px;color:var(--ok)}
+.fila-status{text-align:center;padding:10px 0}
+.fila-status .pos{font-family:"Barlow Condensed";font-weight:800;font-size:110px;line-height:1;color:var(--k)}
+.chamado{background:var(--y);border-radius:18px;padding:24px;text-align:center}
+.chamado h3{font-size:44px}
+.hidden{display:none!important}
+</style>
 </head>
 <body>
-<nav class="top"><div class="wrap"><b>MUSTA</b><a href="#clube">Clube</a><a href="cardapio.html">Cardápio</a><a href="#reservas">Reservas</a><a href="#visitas">Minhas visitas</a></div></nav>
+<nav class="top"><div class="wrap"><b>MUSTA</b><a href="#reservas">Reservar</a><a href="#fila">Fila</a><a href="cardapio.html">Cardápio</a><a href="#clube">Clube</a><a href="#visitas">Minhas visitas</a></div></nav>
 
 <header class="hero"><div class="wrap">
-  <h1>Clube do Musta</h1>
-  <p>Entre grátis. A cada visita você fica mais perto do prêmio, ganha presente no aniversário e fica sabendo das novidades antes de todo mundo.</p>
-  <div class="row"><a class="btn" href="#clube">Quero entrar</a><a class="btn ghost" href="#reservas">Reservar mesa</a></div>
+  <h1>Musta</h1>
+  <p style="margin:6px 0 0">Comida não, felicidade! O que você quer fazer?</p>
+  <div class="acts">
+    <a class="act" href="#reservas"><span class="tag">até 19h</span><h3>Reservar mesa</h3><p>Escolha o dia, o horário e quantas pessoas.</p></a>
+    <a class="act" href="#fila"><span class="tag" id="tagfila">fila</span><h3>Entrar na fila</h3><p>Entre na espera pelo celular e acompanhe a sua vez.</p></a>
+    <a class="act" href="cardapio.html"><h3>Ver o cardápio</h3><p>Petiscos, chapas que chegam chiando e drinks de foto.</p></a>
+    <a class="act" href="#clube"><span class="tag ok">grátis</span><h3>Clube do Musta</h3><p>Cada visita conta. Ganhe prêmios e presente de aniversário.</p></a>
+  </div>
 </div></header>
 
-<section id="clube"><div class="wrap grid2">
+<section id="reservas" class="dark"><div class="wrap grid2">
   <div>
-    <h2>Entre no Clube</h2>
-    <p>Leva 30 segundos. Na próxima visita, é só falar seu nome para o garçom.</p>
+    <h2>Reserve sua mesa</h2>
+    <p>Reservas até as <b id="r_lim">19h</b>, com tolerância de 30 minutos. Depois disso, as mesas são por ordem de chegada, e você pode entrar na fila pelo celular.</p>
+  </div>
+  <div class="card">
+    <div id="rform">
+      <div class="step">1. Quantas pessoas?</div>
+      <div class="stepper"><button type="button" id="pmenos" aria-label="Menos uma pessoa">−</button><output id="pnum">2</output><button type="button" id="pmais" aria-label="Mais uma pessoa">+</button></div>
+      <div class="step">2. Qual dia?</div>
+      <div class="pick" id="dias"></div>
+      <div class="step">3. Que horas?</div>
+      <div class="grid-h" id="horas"></div>
+      <div id="r_vagas" class="sm" style="margin-top:8px"></div>
+      <div class="step">4. Seus dados</div>
+      <label for="r_nome" style="margin-top:0">Nome</label><input id="r_nome" autocomplete="name">
+      <label for="r_zap">WhatsApp com DDD</label><input id="r_zap" inputmode="tel" autocomplete="tel" placeholder="27 99999-9999">
+      <label for="r_obs">Observação (opcional)</label><input id="r_obs" maxlength="300" placeholder="Aniversário, cadeirinha de bebê…">
+      <div class="resumo" id="rres"></div>
+      <button class="y" id="rbtn" type="button" style="width:100%;margin-top:14px">Confirmar reserva</button>
+      <div id="rmsg" class="msg" role="status"></div>
+    </div>
+    <div id="rok" class="ok-card hidden"><div class="big">✓</div><h3 style="font-size:36px">Reserva feita!</h3><p id="roktxt"></p><p class="sm">A mesa fica guardada por 30 minutos depois do horário.</p><button type="button" class="ghost" id="rnova">Fazer outra reserva</button></div>
+  </div>
+</div></section>
+
+<section id="fila"><div class="wrap grid2">
+  <div>
+    <h2>Fila de espera</h2>
+    <p>Salão cheio? Entre na fila pelo celular, acompanhe quantos grupos estão na sua frente e receba o aviso no WhatsApp quando a sua mesa estiver pronta.</p>
+    <p class="sm" id="filainfo"></p>
+  </div>
+  <div class="card">
+    <div id="ffechada"><h3 style="font-size:30px">A fila online está fechada agora</h3><p>Ela abre quando o salão lota. Se tiver mesa livre, é só chegar!</p></div>
+    <div id="fform" class="hidden">
+      <div class="step" style="margin-top:0">Quantas pessoas?</div>
+      <div class="stepper"><button type="button" id="fmenos" aria-label="Menos uma pessoa">−</button><output id="fnum">2</output><button type="button" id="fmais" aria-label="Mais uma pessoa">+</button></div>
+      <label for="f_nome">Nome</label><input id="f_nome" autocomplete="name">
+      <label for="f_zap">WhatsApp com DDD</label><input id="f_zap" inputmode="tel" autocomplete="tel">
+      <button class="y" id="fbtn" type="button" style="width:100%;margin-top:14px">Entrar na fila</button>
+      <div id="fmsg" class="msg" role="status"></div>
+    </div>
+    <div id="fvez" class="hidden">
+      <div id="fesp" class="fila-status"><p style="margin:0;font-weight:600" id="fola"></p><div class="pos" id="fpos">0</div><p style="margin:0;font-weight:600" id="fpostxt"></p><p class="sm">Esta tela se atualiza sozinha. Pode deixar aberta.</p></div>
+      <div id="fcham" class="chamado hidden"><h3>Sua mesa está pronta!</h3><p style="font-weight:600">Vá até a recepção do Musta e fale o seu nome.</p></div>
+      <button type="button" class="ghost" id="fsair" style="width:100%;margin-top:14px">Sair da fila</button>
+    </div>
+  </div>
+</div></section>
+
+<section id="clube" class="dark"><div class="wrap grid2">
+  <div>
+    <h2 style="color:var(--y)">Clube do Musta</h2>
+    <p>É grátis e leva 30 segundos. Na próxima visita, é só falar o seu nome para o garçom.</p>
     <ul class="perks" id="perks">
       <li>Prêmio a cada visitas no Musta</li>
-      <li>Presente no mês do seu aniversário</li>
+      <li>Presente no seu aniversário</li>
       <li>Os 3 que mais vierem no mês ganham um box do Musta em casa</li>
       <li>Novidades e noites especiais primeiro</li>
     </ul>
   </div>
   <form id="fclube" class="card">
-    <label for="c_nome">Seu nome</label><input id="c_nome" autocomplete="name" required>
+    <label for="c_nome" style="margin-top:0">Seu nome</label><input id="c_nome" autocomplete="name" required>
     <label for="c_zap">WhatsApp com DDD</label><input id="c_zap" inputmode="tel" autocomplete="tel" placeholder="27 99999-9999" required>
     <label>Seu aniversário</label>
     <div class="two"><select id="c_dia" aria-label="Dia" required></select><select id="c_mes" aria-label="Mês" required></select></div>
@@ -41,36 +125,10 @@
   </form>
 </div></section>
 
-<section id="cardapio" class="dark"><div class="wrap row" style="justify-content:space-between">
-  <div><h2 style="color:var(--y)">Cardápio</h2><p style="margin:0">Petiscos, pratos para dividir, chapas que chegam chiando e drinks de foto.</p></div>
-  <a class="btn y" href="cardapio.html">Ver o cardápio</a>
-</div></section>
-
-<section id="reservas" class="dark"><div class="wrap grid2">
-  <div>
-    <h2>Reserve sua mesa</h2>
-    <p>Reservas até as <b id="r_lim">19h</b>. Depois disso, as mesas são por ordem de chegada.</p>
-    <p class="sm">A tolerância é de 30 minutos: a mesa fica guardada até meia hora depois do horário marcado.</p>
-  </div>
-  <form id="freserva" class="card">
-    <label for="r_nome">Nome</label><input id="r_nome" autocomplete="name" required>
-    <label for="r_zap">WhatsApp com DDD</label><input id="r_zap" inputmode="tel" autocomplete="tel" required>
-    <div class="two">
-      <div><label for="r_data">Dia</label><input id="r_data" type="date" required></div>
-      <div><label for="r_hora">Horário</label><select id="r_hora" required></select></div>
-    </div>
-    <label for="r_pes">Quantas pessoas</label><input id="r_pes" type="number" min="1" max="40" value="2" required>
-    <div id="r_vagas" class="sm" style="margin-top:6px"></div>
-    <label for="r_obs">Alguma observação? (aniversário, cadeirinha…)</label><input id="r_obs" maxlength="300">
-    <button class="y" type="submit" style="width:100%;margin-top:14px">Reservar</button>
-    <div id="rmsg" class="msg" role="status"></div>
-  </form>
-</div></section>
-
 <section id="visitas"><div class="wrap grid2">
   <div><h2>Minhas visitas</h2><p>Veja quantas vezes você veio e quanto falta para o prêmio.</p></div>
   <form id="fvis" class="card">
-    <label for="v_zap">WhatsApp com DDD</label><input id="v_zap" inputmode="tel" required>
+    <label for="v_zap" style="margin-top:0">WhatsApp com DDD</label><input id="v_zap" inputmode="tel" required>
     <label>Seu aniversário</label>
     <div class="two"><select id="v_dia" aria-label="Dia" required></select><select id="v_mes" aria-label="Mês" required></select></div>
     <button type="submit" style="width:100%;margin-top:14px">Ver minhas visitas</button>
@@ -82,7 +140,7 @@
   <h2 style="color:var(--y)">Musta</h2>
   <p id="end"></p>
   <p><a id="insta" href="#" rel="noopener">Instagram</a> <span id="zapf"></span></p>
-  <p class="sm" style="color:#aaa">Seus dados são usados só pelo Musta para o Clube e as reservas.</p>
+  <p class="sm" style="color:#aaa">Seus dados são usados só pelo Musta para o Clube, as reservas e a fila.</p>
 </div></footer>
 
 <script src="config.js"></script>
@@ -91,12 +149,13 @@
 {
 const C=window.MUSTA||{},$=i=>document.getElementById(i);
 const pad=n=>String(n).padStart(2,'0'),dig=s=>String(s||'').replace(/\D/g,'');
-const hoje=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const SEM=['dom','seg','ter','qua','qui','sex','sáb'];
 const lc=s=>s?s.charAt(0).toLowerCase()+s.slice(1):s;
-const real=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const sb=C.SUPABASE_URL&&window.supabase?window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY):null;
-const semBanco=el=>{el.className='msg bad';el.textContent='Estamos terminando de ligar o sistema. Tente de novo em breve.'};
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const falha=(el,t)=>{el.className='msg bad';el.textContent=t||'Não deu certo agora. Tente de novo.'};
 
 for(const[d,m]of[['c_dia','c_mes'],['v_dia','v_mes']]){
   $(d).innerHTML='<option value="">Dia</option>'+Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
@@ -106,59 +165,92 @@ $('end').textContent=C.ENDERECO||'';
 if(C.INSTAGRAM){$('insta').href='https://instagram.com/'+C.INSTAGRAM;$('insta').textContent='@'+C.INSTAGRAM}
 if(C.WHATSAPP){const a=document.createElement('a');a.href='https://wa.me/55'+dig(C.WHATSAPP);a.textContent=' · WhatsApp';$('zapf').append(a)}
 
-// Config pública (prêmio e horários)
-let CFG={};
-const hm=t=>t?t.slice(0,5).replace(':','h'):'';
-function horarios(){const ini=(CFG.hora_inicio||'17:00').slice(0,5),fim=(CFG.hora_limite||'19:00').slice(0,5);const o=[];let[h,m]=ini.split(':').map(Number);
+// ---------- Reservas ----------
+let CFG={},R={p:2,d:ymd(new Date()),h:'',livres:null};
+const hm=t=>t.slice(0,5).replace(':','h').replace('h00','h');
+function stepper(menos,mais,out,get,set){$(menos).onclick=()=>{set(Math.max(1,get()-1));$(out).textContent=get()};$(mais).onclick=()=>{set(Math.min(40,get()+1));$(out).textContent=get()}}
+stepper('pmenos','pmais','pnum',()=>R.p,v=>{R.p=v;resumo()});
+function dias(){const h=new Date();$('dias').innerHTML=Array.from({length:21},(_,i)=>{const d=new Date(h.getFullYear(),h.getMonth(),h.getDate()+i),v=ymd(d);
+  return `<button type="button" data-d="${v}" class="${v===R.d?'on':''}"><small>${i===0?'hoje':i===1?'amanhã':SEM[d.getDay()]}</small><b>${d.getDate()}/${pad(d.getMonth()+1)}</b></button>`}).join('');
+  [...$('dias').children].forEach(b=>b.onclick=()=>{R.d=b.dataset.d;dias();horas();vagas()})}
+function horas(){const ini=(CFG.hora_inicio||'17:00').slice(0,5),fim=(CFG.hora_limite||'19:00').slice(0,5),o=[];let[h,m]=ini.split(':').map(Number);
   while(pad(h)+':'+pad(m)<=fim){o.push(pad(h)+':'+pad(m));m+=30;if(m>=60){m-=60;h++}}
-  $('r_hora').innerHTML=o.map(x=>`<option value="${x}">${x.replace(':','h')}</option>`).join('');$('r_lim').textContent=hm(fim)}
-horarios();
-if(sb)sb.from('config').select('premio_cada,premio,cortesia_aniv,hora_inicio,hora_limite').eq('id',1).maybeSingle().then(({data})=>{if(!data)return;CFG=data;horarios();
+  const agora=new Date(),hoje=R.d===ymd(agora),ag=pad(agora.getHours())+':'+pad(agora.getMinutes());
+  if(R.h&&!o.includes(R.h))R.h='';
+  $('horas').innerHTML=o.map(x=>`<button type="button" data-h="${x}" class="${x===R.h?'on':''}" ${hoje&&x<=ag?'disabled':''}>${hm(x)}</button>`).join('');
+  [...$('horas').children].forEach(b=>b.onclick=()=>{R.h=b.dataset.h;horas()});
+  $('r_lim').textContent=hm(fim);resumo()}
+async function vagas(){const el=$('r_vagas');R.livres=null;el.textContent='';if(!sb)return;
+  const{data}=await sb.rpc('vagas',{p_data:R.d});
+  if(!data||!data.aberto){el.textContent='Reservas pelo site abrem em breve.';return}
+  R.livres=data.livres;el.textContent=data.livres>0?`Ainda temos lugar para até ${data.livres} pessoa${data.livres===1?'':'s'} reservadas neste dia.`:'As reservas deste dia acabaram. Venha por ordem de chegada ou entre na fila!';resumo()}
+function resumo(){const[a,m,d]=R.d.split('-');const dt=new Date(+a,+m-1,+d);
+  $('rres').textContent=`${R.p} pessoa${R.p>1?'s':''} · ${SEM[dt.getDay()]}, ${+d} de ${MES[+m-1]}${R.h?' · '+hm(R.h):' · escolha o horário'}`}
+$('rbtn').onclick=async()=>{const m=$('rmsg');m.className='msg';m.textContent='';
+  if(!R.h)return falha(m,'Escolha o horário.');
+  if(dig($('r_zap').value).length<10)return falha(m,'Confira o WhatsApp: DDD + número.');
+  if($('r_nome').value.trim().length<2)return falha(m,'Escreva seu nome.');
+  if(!sb)return falha(m,'Estamos terminando de ligar o sistema.');
+  const b=$('rbtn');b.disabled=true;m.textContent='Enviando…';
+  const{data,error}=await sb.rpc('reservar',{p_nome:$('r_nome').value,p_zap:$('r_zap').value,p_data:R.d,p_hora:R.h,p_pessoas:R.p,p_obs:$('r_obs').value});
+  b.disabled=false;
+  const t={lotado:'Não temos mais lugar reservado para esse dia e essa quantidade. Tente menos pessoas ou outro dia.',hora:'Escolha um horário até o limite de reservas.',data:'Escolha uma data a partir de hoje.',zap:'Confira o WhatsApp: DDD + número.',nome:'Escreva seu nome.',pessoas:'Quantidade de pessoas entre 1 e 40.',fechado:'Reservas pelo site abrem em breve.'};
+  if(error)return falha(m);
+  if(data!=='ok')return falha(m,t[data]);
+  m.textContent='';$('roktxt').textContent=$('rres').textContent;$('rform').classList.add('hidden');$('rok').classList.remove('hidden');vagas()};
+$('rnova').onclick=()=>{R.h='';$('r_obs').value='';$('rok').classList.add('hidden');$('rform').classList.remove('hidden');horas()};
+dias();horas();
+
+// ---------- Fila ----------
+let F={p:2,id:store.get('musta_fila'),timer:null};
+stepper('fmenos','fmais','fnum',()=>F.p,v=>F.p=v);
+async function filaInfo(){if(!sb)return;const{data}=await sb.rpc('fila_tamanho');if(!data)return;
+  $('tagfila').textContent=data.aberta?`${data.grupos} na fila`:'fechada';$('tagfila').classList.toggle('ok',!!data.aberta);
+  $('filainfo').textContent=data.aberta?`Agora: ${data.grupos} grupo${data.grupos==1?'':'s'} esperando.`:'';
+  if(!F.id){$('ffechada').classList.toggle('hidden',!!data.aberta);$('fform').classList.toggle('hidden',!data.aberta)}}
+async function minhaVez(){if(!F.id||!sb)return;const{data}=await sb.rpc('minha_fila',{p_id:F.id});
+  if(!data||data.status==='sentou'||data.status==='desistiu'){F.id=null;store.set('musta_fila',null);$('fvez').classList.add('hidden');filaInfo();return}
+  $('ffechada').classList.add('hidden');$('fform').classList.add('hidden');$('fvez').classList.remove('hidden');
+  const ch=data.status==='chamado';$('fcham').classList.toggle('hidden',!ch);$('fesp').classList.toggle('hidden',ch);
+  $('fola').textContent=`Oi, ${data.nome}! Mesa para ${data.pessoas}.`;
+  $('fpos').textContent=data.frente;$('fpostxt').textContent=data.frente==0?'Você é o próximo!':`grupo${data.frente==1?'':'s'} na sua frente`}
+$('fbtn').onclick=async()=>{const m=$('fmsg');m.className='msg';
+  if($('f_nome').value.trim().length<2)return falha(m,'Escreva seu nome.');
+  if(dig($('f_zap').value).length<10)return falha(m,'Confira o WhatsApp: DDD + número.');
+  const b=$('fbtn');b.disabled=true;const{data,error}=await sb.rpc('entrar_fila',{p_nome:$('f_nome').value,p_zap:$('f_zap').value,p_pessoas:F.p});b.disabled=false;
+  if(error)return falha(m);
+  const t={fechada:'A fila online fechou agora.',nome:'Escreva seu nome.',zap:'Confira o WhatsApp.',pessoas:'Quantidade de pessoas entre 1 e 40.'};
+  if(t[data])return falha(m,t[data]);
+  F.id=data;store.set('musta_fila',data);m.textContent='';minhaVez()};
+$('fsair').onclick=async()=>{if(!F.id)return;$('fsair').disabled=true;await sb.rpc('sair_fila',{p_id:F.id});$('fsair').disabled=false;F.id=null;store.set('musta_fila',null);$('fvez').classList.add('hidden');filaInfo()};
+function tick(){filaInfo();minhaVez()}
+if(sb){tick();setInterval(tick,15000)}
+
+// ---------- Config pública ----------
+if(sb)sb.from('config').select('premio_cada,premio,cortesia_aniv,hora_inicio,hora_limite').eq('id',1).maybeSingle().then(({data})=>{if(!data)return;CFG=data;horas();vagas();
   const li=$('perks').children;
   if(CFG.premio_cada&&CFG.premio)li[0].textContent=`A cada ${CFG.premio_cada} visitas você ganha ${lc(CFG.premio)}`;
-  if(CFG.cortesia_aniv)li[1].textContent=`No seu aniversário: ${lc(CFG.cortesia_aniv)}`;
-  vagas()});
+  if(CFG.cortesia_aniv)li[1].textContent=`No seu aniversário: ${lc(CFG.cortesia_aniv)}`});
 
-// Entrar no clube
-$('fclube').addEventListener('submit',async e=>{e.preventDefault();const m=$('cmsg');if(!sb)return semBanco(m);
+// ---------- Clube ----------
+$('fclube').addEventListener('submit',async e=>{e.preventDefault();const m=$('cmsg');if(!sb)return falha(m,'Estamos terminando de ligar o sistema.');
   const b=e.submitter||e.target.querySelector('button');b.disabled=true;m.className='msg';m.textContent='Enviando…';
   const{data,error}=await sb.rpc('entrar_clube',{p_nome:$('c_nome').value,p_zap:$('c_zap').value,p_dia:+$('c_dia').value,p_mes:+$('c_mes').value,p_aceita:$('c_ok').checked});
   b.disabled=false;
-  const t={ok:'Pronto! Você é do Clube do Musta. Na próxima visita, é só falar seu nome.',ja:'Esse WhatsApp já é do Clube. Veja suas visitas lá embaixo.',zap:'Confira o WhatsApp: DDD + número.',nome:'Escreva seu nome.',aniv:'Escolha o dia e o mês do aniversário.',aceite:'Marque que aceita receber os avisos.'};
-  if(error||!t[data]){m.className='msg bad';m.textContent='Não deu certo agora. Tente de novo.';return}
-  m.className='msg '+(data==='ok'||data==='ja'?'ok':'bad');m.textContent=t[data];if(data==='ok')e.target.reset();
-});
+  const t={ok:'Pronto! Você é do Clube do Musta. Na próxima visita, é só falar o seu nome.',ja:'Esse WhatsApp já é do Clube. Veja suas visitas aqui embaixo.',zap:'Confira o WhatsApp: DDD + número.',nome:'Escreva seu nome.',aniv:'Escolha o dia e o mês do aniversário.',aceite:'Marque que aceita receber os avisos.'};
+  if(error||!t[data])return falha(m);
+  m.className='msg '+(data==='ok'||data==='ja'?'ok':'bad');m.textContent=t[data];if(data==='ok')e.target.reset()});
 
-// Reservas
-$('r_data').min=hoje();$('r_data').value=hoje();
-async function vagas(){const el=$('r_vagas');if(!sb||!$('r_data').value){el.textContent='';return}
-  const{data}=await sb.rpc('vagas',{p_data:$('r_data').value});
-  if(!data||!data.aberto){el.textContent='Reservas pelo site abrem em breve.';return}
-  el.textContent=data.livres>0?`Ainda dá para reservar para até ${data.livres} pessoa${data.livres===1?'':'s'} neste dia.`:'As reservas deste dia acabaram. Venha por ordem de chegada!'}
-$('r_data').addEventListener('change',vagas);vagas();
-$('freserva').addEventListener('submit',async e=>{e.preventDefault();const m=$('rmsg');if(!sb)return semBanco(m);
-  const b=e.submitter||e.target.querySelector('button');b.disabled=true;m.className='msg';m.textContent='Enviando…';
-  const{data,error}=await sb.rpc('reservar',{p_nome:$('r_nome').value,p_zap:$('r_zap').value,p_data:$('r_data').value,p_hora:$('r_hora').value,p_pessoas:+$('r_pes').value,p_obs:$('r_obs').value});
-  b.disabled=false;
-  const[d,mo]=[$('r_data').value.slice(8),$('r_data').value.slice(5,7)];
-  const t={ok:`Reserva feita para ${d}/${mo} às ${$('r_hora').value.replace(':','h')}. Te esperamos!`,lotado:'Não temos mais lugar reservado para esse dia e quantidade. Tente menos pessoas ou outro dia.',hora:'Escolha um horário até o limite de reservas.',data:'Escolha uma data a partir de hoje (até 60 dias).',zap:'Confira o WhatsApp: DDD + número.',nome:'Escreva seu nome.',pessoas:'Quantidade de pessoas entre 1 e 40.',fechado:'Reservas pelo site abrem em breve.'};
-  if(error||!t[data]){m.className='msg bad';m.textContent='Não deu certo agora. Tente de novo.';return}
-  m.className='msg '+(data==='ok'?'ok':'bad');m.textContent=t[data];if(data==='ok'){e.target.reset();$('r_data').value=hoje();$('r_pes').value=2}vagas();
-});
-
-// Minhas visitas
-$('fvis').addEventListener('submit',async e=>{e.preventDefault();const r=$('vres');r.textContent='';if(!sb){const p=document.createElement('p');semBanco(p);r.append(p);return}
+// ---------- Minhas visitas ----------
+$('fvis').addEventListener('submit',async e=>{e.preventDefault();const r=$('vres');r.textContent='';if(!sb)return;
   const{data,error}=await sb.rpc('minhas_visitas',{p_zap:$('v_zap').value,p_dia:+$('v_dia').value,p_mes:+$('v_mes').value});
-  if(error||!data){r.innerHTML='<p class="msg bad">Não achamos. Confira o WhatsApp e o aniversário, ou entre no Clube lá em cima.</p>';return}
+  if(error||!data){r.innerHTML='<p class="msg bad">Não achamos. Confira o WhatsApp e o aniversário, ou entre no Clube aqui em cima.</p>';return}
   const box=document.createElement('div');
   const h=document.createElement('h3');h.style.fontSize='30px';h.textContent=`Oi, ${data.nome}!`;
   const p=document.createElement('p');p.textContent=`Você veio ${data.total} ${data.total==1?'vez':'vezes'} ao Musta, ${data.mes} neste mês.`;
   box.append(h,p);
   if(data.premio_cada){const f=data.premio_cada-(data.total%data.premio_cada);const q=document.createElement('p');q.style.fontWeight='700';q.textContent=f===data.premio_cada&&data.total>0?`Você acabou de ganhar ${lc(data.premio)||'o prêmio'}! Fale com o garçom.`:`Faltam ${f} visita${f===1?'':'s'} para ganhar ${lc(data.premio)||'o prêmio'}.`;box.append(q)}
-  r.append(box);
-});
-
-
+  r.append(box)});
 }
 </script>
 </body>

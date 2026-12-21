@@ -24,7 +24,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 </head>
 <body>
 <nav class="top"><div class="wrap"><b>MUSTA · Equipe</b>
-  <a href="#mesa" data-v="mesa">Na mesa</a><a href="#reservas" data-v="reservas">Reservas</a><a href="#painel" data-v="painel">Painel</a><a href="#membros" data-v="membros">Membros</a><a href="#ajustes" data-v="ajustes">Ajustes</a><a href="#" id="sair">Sair</a>
+  <a href="#mesa" data-v="mesa">Na mesa</a><a href="#fila" data-v="fila">Fila</a><a href="#reservas" data-v="reservas">Reservas</a><a href="#painel" data-v="painel">Painel</a><a href="#membros" data-v="membros">Membros</a><a href="#ajustes" data-v="ajustes">Ajustes</a><a href="#" id="sair">Sair</a>
 </div></nav>
 <main class="wrap">
 <form id="flogin" class="card v" style="max-width:420px">
@@ -47,6 +47,12 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
     <label class="ck"><input type="checkbox" id="n_vis" checked> Contar a visita de hoje</label>
     <button class="y" style="margin-top:12px">Cadastrar</button><div id="nmsg" class="msg"></div>
   </form>
+</div>
+
+<div id="v-fila" class="v">
+  <h2>Fila de espera</h2>
+  <div class="row"><button type="button" id="fila_tg" class="y">Abrir a fila online</button><span id="fila_st" class="sm"></span></div>
+  <ul id="fila_l" class="list"></ul>
 </div>
 
 <div id="v-reservas" class="v">
@@ -101,11 +107,11 @@ if(!C.SUPABASE_URL){document.querySelector('main').innerHTML='<p class="msg bad"
 const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);
 let M=[],V=[],CFG={},logado=false;
 
-const VIEWS=['mesa','reservas','painel','membros','ajustes'];
+const VIEWS=['mesa','fila','reservas','painel','membros','ajustes'];
 function rota(){document.querySelectorAll('.v').forEach(e=>e.classList.remove('on'));
   if(!logado){$('flogin').classList.add('on');return}
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'mesa';$('v-'+v).classList.add('on');
-  document.querySelectorAll('nav.top a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='reservas')carregaReservas()}
+  document.querySelectorAll('nav.top a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='reservas')carregaReservas();if(v==='fila')carregaFila()}
 addEventListener('hashchange',rota);
 
 $('flogin').addEventListener('submit',async e=>{e.preventDefault();$('lmsg').textContent='';
@@ -181,6 +187,18 @@ async function carregaReservas(){const{data,error}=await sb.from('reservas').sel
   $('rres').textContent=`${ativas.length} reserva(s) · ${pes} pessoas${lim!=null?` de ${lim} lugares para reserva`:''}`;
   $('rlista').innerHTML=data.length?data.map(r=>`<li><div><div class="nm">${esc(r.hora.slice(0,5))} · ${esc(r.nome)} · ${r.pessoas} pessoa${r.pessoas>1?'s':''}</div><div class="sm">${esc(fone(r.zap))}${r.obs?' · '+esc(r.obs):''} · <b>${esc(ST[r.status]||r.status)}</b></div></div>
     <div class="row">${['chegou','nao_veio','cancelada'].filter(s=>s!==r.status).map(s=>`<button class="ghost" data-rst="${r.id}" data-st="${s}">${ST[s]}</button>`).join('')}<a class="btn y" href="https://wa.me/55${esc(r.zap)}" target="_blank" rel="noopener">WhatsApp</a></div></li>`).join(''):'<li class="sm">Nenhuma reserva neste dia.</li>'}
+
+// Fila
+async function carregaFila(){if(!logado)return;const{data,error}=await sb.from('fila').select('*').eq('data',hoje()).in('status',['aguardando','chamado']).order('criado_em');if(error)return;
+  const ab=!!CFG.fila_aberta;$('fila_tg').textContent=ab?'Fechar a fila online':'Abrir a fila online';$('fila_tg').className=ab?'ghost':'y';
+  const pes=data.reduce((s,f)=>s+f.pessoas,0);$('fila_st').textContent=`${ab?'Fila aberta':'Fila fechada'} · ${data.length} grupo(s) · ${pes} pessoas`;
+  $('fila_l').innerHTML=data.length?data.map((f,i)=>{const min=Math.round((Date.now()-new Date(f.criado_em))/60000);const t=encodeURIComponent(`Oi, ${f.nome.split(' ')[0]}! Sua mesa no Musta está pronta. Pode vir até a recepção.`);
+    return `<li><div><div class="nm"><span class="badge">${i+1}º</span> ${esc(f.nome)} · ${f.pessoas} pessoa${f.pessoas>1?'s':''}</div><div class="sm">${esc(fone(f.zap))} · esperando há ${min} min${f.status==='chamado'?' · <b>CHAMADO</b>':''}</div></div>
+    <div class="row">${f.status==='aguardando'?`<a class="btn y" data-cham="${f.id}" href="https://wa.me/55${esc(f.zap)}?text=${t}" target="_blank" rel="noopener">Chamar</a>`:''}<button class="ghost" data-fst="${f.id}" data-v2="sentou">Sentou</button><button class="ghost" data-fst="${f.id}" data-v2="desistiu">Desistiu</button></div></li>`}).join(''):'<li class="sm">Ninguém na fila.</li>'}
+$('fila_tg').onclick=async()=>{const{error}=await sb.from('config').update({fila_aberta:!CFG.fila_aberta}).eq('id',1);if(!error){CFG.fila_aberta=!CFG.fila_aberta;carregaFila()}};
+document.addEventListener('click',async e=>{const a=e.target.closest('a[data-cham]');if(a){await sb.from('fila').update({status:'chamado',chamado_em:new Date().toISOString()}).eq('id',a.dataset.cham);carregaFila();return}
+  const b=e.target.closest('button[data-fst]');if(b){b.disabled=true;await sb.from('fila').update({status:b.dataset.v2}).eq('id',b.dataset.fst);carregaFila()}});
+setInterval(()=>{if(logado&&location.hash==='#fila')carregaFila()},20000);
 
 // Ajustes
 function preencheCfg(){if(document.activeElement?.closest('#v-ajustes'))return;$('a_lug').value=CFG.lugares_salao??'';$('a_pct').value=CFG.pct_reserva??60;$('a_ini').value=(CFG.hora_inicio||'17:00').slice(0,5);$('a_lim').value=(CFG.hora_limite||'19:00').slice(0,5);$('a_cada').value=CFG.premio_cada??'';$('a_pre').value=CFG.premio||'';$('a_aniv').value=CFG.cortesia_aniv||''}
