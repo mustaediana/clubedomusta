@@ -219,6 +219,44 @@ footer{border-top:6px solid var(--y)}
 .bdf h3{position:relative;font-size:30px;text-transform:uppercase;margin:16px 20px 6px;padding-bottom:6px;border-bottom:3px solid var(--y);display:inline-block}
 .bdf .lista{position:relative;margin:0 14px;border-color:var(--ink)}
 .bdf .it .n{text-transform:uppercase;font-family:"Barlow Condensed";font-size:20px;letter-spacing:.01em}
+
+/* vitrine (modelo Red Bull: produto grande, cor de fundo por prato) */
+.vitrine{--bgc:#1A1611;--glow:#FDC51C;position:relative;overflow:hidden;background:var(--bgc);color:#fff;transition:background-color .7s ease;padding:22px 0 18px;isolation:isolate}
+.v-palavra{position:absolute;left:50%;top:50%;transform:translate(-50%,-52%);font-family:"Barlow Condensed";font-weight:800;font-size:clamp(180px,34vw,460px);letter-spacing:-.04em;color:#fff;opacity:.06;line-height:.8;white-space:nowrap;pointer-events:none;z-index:-1}
+.v-grid{display:grid;grid-template-columns:1fr 1.15fr 92px;align-items:center;gap:20px;min-height:min(78vh,620px)}
+.v-sel{display:inline-block;background:var(--y);color:var(--ink);font-weight:700;border-radius:999px;padding:5px 14px;font-size:14px;margin-bottom:14px}
+.v-tx h1{font-size:clamp(54px,7.6vw,104px);color:#fff;line-height:.9;letter-spacing:-.015em}
+.v-tx p{color:#ffffffcc;font-size:17px;max-width:420px;margin:14px 0 12px;min-height:3em}
+.v-preco{font-family:"Barlow Condensed";font-weight:800;font-size:40px;color:var(--y);margin-bottom:16px}
+.vitrine .btn.claro{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #ffffff80}
+.v-prato{position:relative;display:grid;place-items:center;aspect-ratio:1}
+.v-glow{position:absolute;inset:12%;border-radius:50%;background:radial-gradient(circle,var(--glow) 0%,transparent 68%);opacity:.55;filter:blur(10px);transition:background .7s}
+.v-prato img{position:relative;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 30px 30px #0009);-webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent 100%);mask-image:radial-gradient(closest-side,#000 72%,transparent 100%)}
+.v-prato img.entra{animation:entra .75s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:scale(.78) rotate(-10deg) translateY(20px)}}
+.v-tx.entra>*{animation:sobe2 .6s ease both}.v-tx.entra>*:nth-child(2){animation-delay:.05s}.v-tx.entra>*:nth-child(3){animation-delay:.1s}.v-tx.entra>*:nth-child(4){animation-delay:.15s}
+@keyframes sobe2{from{opacity:0;transform:translateY(16px)}}
+.v-thumbs{display:grid;gap:10px}
+.v-thumbs button{all:unset;box-sizing:border-box;cursor:pointer;width:84px;height:84px;border-radius:20px;background:#ffffff14;display:grid;place-items:center;padding:6px;transition:background .3s,transform .3s}
+.v-thumbs button img{width:100%;height:100%;object-fit:contain}
+.v-thumbs button[aria-selected="true"]{background:var(--y);transform:scale(1.06)}
+.v-thumbs button:focus-visible{outline:3px solid #fff}
+.v-rodape{display:flex;align-items:center;gap:12px}
+.v-pausa{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;background:#ffffff1f;display:grid;place-items:center;font-size:12px;color:#fff}
+.v-barra{flex:1;height:4px;background:#ffffff26;border-radius:4px;overflow:hidden}
+.v-barra span{display:block;height:100%;width:0;background:var(--y)}
+.v-part i{position:absolute;width:14px;height:6px;border-radius:6px;background:var(--y);opacity:.5;animation:flut 9s linear infinite;z-index:-1}
+.v-part i:nth-child(odd){width:8px;height:8px;border-radius:50%;background:#fff;opacity:.25}
+.v-part i:nth-child(1){left:8%;animation-delay:-1s}.v-part i:nth-child(2){left:22%;animation-delay:-4s}.v-part i:nth-child(3){left:38%;animation-delay:-7s}.v-part i:nth-child(4){left:55%;animation-delay:-2s}.v-part i:nth-child(5){left:68%;animation-delay:-5s}.v-part i:nth-child(6){left:80%;animation-delay:-8s}.v-part i:nth-child(7){left:90%;animation-delay:-3s}.v-part i:nth-child(8){left:47%;animation-delay:-6s}
+@keyframes flut{from{top:105%;transform:rotate(0)}to{top:-5%;transform:rotate(320deg)}}
+@media (max-width:820px){
+  .v-grid{grid-template-columns:1fr;min-height:0;gap:6px}
+  .v-prato{order:-1;width:min(80vw,400px);margin:0 auto}
+  .v-thumbs{grid-auto-flow:column;grid-auto-columns:64px;justify-content:center;overflow-x:auto;padding:4px}
+  .v-thumbs button{width:64px;height:64px;border-radius:16px}
+  .v-tx{text-align:center}.v-tx p{margin-left:auto;margin-right:auto}.v-tx .acoes{justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.v-part{display:none}}
 </style>
 </head>
 <body>
@@ -228,15 +266,22 @@ footer{border-top:6px solid var(--y)}
   <nav><a href="index.html#reservas">Reservar</a><a href="index.html#fila">Fila</a><a href="index.html#clube">Clube</a></nav>
 </div></header>
 
-<section class="hero"><svg class="confete" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true"><g fill="#1A1611"><circle cx="60" cy="70" r="9"/><circle cx="1130" cy="430" r="11"/><circle cx="640" cy="40" r="6"/><rect x="560" y="470" width="26" height="9" rx="4.5" transform="rotate(-30 573 474)"/><rect x="1100" y="60" width="28" height="9" rx="4.5" transform="rotate(35 1114 64)"/></g><g fill="none" stroke="#1A1611" stroke-width="5" stroke-linecap="round"><path d="M520 120c10-14-10-22 0-36s-10-22 0-36"/><path d="M40 420c14 8 22-10 36 0s22-10 36 0"/></g><g fill="#fff"><circle cx="300" cy="480" r="10"/><circle cx="1180" cy="250" r="8"/></g></svg><div class="wrap">
-  <div>
-    <h1>Cardápio</h1>
-    <div class="slogan">Comida não, felicidade!</div>
-    <p>Petiscos da Dona Tata, chapas que chegam chiando, drinks pra foto e uma carta de vinhos escolhida a dedo. Toque em qualquer prato para ver os detalhes.</p>
-    <div class="acoes"><a class="btn" href="#queridinhos">Ver os queridinhos</a><a class="btn claro" href="#vinhos">Carta de vinhos</a></div>
+<section class="vitrine" id="vitrine" aria-roledescription="carrossel" aria-label="Destaques do Musta">
+  <div class="v-palavra" aria-hidden="true">musta</div>
+  <div class="v-part" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="wrap v-grid">
+    <div class="v-tx">
+      <span class="v-sel">Cardápio · Comida não, felicidade!</span>
+      <h1 id="v-nome">Croquete de Costela</h1>
+      <p id="v-desc"></p>
+      <div class="v-preco" id="v-preco"></div>
+      <div class="acoes"><button class="btn" type="button" id="v-ver">Ver detalhes</button><a class="btn claro" href="index.html#reservas">Reservar mesa</a></div>
+    </div>
+    <div class="v-prato"><div class="v-glow"></div><img id="v-img" src="img/cut-croquete.png" alt="" fetchpriority="high"></div>
+    <div class="v-thumbs" id="v-thumbs" role="tablist" aria-label="Escolha um destaque"></div>
   </div>
-  <div class="foto"><img src="img/croquete.jpg" alt="Croquete de costela do Musta aberto, com vinagrete" fetchpriority="high"><span>Croquete de costela, o carro-chefe</span></div>
-</div></section>
+  <div class="wrap v-rodape"><button type="button" class="v-pausa" id="v-pausa" aria-label="Pausar troca automática">❚❚</button><div class="v-barra"><span id="v-prog"></span></div></div>
+</section>
 
 <div class="barra"><div class="wrap">
   <label class="busca"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="busca" type="search" placeholder="Buscar: picanha, croquete, drink, vinho…" aria-label="Buscar no cardápio"></label>
@@ -331,6 +376,23 @@ function liga(root){root.querySelectorAll('[data-i]').forEach(b=>{b.onclick=()=>
 function vai(id){const t=document.getElementById(id);if(!t)return;const y=t.getBoundingClientRect().top+scrollY-($('trilho').closest('.barra').offsetHeight+8);scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id))return;e.preventDefault();if($('busca').value){$('busca').value='';draw()}vai(id);history.replaceState(null,'','#'+id)});
 
+
+const SL=[{c:'126',img:'cut-croquete',bg:'#1A1611',gl:'#FDC51C'},{c:'140',img:'cut-torresmo',bg:'#5A1E10',gl:'#FF8A3D'},{c:'306',img:'cut-trio',bg:'#2B2B2B',gl:'#FFB000'},{c:'131',img:'cut-frango',bg:'#8A5A00',gl:'#FFE27A'},{c:'145',img:'cut-petit',bg:'#3A1D13',gl:'#F0C27B'},{c:'801',img:'cut-lixo',bg:'#3F4A0E',gl:'#E8F03C'}];
+let VI=0,VT=null,VP=false,V0=0;const RED=matchMedia('(prefers-reduced-motion:reduce)').matches,DUR=6000;
+function vMostra(n,anim=true){VI=(n+SL.length)%SL.length;const s=SL[VI],it=IDX.find(i=>i.cod===s.c&&i._cat!=='Bar da Fila');if(!it)return;
+  const v=$('vitrine');v.style.setProperty('--bgc',s.bg);v.style.setProperty('--glow',s.gl);
+  $('v-nome').textContent=it.nome.replace(/\s*\(.*\)$/,'');$('v-desc').textContent=it.desc||'';$('v-preco').textContent=it.preco!=null?real(it.preco):'';
+  const im=$('v-img');im.src='img/'+s.img+'.png';im.alt=it.nome;
+  if(anim&&!RED){im.classList.remove('entra');void im.offsetWidth;im.classList.add('entra');const t=document.querySelector('.v-tx');t.classList.remove('entra');void t.offsetWidth;t.classList.add('entra')}
+  $('v-ver').onclick=()=>abre(it._k);
+  document.querySelectorAll('#v-thumbs button').forEach((b,k)=>b.setAttribute('aria-selected',k===VI));V0=performance.now()}
+function vLoop(t){if(!VP&&!RED&&!document.hidden){const f=Math.min(1,(t-V0)/DUR);$('v-prog').style.width=(f*100)+'%';if(f>=1)vMostra(VI+1)}VT=requestAnimationFrame(vLoop)}
+function vitrine(){$('v-thumbs').innerHTML=SL.map((s,k)=>{const it=IDX.find(i=>i.cod===s.c);return `<button type="button" role="tab" aria-label="${esc(it?it.nome:'')}"><img src="img/${s.img}.png" alt=""></button>`}).join('');
+  document.querySelectorAll('#v-thumbs button').forEach((b,k)=>b.onclick=()=>{vMostra(k)});
+  $('v-pausa').onclick=()=>{VP=!VP;$('v-pausa').textContent=VP?'▶':'❚❚';$('v-pausa').setAttribute('aria-label',VP?'Continuar troca automática':'Pausar troca automática');V0=performance.now()};
+  SL.forEach(s=>{const i=new Image();i.src='img/'+s.img+'.png'});
+  if(RED){VP=true;$('v-pausa').hidden=true}
+  vMostra(0,false);requestAnimationFrame(vLoop)}
 function bdf(c){const gs=[...new Set(c.itens.map(i=>i.grupo||''))];
   return `<section class="cat" id="bar-da-fila"><div class="bdf">
   <svg class="blob" style="right:-60px;top:-40px;width:260px" viewBox="0 0 200 200" aria-hidden="true"><path d="M40 10c40-20 120 0 150 40s0 80-20 110-90 40-120 10S0 30 40 10z"/></svg>
@@ -375,7 +437,7 @@ fetch('cardapio.json').then(r=>r.json()).then(d=>{D=d;
   $('carrossel').innerHTML=tops.map(i=>`<button class="qc" type="button" data-i="${i._k}"><span class="im">${i.foto?`<img src="${esc(i.foto)}" alt="${esc(i.nome)}" loading="lazy">`:`<span class="sem"><strong>${esc(i.nome)}</strong></span>`}</span><span class="tx"><b>${esc(i.nome)}</b><span>${preco(i)}</span></span></button>`).join('');
   const an=d.cats.find(c=>c.nome==='Drinks de aniversário');
   if(an)$('anivcols').innerHTML=an.itens.map(i=>`<div><h3>${esc(i.nome)}</h3><ul>${(i.desc||'').split(' · ').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
-  trilho();draw();liga(document);
+  trilho();draw();liga(document);vitrine();
   if(location.hash)setTimeout(()=>vai(decodeURIComponent(location.hash.slice(1))),80)
 }).catch(()=>{$('menu').innerHTML='<p class="vazio">O cardápio não carregou. Peça o cardápio ao garçom.</p>'});
 }
