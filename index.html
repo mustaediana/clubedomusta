@@ -24,6 +24,22 @@
 .pick button small{font-weight:500;font-size:12px;color:var(--mute)}
 .pick button.on{background:var(--y);border-color:var(--y)}
 .pick button:disabled{opacity:.35}
+#dias{display:block;overflow:visible;background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px;max-width:420px;color:var(--k)}
+.cal-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.cal-top b{font-family:"Barlow Condensed";font-size:24px}
+#dias .cal-nav{min-width:44px;min-height:44px;width:44px;padding:0;border-radius:50%;background:var(--k);color:var(--y);font-size:24px;display:grid;place-items:center;border:0}
+#dias .cal-nav:disabled{opacity:.25}
+.cal-sem,.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal-sem span{font-size:13px;font-weight:700;color:var(--mute);padding:4px 0}
+#dias .cal-grid button{min-width:0;min-height:44px;padding:0;border-radius:12px;border:2px solid transparent;background:#fff;color:var(--k);font-weight:700;font-size:17px;display:grid;place-items:center}
+#dias .cal-grid button:not([disabled]){border-color:var(--line)}
+#dias .cal-grid button.on{background:var(--y);border-color:var(--y)}
+#dias .cal-grid button.hj:not(.on){box-shadow:inset 0 0 0 2px var(--k)}
+#dias .cal-grid button:disabled{opacity:1;color:#c4beb0;background:#f1eee6;text-decoration:line-through;cursor:not-allowed}
+#dias .cal-grid button.fe:disabled{background:#e9e5da}
+.cal-leg{margin:10px 0 0;font-size:13px;color:var(--mute);display:flex;align-items:center;gap:6px}
+.cal-leg .lg{width:16px;height:16px;border-radius:5px;background:#e9e5da;display:inline-block}
+
 .grid-h{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
 .grid-h button{background:#fff;color:var(--k);border:2px solid var(--line);min-height:50px;border-radius:12px;padding:0}
 .grid-h button.on{background:var(--y);border-color:var(--y)}
@@ -148,7 +164,7 @@
 </div></footer>
 
 <script src="config.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="vendor/supabase-2.45.4.js"></script>
 <script>
 {
 const C=window.MUSTA||{},$=i=>document.getElementById(i);
@@ -170,16 +186,30 @@ if(C.INSTAGRAM){$('insta').href='https://instagram.com/'+C.INSTAGRAM;$('insta').
 if(C.WHATSAPP){const a=document.createElement('a');a.href='https://wa.me/55'+dig(C.WHATSAPP);a.textContent=' · WhatsApp';$('zapf').append(a)}
 
 // ---------- Reservas ----------
-let CFG={},R={p:2,d:'',h:'',livres:null},ESP={};
+let CFG={},R={p:2,d:'',h:'',livres:null},ESP={},MV=null;
+Object.entries(C.DIAS_ESPECIAIS||{}).forEach(([k,v])=>ESP[k]={data:k,aberto:v});
 const aberto=d=>{const e=ESP[ymd(d)];return e?e.aberto:d.getDay()>1};
 function primeiroDia(){const t=new Date();if(t.getHours()>=16)t.setDate(t.getDate()+1);let n=0;while(!aberto(t)&&n++<30)t.setDate(t.getDate()+1);R.d=ymd(t)}
 primeiroDia();
 const hm=t=>t.slice(0,5).replace(':','h').replace('h00','h');
 function stepper(menos,mais,out,get,set){$(menos).onclick=()=>{set(Math.max(1,get()-1));$(out).textContent=get()};$(mais).onclick=()=>{set(Math.min(40,get()+1));$(out).textContent=get()}}
 stepper('pmenos','pmais','pnum',()=>R.p,v=>{R.p=v;resumo()});
-function dias(){const h=new Date();$('dias').innerHTML=Array.from({length:21},(_,i)=>new Date(h.getFullYear(),h.getMonth(),h.getDate()+i)).filter(d=>aberto(d)&&!(ymd(d)===ymd(h)&&h.getHours()>=16)).map((d,_i)=>{const v=ymd(d),i=Math.round((d-new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5);
-  return `<button type="button" data-d="${v}" class="${v===R.d?'on':''}"><small>${i===0?'hoje':i===1?'amanhã':SEM[d.getDay()]}</small><b>${d.getDate()}/${pad(d.getMonth()+1)}</b></button>`}).join('');
-  [...$('dias').children].forEach(b=>b.onclick=()=>{R.d=b.dataset.d;dias();horas();vagas()})}
+const LIM=60;
+function podeDia(d){const h=new Date(),hj=new Date(h.getFullYear(),h.getMonth(),h.getDate());
+  if(d<hj)return false;if((d-hj)/864e5>LIM)return false;if(!aberto(d))return false;
+  if(ymd(d)===ymd(h)&&h.getHours()>=16)return false;return true}
+function dias(){
+  const[a,m]=R.d.split('-').map(Number);if(!MV)MV=new Date(a,m-1,1);
+  const h=new Date(),ini=new Date(h.getFullYear(),h.getMonth(),1),fim=new Date(h.getFullYear(),h.getMonth(),h.getDate()+LIM);
+  const y=MV.getFullYear(),mo=MV.getMonth(),n=new Date(y,mo+1,0).getDate(),off=new Date(y,mo,1).getDay();
+  let g='';for(let i=0;i<off;i++)g+='<span></span>';
+  for(let d=1;d<=n;d++){const dt=new Date(y,mo,d),v=ymd(dt),ok=podeDia(dt),fech=!aberto(dt);
+    g+=`<button type="button" data-d="${v}" class="${v===R.d?'on':''}${fech?' fe':''}${v===ymd(h)?' hj':''}" ${ok?'':'disabled aria-disabled="true"'} aria-label="${d} de ${MES[mo]}${fech?', fechado':''}">${d}</button>`}
+  $('dias').innerHTML=`<div class="cal-top"><button type="button" class="cal-nav" id="calant" aria-label="Mês anterior" ${MV<=ini?'disabled':''}>‹</button><b>${MES[mo][0].toUpperCase()+MES[mo].slice(1)} ${y}</b><button type="button" class="cal-nav" id="calprox" aria-label="Próximo mês" ${new Date(y,mo+1,1)>fim?'disabled':''}>›</button></div>
+  <div class="cal-sem">${['D','S','T','Q','Q','S','S'].map(x=>`<span>${x}</span>`).join('')}</div><div class="cal-grid">${g}</div>
+  <p class="cal-leg"><span class="lg"></span> Dias em cinza: o Musta está fechado.</p>`;
+  $('calant').onclick=()=>{MV=new Date(y,mo-1,1);dias()};$('calprox').onclick=()=>{MV=new Date(y,mo+1,1);dias()};
+  $('dias').querySelectorAll('.cal-grid button:not([disabled])').forEach(b=>b.onclick=()=>{R.d=b.dataset.d;dias();horas();vagas()})}
 function horas(){const ini=(CFG.hora_inicio||'17:00').slice(0,5),fim=(CFG.hora_limite||'19:00').slice(0,5),o=[];let[h,m]=ini.split(':').map(Number);
   while(pad(h)+':'+pad(m)<=fim){o.push(pad(h)+':'+pad(m));m+=30;if(m>=60){m-=60;h++}}
   const agora=new Date(),hoje=R.d===ymd(agora),ag=pad(agora.getHours())+':'+pad(agora.getMinutes());

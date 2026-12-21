@@ -4,5 +4,8 @@ window.MUSTA = {
   SUPABASE_KEY: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImlvcGNzbGd5cmZ1dXprcGFraXdmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc4MTMxNDIsImV4cCI6MjExMzM4OTE0Mn0.KwpBoXwsDwnm8NS02DPfEDFwPn_MWI16x3ozZLILq4w",          // chave "anon public" (pode ficar no site)
   ENDERECO: "Av. Guerino Giubert, 32, Colina, Linhares/ES",
   INSTAGRAM: "musta_ofiicial",
-  WHATSAPP: "27999630554"             // número do Musta com DDD, só números
+  WHATSAPP: "27999630554",            // número do Musta com DDD, só números
+  // Dias fora do normal (escala de fim de ano). true = abre; false = fechado.
+  // O banco (tabela dias_especiais) também tem esses dias; isto garante o calendário mesmo se o banco demorar.
+  DIAS_ESPECIAIS: {"2026-12-24":false,"2026-12-27":true,"2026-12-28":true,"2026-12-31":false,"2027-01-01":false,"2027-01-02":false}
 };
