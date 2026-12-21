@@ -14,7 +14,7 @@
 <style>
 :root{--paper:#FBF5E8;--ink:#1A1611;--y:#FDC51C;--gold:#D9A400;--ember:#2A2118;--wine:#3E101B;--mute:#6E6658;--line:#E8DFCB;--r:18px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:150px;-webkit-text-size-adjust:100%}
+html{scroll-padding-top:170px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
 h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:.95;margin:0}
 a{color:inherit}
@@ -270,6 +270,8 @@ function abre(k){const i=IDX[k];if(!i)return;
 $('fechar').onclick=()=>$('dl').close();
 $('dl').addEventListener('click',e=>{if(e.target===$('dl'))$('dl').close()});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)abre(+b.dataset.i)});
+function vai(id){const t=document.getElementById(id);if(!t)return;const y=t.getBoundingClientRect().top+scrollY-($('trilho').closest('.barra').offsetHeight+8);scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;const id=a.getAttribute('href').slice(1);if(!id||!document.getElementById(id))return;e.preventDefault();if($('busca').value){$('busca').value='';draw()}vai(id);history.replaceState(null,'','#'+id)});
 
 function draw(){
   const q=norm($('busca').value.trim());
@@ -298,7 +300,7 @@ function trilho(){
 
 let io;
 function obs(){io?.disconnect();const as=[...document.querySelectorAll('#trilho a')];
-  io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){as.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})})}},{rootMargin:'-160px 0px -65% 0px'});
+  io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){as.forEach(a=>{const on=a.getAttribute('href')==='#'+e.target.id;a.classList.toggle('on',on);if(on){const r=$('trilho');r.scrollTo({left:a.offsetLeft-r.offsetLeft-r.clientWidth/2+a.offsetWidth/2})}})}},{rootMargin:'-160px 0px -65% 0px'});
   document.querySelectorAll('#queridinhos,.cat,#vinhos,#aniversario').forEach(s=>io.observe(s))}
 
 $('busca').addEventListener('input',draw);
@@ -309,7 +311,7 @@ fetch('cardapio.json').then(r=>r.json()).then(d=>{D=d;
   const an=d.cats.find(c=>c.nome==='Drinks de aniversário');
   if(an)$('anivcols').innerHTML=an.itens.map(i=>`<div><h3>${esc(i.nome)}</h3><ul>${(i.desc||'').split(' · ').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
   trilho();draw();
-  if(location.hash){const t=document.querySelector(location.hash);if(t)setTimeout(()=>t.scrollIntoView(),50)}
+  if(location.hash)setTimeout(()=>vai(decodeURIComponent(location.hash.slice(1))),80)
 }).catch(()=>{$('menu').innerHTML='<p class="vazio">O cardápio não carregou. Peça o cardápio ao garçom.</p>'});
 }
 </script>
