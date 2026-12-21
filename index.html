@@ -53,6 +53,7 @@
 .chamado{background:var(--y);border-radius:18px;padding:24px;text-align:center}
 .chamado h3{font-size:44px}
 .hidden{display:none!important}
+.regra{margin-top:18px;border:2px solid var(--y);border-radius:16px;padding:14px 16px}.regra b{color:var(--y)}.regra p{margin:6px 0 0;color:#e9e2d2}
 </style>
 </head>
 <body>
@@ -129,9 +130,10 @@
     <ul class="perks" id="perks">
       <li>Prêmio a cada visitas no Musta</li>
       <li>Presente no seu aniversário</li>
-      <li>Os 3 que mais vierem no mês ganham um box do Musta em casa</li>
+      <li>Mais de 5 visitas no mês: você concorre ao Box surpresa do Musta em casa</li>
       <li>Novidades e noites especiais primeiro</li>
     </ul>
+    <div class="regra"><b>Como a visita conta</b><p>Na hora de fechar a conta, fale o seu nome ou WhatsApp para o garçom. A equipe marca a visita com o número da sua comanda. Conta como visita a conta com consumo a partir de <b id="minp">R$ 150</b> por pessoa.</p></div>
   </div>
   <form id="fclube" class="card">
     <label for="c_nome" style="margin-top:0">Seu nome</label><input id="c_nome" autocomplete="name" required>
@@ -273,7 +275,9 @@ if(sb){tick();setInterval(tick,15000)}
 if(sb)sb.from('config').select('premio_cada,premio,cortesia_aniv,hora_inicio,hora_limite').eq('id',1).maybeSingle().then(({data})=>{if(!data)return;CFG=data;horas();vagas();
   const li=$('perks').children;
   if(CFG.premio_cada&&CFG.premio)li[0].textContent=`A cada ${CFG.premio_cada} visitas você ganha ${lc(CFG.premio)}`;
-  if(CFG.cortesia_aniv)li[1].textContent=`No seu aniversário: ${lc(CFG.cortesia_aniv)}`});
+  if(CFG.cortesia_aniv)li[1].textContent=`No seu aniversário: ${lc(CFG.cortesia_aniv)}`;
+  if(CFG.box_visitas)li[2].textContent=`Mais de ${CFG.box_visitas-1} visitas no mês: você concorre ao Box surpresa do Musta em casa`;
+  if(CFG.minimo_pessoa!=null)$('minp').textContent=(+CFG.minimo_pessoa).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})});
 
 // ---------- Clube ----------
 $('fclube').addEventListener('submit',async e=>{e.preventDefault();const m=$('cmsg');if(!sb)return falha(m,'Estamos terminando de ligar o sistema.');

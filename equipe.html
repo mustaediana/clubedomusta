@@ -24,6 +24,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 @media print{body>*:not(#printwrap){display:none!important}#printwrap{display:block!important}}
 #printwrap{display:none}.placa{width:48%;display:inline-block;margin:1%;border:3px solid #141310;border-radius:14px;padding:22px;text-align:center;page-break-inside:avoid;font-family:"Barlow Condensed",sans-serif}
 .placa .t{font-size:26px;font-weight:700}.placa .n{font-size:54px;font-weight:800;line-height:1}.placa .h{font-size:34px;font-weight:800}
+.hidden{display:none!important}
+.vform{flex:1 1 100%;background:#fff8e1;border:2px solid var(--y);border-radius:14px;padding:12px;margin-top:8px}.vgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.vgrid label{margin:0;font-size:14px}@media(max-width:560px){.vgrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -48,7 +50,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
     <label for="n_zap">WhatsApp com DDD</label><input id="n_zap" inputmode="tel" required autocomplete="off">
     <label>Aniversário</label><div class="two"><select id="n_dia" required></select><select id="n_mes" required></select></div>
     <label class="ck" style="margin-top:12px"><input type="checkbox" id="n_ok" required> Cliente aceita receber avisos no WhatsApp</label>
-    <label class="ck"><input type="checkbox" id="n_vis" checked> Contar a visita de hoje</label>
+    <p class="sm">Depois de cadastrar, marque a visita com o número da comanda.</p><input type="checkbox" id="n_vis" hidden>
     <button class="y" style="margin-top:12px">Cadastrar</button><div id="nmsg" class="msg"></div>
   </form>
 </div>
@@ -69,7 +71,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 <div id="v-painel" class="v">
   <h2>Como está o Clube</h2>
   <div class="kpis" id="kpis"></div>
-  <div class="card" style="margin-bottom:14px"><h2 id="toptit">Top 3 do mês</h2><p class="sm" style="margin:0">Ganham o box no fim do mês. Peça o endereço só para eles.</p><ul id="top3" class="list"></ul></div>
+  <div class="card" style="margin-bottom:14px"><h2 id="toptit">Box surpresa do Musta</h2><p class="sm" style="margin:0" id="boxinfo">Quem tiver mais de 5 visitas no mês concorre ao box surpresa em casa. Peça o endereço só para quem concorre.</p><ul id="top3" class="list"></ul></div>
   <div class="grid2">
     <div class="card"><h2>Aniversariantes da semana</h2><ul id="aniv" class="list"></ul></div>
     <div class="card"><h2>Visitas por dia</h2><div id="barras"></div></div>
@@ -87,6 +89,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
   <label for="a_lug">Lugares no salão</label><input id="a_lug" type="number" min="0">
   <label for="a_pct">% do salão para reserva</label><input id="a_pct" type="number" min="0" max="100">
   <div class="two"><div><label for="a_ini">Reservas a partir de</label><input id="a_ini" type="time"></div><div><label for="a_lim">Reservas até</label><input id="a_lim" type="time"></div></div>
+  <label for="a_min">Consumo mínimo por pessoa para contar visita (R$)</label><input id="a_min" type="number" min="0" step="1">
+  <label for="a_box">Visitas no mês para concorrer ao box surpresa</label><input id="a_box" type="number" min="1">
   <label for="a_cada">Prêmio a cada quantas visitas</label><input id="a_cada" type="number" min="0">
   <label for="a_pre">Qual é o prêmio</label><input id="a_pre">
   <label for="a_aniv">Presente de aniversário</label><input id="a_aniv">
@@ -138,7 +142,19 @@ const premio=n=>{const k=+CFG.premio_cada;return k>0&&n>0&&n%k===0};
 function linha(m){const r=resumo(m),k=+CFG.premio_cada;
   return `<li><div><div class="nm">${esc(m.nome)} ${premio(r.n)?`<span class="badge">Ganhou ${esc(CFG.premio||'o prêmio')}</span>`:''}</div>
   <div class="sm">${esc(fone(m.zap))} · ${r.n} visita${r.n===1?'':'s'}${r.ult?' · última '+br(r.ult):''}${k>0?` · faltam ${k-(r.n%k)} p/ prêmio`:''}</div></div>
-  ${r.hojeJa?`<div class="row"><span class="badge" style="background:var(--ok);color:#fff">Visita de hoje marcada</span><button class="ghost" data-desf="${esc(m.id)}">Desfazer</button></div>`:`<button class="y" data-vis="${esc(m.id)}">+ Visita hoje</button>`}</li>`}
+  ${r.hojeJa?`<div class="row"><span class="badge" style="background:var(--ok);color:#fff">Visita de hoje marcada</span><button class="ghost" data-desf="${esc(m.id)}">Desfazer</button></div>`:`<button class="y" data-abre="${esc(m.id)}">+ Visita hoje</button>`}
+  <form class="vform hidden" id="vf_${esc(m.id)}" data-m="${esc(m.id)}"><div class="vgrid"><label>Nº da comanda<input name="comanda" inputmode="numeric" required></label><label>Valor da conta (R$)<input name="valor" inputmode="decimal" placeholder="0,00" required></label><label>Pessoas na mesa<input name="pessoas" type="number" min="1" max="40" value="2" required></label></div><p class="sm vcalc">Mínimo de ${real(MIN())} por pessoa.</p><button class="y" type="submit">Confirmar visita</button></form></li>`}
+const MIN=()=>+(CFG.minimo_pessoa||150);
+const real=v=>(+v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=v=>+String(v||'').replace(/\./g,'').replace(',','.')||0;
+function vcalc(f){const v=num(f.valor.value),p=+f.pessoas.value||0,el=f.querySelector('.vcalc'),b=f.querySelector('button');
+  if(!v||!p){el.className='sm vcalc';el.textContent=`Mínimo de ${real(MIN())} por pessoa.`;b.disabled=true;return}
+  const pp=v/p,ok=pp>=MIN();el.className='vcalc msg '+(ok?'ok':'bad');el.textContent=ok?`${real(pp)} por pessoa. Pode marcar a visita.`:`${real(pp)} por pessoa. Abaixo do mínimo de ${real(MIN())}: não conta como visita.`;b.disabled=!ok||!f.comanda.value.trim()}
+document.addEventListener('input',e=>{const f=e.target.closest('.vform');if(f)vcalc(f)});
+document.addEventListener('submit',async e=>{const f=e.target.closest('.vform');if(!f)return;e.preventDefault();vcalc(f);const b=f.querySelector('button');if(b.disabled)return;b.disabled=true;
+  const{error}=await sb.from('visitas').insert({membro:f.dataset.m,data:hoje(),comanda:f.comanda.value.trim(),valor:num(f.valor.value),pessoas:+f.pessoas.value});
+  if(error){const el=f.querySelector('.vcalc');el.className='vcalc msg bad';el.textContent=/minimo/.test(error.message)?`Abaixo do mínimo de ${real(MIN())} por pessoa.`:/duplicate|unique/.test(error.message)?'A visita de hoje já foi marcada.':'Não salvou. Tente de novo.';b.disabled=false;return}
+  await carregar()});
 function mesa(){const q=$('busca').value.trim().toLowerCase(),qd=dig(q);
   if(!q){$('achados').innerHTML='';return}
   const r=M.filter(m=>m.nome.toLowerCase().includes(q)||(qd.length>=3&&m.zap.includes(qd))).slice(0,12);
@@ -148,10 +164,11 @@ $('busca').addEventListener('input',mesa);
 function painel(){const h=hoje(),s7=addD(h,-6),s30=addD(h,-29),tot=M.length,volt=M.filter(m=>resumo(m).n>=2).length;
   const k=[['Membros',tot,1],['Novos em 7 dias',M.filter(m=>(m.criado_em||'').slice(0,10)>=s7).length],['Visitas em 7 dias',V.filter(v=>v.data>=s7).length],['Visitas em 30 dias',V.filter(v=>v.data>=s30).length],['Voltaram (2+)',(tot?Math.round(volt/tot*100):0)+'%',0,`${volt} de ${tot}`]];
   $('kpis').innerHTML=k.map(([l,v,hl,s])=>`<div class="kpi${hl?' hl':''}"><div class="big">${esc(v)}</div><div>${esc(l)}</div>${s?`<div class="sm">${esc(s)}</div>`:''}</div>`).join('');
-  const mes=h.slice(0,7);$('toptit').textContent=`Top 3 de ${MES[+mes.slice(5)-1]}/${mes.slice(0,4)}`;
+  const mes=h.slice(0,7),bx=+(CFG.box_visitas||6);$('toptit').textContent=`Box surpresa de ${MES[+mes.slice(5)-1]}/${mes.slice(0,4)}`;
+  $('boxinfo').textContent=`Concorre quem tiver ${bx} visitas ou mais no mês (mais de ${bx-1}). Peça o endereço só para quem concorre.`;
   if(!document.activeElement?.closest('#top3')){const cnt={};V.filter(v=>v.data.startsWith(mes)).forEach(v=>cnt[v.membro]=(cnt[v.membro]||0)+1);
-    const rk=M.map(m=>({m,c:cnt[m.id]||0})).filter(x=>x.c).sort((a,b)=>b.c-a.c||a.m.nome.localeCompare(b.m.nome)),top=rk.slice(0,3),emp=top.length===3&&rk[3]?.c===top[2].c;
-    $('top3').innerHTML=top.length?top.map((x,i)=>`<li><div style="flex:1 1 240px"><div class="nm"><span class="badge">${i+1}º</span> ${esc(x.m.nome)}</div><div class="sm">${x.c} visitas no mês · ${esc(fone(x.m.zap))}</div>${x.m.endereco?`<div>${esc(x.m.endereco)}</div>`:`<div class="row" style="margin-top:6px"><input id="end_${esc(x.m.id)}" placeholder="Endereço para o box" style="flex:1 1 180px"><button class="y" data-end="${esc(x.m.id)}">Salvar</button></div>`}</div></li>`).join('')+(emp?'<li class="sm">Empate no 3º lugar: decidam quem leva.</li>':''):'<li class="sm">Ninguém visitou este mês ainda.</li>'}
+    const rk=M.map(m=>({m,c:cnt[m.id]||0})).filter(x=>x.c).sort((a,b)=>b.c-a.c||a.m.nome.localeCompare(b.m.nome)),top=rk.filter(x=>x.c>=bx),perto=rk.filter(x=>x.c<bx&&x.c>=bx-2).slice(0,5);
+    $('top3').innerHTML=(top.length?top.map(x=>`<li><div style="flex:1 1 240px"><div class="nm"><span class="badge">Concorre</span> ${esc(x.m.nome)}</div><div class="sm">${x.c} visitas no mês · ${esc(fone(x.m.zap))}</div>${x.m.endereco?`<div>${esc(x.m.endereco)}</div>`:`<div class="row" style="margin-top:6px"><input id="end_${esc(x.m.id)}" placeholder="Endereço para o box" style="flex:1 1 180px"><button class="y" data-end="${esc(x.m.id)}">Salvar</button></div>`}</div></li>`).join(''):'<li class="sm">Ninguém chegou lá ainda este mês.</li>')+(perto.length?`<li class="sm">Quase lá: ${perto.map(x=>`${esc(x.m.nome.split(' ')[0])} (${x.c})`).join(', ')}</li>`:'')}
   const sem=Array.from({length:7},(_,i)=>{const d=new Date();d.setDate(d.getDate()+i);return pad(d.getMonth()+1)+'-'+pad(d.getDate())});
   const an=M.filter(m=>sem.includes(m.aniv)).sort((a,b)=>sem.indexOf(a.aniv)-sem.indexOf(b.aniv));
   $('aniv').innerHTML=an.length?an.map(m=>{const t=encodeURIComponent(`Oi, ${m.nome.split(' ')[0]}! Feliz aniversário do Clube do Musta!${CFG.cortesia_aniv?' Seu presente: '+CFG.cortesia_aniv+'.':''} Vem comemorar com a gente!`);
@@ -168,7 +185,8 @@ $('fbusca').addEventListener('input',membros);$('ford').addEventListener('change
 function tudo(){mesa();painel();membros()}
 
 let ocup=false;
-document.addEventListener('click',async e=>{const b=e.target.closest('button[data-vis],button[data-desf],button[data-end],button[data-rst]');if(!b||ocup)return;e.preventDefault();ocup=true;b.disabled=true;let r;
+document.addEventListener('click',async e=>{const ab=e.target.closest('button[data-abre]');if(ab){const f=$('vf_'+ab.dataset.abre);f.classList.toggle('hidden');if(!f.classList.contains('hidden')){vcalc(f);f.comanda.focus()}return}
+  const b=e.target.closest('button[data-vis],button[data-desf],button[data-end],button[data-rst]');if(!b||ocup)return;e.preventDefault();ocup=true;b.disabled=true;let r;
   if(b.dataset.vis)r=await sb.from('visitas').insert({membro:b.dataset.vis,data:hoje()});
   else if(b.dataset.desf)r=await sb.from('visitas').delete().eq('membro',b.dataset.desf).eq('data',hoje());
   else if(b.dataset.end){const v=$('end_'+b.dataset.end).value.trim();if(v)r=await sb.from('membros').update({endereco:v}).eq('id',b.dataset.end);b.blur()}
@@ -181,8 +199,7 @@ $('fnovo').addEventListener('submit',async e=>{e.preventDefault();const m=$('nms
   if(M.some(x=>x.zap===zap)){m.textContent='Esse WhatsApp já é do Clube.';$('busca').value=zap;mesa();return}
   const{data,error}=await sb.from('membros').insert({nome:$('n_nome').value.trim(),zap,aniv:$('n_mes').value+'-'+$('n_dia').value,aceita_avisos:true,origem:'mesa'}).select('id').single();
   if(error){m.textContent='Não salvou. Tente de novo.';return}
-  if($('n_vis').checked)await sb.from('visitas').insert({membro:data.id,data:hoje()});
-  m.className='msg ok';m.textContent='Cadastrado!';e.target.reset();$('n_vis').checked=true;carregar()});
+  m.className='msg ok';m.textContent='Cadastrado! Agora marque a visita com a comanda.';e.target.reset();$('busca').value=zap;await carregar();mesa();const f=$('vf_'+data.id);if(f){f.classList.remove('hidden');vcalc(f);f.scrollIntoView({block:'center'})}});
 
 // Reservas
 $('rd').value=hoje();$('rd').addEventListener('change',carregaReservas);
@@ -215,9 +232,10 @@ document.addEventListener('click',async e=>{const a=e.target.closest('a[data-cha
 setInterval(()=>{if(logado&&location.hash==='#fila')carregaFila()},20000);
 
 // Ajustes
-function preencheCfg(){if(document.activeElement?.closest('#v-ajustes'))return;$('a_lug').value=CFG.lugares_salao??'';$('a_pct').value=CFG.pct_reserva??60;$('a_ini').value=(CFG.hora_inicio||'17:00').slice(0,5);$('a_lim').value=(CFG.hora_limite||'19:00').slice(0,5);$('a_cada').value=CFG.premio_cada??'';$('a_pre').value=CFG.premio||'';$('a_aniv').value=CFG.cortesia_aniv||''}
+function preencheCfg(){if(document.activeElement?.closest('#v-ajustes'))return;$('a_lug').value=CFG.lugares_salao??'';$('a_pct').value=CFG.pct_reserva??60;$('a_ini').value=(CFG.hora_inicio||'17:00').slice(0,5);$('a_lim').value=(CFG.hora_limite||'19:00').slice(0,5);$('a_cada').value=CFG.premio_cada??'';$('a_pre').value=CFG.premio||'';$('a_aniv').value=CFG.cortesia_aniv||'';$('a_min').value=CFG.minimo_pessoa??150;$('a_box').value=CFG.box_visitas??6}
 $('v-ajustes').addEventListener('submit',async e=>{e.preventDefault();const n=v=>v===''?null:+v;
-  const{error}=await sb.from('config').update({lugares_salao:n($('a_lug').value),pct_reserva:n($('a_pct').value)??60,hora_inicio:$('a_ini').value||'17:00',hora_limite:$('a_lim').value||'19:00',premio_cada:n($('a_cada').value),premio:$('a_pre').value.trim()||null,cortesia_aniv:$('a_aniv').value.trim()||null}).eq('id',1);
+  const up={lugares_salao:n($('a_lug').value),pct_reserva:n($('a_pct').value)??60,hora_inicio:$('a_ini').value||'17:00',hora_limite:$('a_lim').value||'19:00',premio_cada:n($('a_cada').value),premio:$('a_pre').value.trim()||null,cortesia_aniv:$('a_aniv').value.trim()||null};if('minimo_pessoa' in CFG)up.minimo_pessoa=n($('a_min').value)??150;if('box_visitas' in CFG)up.box_visitas=n($('a_box').value)??6;
+  const{error}=await sb.from('config').update(up).eq('id',1);
   $('amsg').className='msg '+(error?'bad':'ok');$('amsg').textContent=error?'Não salvou.':'Salvo.';if(!error)carregar()});
 rota();
 }
