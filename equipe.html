@@ -70,6 +70,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 
 <div id="v-painel" class="v">
   <h2>Como está o Clube</h2>
+  <div class="card hoje-aniv" id="anivhoje" style="margin-bottom:14px"></div>
   <div class="kpis" id="kpis"></div>
   <div class="card" style="margin-bottom:14px"><h2 id="toptit">Box surpresa do Musta</h2><p class="sm" style="margin:0" id="boxinfo">Quem tiver mais de 5 visitas no mês concorre ao box surpresa em casa. Peça o endereço só para quem concorre.</p><ul id="top3" class="list"></ul></div>
   <div class="grid2">
@@ -80,8 +81,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 
 <div id="v-membros" class="v">
   <h2>Membros</h2>
-  <div class="row"><input id="fbusca" type="search" placeholder="Filtrar" style="flex:1"><select id="ford" style="width:auto"><option value="v">Mais visitas</option><option value="r">Mais recentes</option><option value="n">Nome</option><option value="s">Sumidos (30+ dias)</option></select></div>
-  <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Nome</th><th>WhatsApp</th><th>Aniversário</th><th>Visitas</th><th>Última</th><th>Desde</th><th>Endereço</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <div class="row"><input id="fbusca" type="search" placeholder="Filtrar" style="flex:1"><select id="ford" style="width:auto"><option value="v">Mais visitas</option><option value="r">Mais recentes</option><option value="n">Nome</option><option value="g">Mais gastaram</option><option value="s">Sumidos (30+ dias)</option></select></div>
+  <div class="scroll" style="margin-top:12px"><table><thead><tr><th>Nome</th><th>WhatsApp</th><th>Aniversário</th><th>Visitas</th><th>Gasto total</th><th>Ticket médio</th><th>No aniversário</th><th>Última</th><th>Desde</th><th>Endereço</th></tr></thead><tbody id="tb"></tbody></table></div>
 </div>
 
 <form id="v-ajustes" class="v card" style="max-width:560px">
@@ -130,18 +131,21 @@ $('sair').addEventListener('click',async e=>{e.preventDefault();await sb.auth.si
 sb.auth.onAuthStateChange((_,s)=>{logado=!!s;rota();if(logado)carregar()});
 
 async function carregar(){
-  const[m,v,c]=await Promise.all([sb.from('membros').select('*'),sb.from('visitas').select('membro,data'),sb.from('config').select('*').eq('id',1).maybeSingle()]);
+  const[m,v,c]=await Promise.all([sb.from('membros').select('*'),sb.from('visitas').select('*'),sb.from('config').select('*').eq('id',1).maybeSingle()]);
   if(m.error){$('lmsg').textContent='Não consegui ler os dados: '+m.error.message;await sb.auth.signOut();return}
   M=m.data||[];V=v.data||[];CFG=c.data||{};preencheCfg();tudo()}
 // atualiza sozinho a cada minuto
 setInterval(()=>{if(logado&&!document.activeElement?.closest('form'))carregar()},60000);
 
-const resumo=m=>{const vs=V.filter(v=>v.membro===m.id).map(v=>v.data).sort();return{n:vs.length,ult:vs.at(-1)||'',hojeJa:vs.includes(hoje())}};
+const perto=(d,aniv)=>{if(!aniv||!d)return false;const[a]=d.split('-');for(const y of [+a-1,+a,+a+1]){const b=new Date(y+'-'+aniv+'T12:00'),x=new Date(d+'T12:00');if(Math.abs(x-b)<=7*864e5)return true}return false};
+const resumo=m=>{const vv=V.filter(v=>v.membro===m.id),vs=vv.map(v=>v.data).sort(),g=vv.reduce((s,v)=>s+(+v.valor||0),0),cv=vv.filter(v=>v.valor!=null).length;
+  return{n:vs.length,ult:vs.at(-1)||'',hojeJa:vs.includes(hoje()),gasto:g,ticket:cv?g/cv:0,aniv:vv.filter(v=>perto(v.data,m.aniv)).length}};
+const R$=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const premio=n=>{const k=+CFG.premio_cada;return k>0&&n>0&&n%k===0};
 
 function linha(m){const r=resumo(m),k=+CFG.premio_cada;
   return `<li><div><div class="nm">${esc(m.nome)} ${premio(r.n)?`<span class="badge">Ganhou ${esc(CFG.premio||'o prêmio')}</span>`:''}</div>
-  <div class="sm">${esc(fone(m.zap))} · ${r.n} visita${r.n===1?'':'s'}${r.ult?' · última '+br(r.ult):''}${k>0?` · faltam ${k-(r.n%k)} p/ prêmio`:''}</div></div>
+  <div class="sm">${esc(fone(m.zap))} · ${r.n} visita${r.n===1?'':'s'}${r.ult?' · última '+br(r.ult):''}${r.gasto?' · gastou '+R$(r.gasto):''}${k>0?` · faltam ${k-(r.n%k)} p/ prêmio`:''}</div></div>
   ${r.hojeJa?`<div class="row"><span class="badge" style="background:var(--ok);color:#fff">Visita de hoje marcada</span><button class="ghost" data-desf="${esc(m.id)}">Desfazer</button></div>`:`<button class="y" data-abre="${esc(m.id)}">+ Visita hoje</button>`}
   <form class="vform hidden" id="vf_${esc(m.id)}" data-m="${esc(m.id)}"><div class="vgrid"><label>Nº da comanda<input name="comanda" inputmode="numeric" required></label><label>Valor da conta (R$)<input name="valor" inputmode="decimal" placeholder="0,00" required></label><label>Pessoas na mesa<input name="pessoas" type="number" min="1" max="40" value="2" required></label></div><p class="sm vcalc">Mínimo de ${real(MIN())} por pessoa.</p><button class="y" type="submit">Confirmar visita</button></form></li>`}
 const MIN=()=>+(CFG.minimo_pessoa||150);
@@ -163,6 +167,10 @@ $('busca').addEventListener('input',mesa);
 
 function painel(){const h=hoje(),s7=addD(h,-6),s30=addD(h,-29),tot=M.length,volt=M.filter(m=>resumo(m).n>=2).length;
   const k=[['Membros',tot,1],['Novos em 7 dias',M.filter(m=>(m.criado_em||'').slice(0,10)>=s7).length],['Visitas em 7 dias',V.filter(v=>v.data>=s7).length],['Visitas em 30 dias',V.filter(v=>v.data>=s30).length],['Voltaram (2+)',(tot?Math.round(volt/tot*100):0)+'%',0,`${volt} de ${tot}`]];
+  const mesK=h.slice(0,7),vm=V.filter(v=>v.data.startsWith(mesK)&&v.valor!=null),fat=vm.reduce((s,v)=>s+(+v.valor),0),pes=vm.reduce((s,v)=>s+(+v.pessoas||0),0),va=V.filter(v=>{const mm=M.find(x=>x.id===v.membro);return v.data.startsWith(mesK)&&mm&&perto(v.data,mm.aniv)}).length;
+  k.push(['Gasto do Clube no mês',R$(fat),0,`${vm.length} conta(s) com comanda`],['Ticket médio por conta',vm.length?R$(fat/vm.length):'—'],['Média por pessoa',pes?R$(fat/pes):'—'],['Visitas de aniversário no mês',va,0,'na semana do aniversário']);
+  const ah=M.filter(m=>m.aniv===h.slice(5));
+  $('anivhoje').innerHTML=`<h2>🎂 Aniversariantes de hoje</h2>`+(ah.length?`<ul class="list">${ah.map(m=>{const t=encodeURIComponent(`Oi, ${m.nome.split(' ')[0]}! Hoje é o seu dia e o Musta quer comemorar com você! 🎉 Feliz aniversário!${CFG.cortesia_aniv?' Seu presente do Clube do Musta: '+CFG.cortesia_aniv+'.':''} Reserve sua mesa: clubedomusta.com.br`);return `<li><div><div class="nm">${esc(m.nome)}</div><div class="sm">${esc(fone(m.zap))}</div></div><a class="btn y" href="https://wa.me/55${esc(m.zap)}?text=${t}" target="_blank" rel="noopener">Mandar parabéns</a></li>`}).join('')}</ul>`:'<p class="sm" style="margin:0">Ninguém faz aniversário hoje.</p>');
   $('kpis').innerHTML=k.map(([l,v,hl,s])=>`<div class="kpi${hl?' hl':''}"><div class="big">${esc(v)}</div><div>${esc(l)}</div>${s?`<div class="sm">${esc(s)}</div>`:''}</div>`).join('');
   const mes=h.slice(0,7),bx=+(CFG.box_visitas||6);$('toptit').textContent=`Box surpresa de ${MES[+mes.slice(5)-1]}/${mes.slice(0,4)}`;
   $('boxinfo').textContent=`Concorre quem tiver ${bx} visitas ou mais no mês (mais de ${bx-1}). Peça o endereço só para quem concorre.`;
@@ -179,8 +187,8 @@ function painel(){const h=hoje(),s7=addD(h,-6),s30=addD(h,-29),tot=M.length,volt
 function membros(){const q=$('fbusca').value.trim().toLowerCase(),o=$('ford').value,s30=addD(hoje(),-30);
   let r=M.map(m=>({m,...resumo(m)})).filter(x=>!q||x.m.nome.toLowerCase().includes(q)||(dig(q)&&x.m.zap.includes(dig(q))));
   if(o==='s')r=r.filter(x=>x.ult&&x.ult<s30);
-  r.sort(o==='v'?(a,b)=>b.n-a.n:o==='r'?(a,b)=>(b.m.criado_em||'').localeCompare(a.m.criado_em||''):o==='s'?(a,b)=>a.ult.localeCompare(b.ult):(a,b)=>a.m.nome.localeCompare(b.m.nome));
-  $('tb').innerHTML=r.map(x=>`<tr><td>${esc(x.m.nome)}</td><td>${esc(fone(x.m.zap))}</td><td>${x.m.aniv?x.m.aniv.slice(3)+'/'+x.m.aniv.slice(0,2):''}</td><td>${x.n}</td><td>${br(x.ult)}</td><td>${br((x.m.criado_em||'').slice(0,10))}</td><td>${esc(x.m.endereco||'')}</td></tr>`).join('')||'<tr><td colspan="7" class="sm">Nenhum membro.</td></tr>'}
+  r.sort(o==='g'?(a,b)=>b.gasto-a.gasto:o==='v'?(a,b)=>b.n-a.n:o==='r'?(a,b)=>(b.m.criado_em||'').localeCompare(a.m.criado_em||''):o==='s'?(a,b)=>a.ult.localeCompare(b.ult):(a,b)=>a.m.nome.localeCompare(b.m.nome));
+  $('tb').innerHTML=r.map(x=>`<tr><td>${esc(x.m.nome)}</td><td>${esc(fone(x.m.zap))}</td><td>${x.m.aniv?x.m.aniv.slice(3)+'/'+x.m.aniv.slice(0,2):''}</td><td>${x.n}</td><td>${R$(x.gasto)}</td><td>${x.ticket?R$(x.ticket):''}</td><td>${x.aniv||''}</td><td>${br(x.ult)}</td><td>${br((x.m.criado_em||'').slice(0,10))}</td><td>${esc(x.m.endereco||'')}</td></tr>`).join('')||'<tr><td colspan="10" class="sm">Nenhum membro.</td></tr>'}
 $('fbusca').addEventListener('input',membros);$('ford').addEventListener('change',membros);
 function tudo(){mesa();painel();membros()}
 
