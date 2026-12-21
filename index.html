@@ -95,6 +95,7 @@ const C=window.MUSTA||{},$=i=>document.getElementById(i);
 const pad=n=>String(n).padStart(2,'0'),dig=s=>String(s||'').replace(/\D/g,'');
 const hoje=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const lc=s=>s?s.charAt(0).toLowerCase()+s.slice(1):s;
 const real=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const sb=C.SUPABASE_URL&&window.supabase?window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY):null;
 const semBanco=el=>{el.className='msg bad';el.textContent='Estamos terminando de ligar o sistema. Tente de novo em breve.'};
@@ -116,8 +117,8 @@ function horarios(){const ini=(CFG.hora_inicio||'17:00').slice(0,5),fim=(CFG.hor
 horarios();
 if(sb)sb.from('config').select('premio_cada,premio,cortesia_aniv,hora_inicio,hora_limite').eq('id',1).maybeSingle().then(({data})=>{if(!data)return;CFG=data;horarios();
   const li=$('perks').children;
-  if(CFG.premio_cada&&CFG.premio)li[0].textContent=`A cada ${CFG.premio_cada} visitas você ganha ${CFG.premio}`;
-  if(CFG.cortesia_aniv)li[1].textContent=`No mês do seu aniversário: ${CFG.cortesia_aniv}`;
+  if(CFG.premio_cada&&CFG.premio)li[0].textContent=`A cada ${CFG.premio_cada} visitas você ganha ${lc(CFG.premio)}`;
+  if(CFG.cortesia_aniv)li[1].textContent=`No seu aniversário: ${lc(CFG.cortesia_aniv)}`;
   vagas()});
 
 // Entrar no clube
@@ -155,7 +156,7 @@ $('fvis').addEventListener('submit',async e=>{e.preventDefault();const r=$('vres
   const h=document.createElement('h3');h.style.fontSize='30px';h.textContent=`Oi, ${data.nome}!`;
   const p=document.createElement('p');p.textContent=`Você veio ${data.total} ${data.total==1?'vez':'vezes'} ao Musta, ${data.mes} neste mês.`;
   box.append(h,p);
-  if(data.premio_cada){const f=data.premio_cada-(data.total%data.premio_cada);const q=document.createElement('p');q.style.fontWeight='700';q.textContent=f===data.premio_cada&&data.total>0?`Você acabou de ganhar ${data.premio||'o prêmio'}! Fale com o garçom.`:`Faltam ${f} visita${f===1?'':'s'} para ganhar ${data.premio||'o prêmio'}.`;box.append(q)}
+  if(data.premio_cada){const f=data.premio_cada-(data.total%data.premio_cada);const q=document.createElement('p');q.style.fontWeight='700';q.textContent=f===data.premio_cada&&data.total>0?`Você acabou de ganhar ${lc(data.premio)||'o prêmio'}! Fale com o garçom.`:`Faltam ${f} visita${f===1?'':'s'} para ganhar ${lc(data.premio)||'o prêmio'}.`;box.append(q)}
   r.append(box);
 });
 
