@@ -139,6 +139,7 @@
 <footer><div class="wrap">
   <h2 style="color:var(--y)">Musta</h2>
   <p id="end"></p>
+  <p><b>Terça a quinta:</b> 17h às 23h · <b>Sexta e sábado:</b> 17h às 23h30</p>
   <p><a id="insta" href="#" rel="noopener">Instagram</a> <span id="zapf"></span></p>
   <p class="sm" style="color:#aaa">Seus dados são usados só pelo Musta para o Clube, as reservas e a fila.</p>
 </div></footer>
@@ -166,11 +167,11 @@ if(C.INSTAGRAM){$('insta').href='https://instagram.com/'+C.INSTAGRAM;$('insta').
 if(C.WHATSAPP){const a=document.createElement('a');a.href='https://wa.me/55'+dig(C.WHATSAPP);a.textContent=' · WhatsApp';$('zapf').append(a)}
 
 // ---------- Reservas ----------
-let CFG={},R={p:2,d:ymd(new Date()),h:'',livres:null};
+let CFG={},R={p:2,d:'',h:'',livres:null};{const t=new Date();while(t.getDay()<2)t.setDate(t.getDate()+1);R.d=ymd(t)}
 const hm=t=>t.slice(0,5).replace(':','h').replace('h00','h');
 function stepper(menos,mais,out,get,set){$(menos).onclick=()=>{set(Math.max(1,get()-1));$(out).textContent=get()};$(mais).onclick=()=>{set(Math.min(40,get()+1));$(out).textContent=get()}}
 stepper('pmenos','pmais','pnum',()=>R.p,v=>{R.p=v;resumo()});
-function dias(){const h=new Date();$('dias').innerHTML=Array.from({length:21},(_,i)=>{const d=new Date(h.getFullYear(),h.getMonth(),h.getDate()+i),v=ymd(d);
+function dias(){const h=new Date();$('dias').innerHTML=Array.from({length:21},(_,i)=>new Date(h.getFullYear(),h.getMonth(),h.getDate()+i)).filter(d=>d.getDay()>1).map((d,_i)=>{const v=ymd(d),i=Math.round((d-new Date(h.getFullYear(),h.getMonth(),h.getDate()))/864e5);
   return `<button type="button" data-d="${v}" class="${v===R.d?'on':''}"><small>${i===0?'hoje':i===1?'amanhã':SEM[d.getDay()]}</small><b>${d.getDate()}/${pad(d.getMonth()+1)}</b></button>`}).join('');
   [...$('dias').children].forEach(b=>b.onclick=()=>{R.d=b.dataset.d;dias();horas();vagas()})}
 function horas(){const ini=(CFG.hora_inicio||'17:00').slice(0,5),fim=(CFG.hora_limite||'19:00').slice(0,5),o=[];let[h,m]=ini.split(':').map(Number);
@@ -194,7 +195,7 @@ $('rbtn').onclick=async()=>{const m=$('rmsg');m.className='msg';m.textContent=''
   const b=$('rbtn');b.disabled=true;m.textContent='Enviando…';
   const{data,error}=await sb.rpc('reservar',{p_nome:$('r_nome').value,p_zap:$('r_zap').value,p_data:R.d,p_hora:R.h,p_pessoas:R.p,p_obs:$('r_obs').value});
   b.disabled=false;
-  const t={lotado:'Não temos mais lugar reservado para esse dia e essa quantidade. Tente menos pessoas ou outro dia.',hora:'Escolha um horário até o limite de reservas.',data:'Escolha uma data a partir de hoje.',zap:'Confira o WhatsApp: DDD + número.',nome:'Escreva seu nome.',pessoas:'Quantidade de pessoas entre 1 e 40.',fechado:'Reservas pelo site abrem em breve.'};
+  const t={lotado:'Não temos mais lugar reservado para esse dia e essa quantidade. Tente menos pessoas ou outro dia.',hora:'Escolha um horário até o limite de reservas.',data:'Escolha uma data a partir de hoje.',zap:'Confira o WhatsApp: DDD + número.',nome:'Escreva seu nome.',pessoas:'Quantidade de pessoas entre 1 e 40.',fechado:'Reservas pelo site abrem em breve.',dia:'Domingo e segunda o Musta não abre.'};
   if(error)return falha(m);
   if(data!=='ok')return falha(m,t[data]);
   m.textContent='';$('roktxt').textContent=$('rres').textContent;$('rform').classList.add('hidden');$('rok').classList.remove('hidden');vagas()};
