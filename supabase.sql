@@ -127,3 +127,11 @@ grant execute on function e_equipe to authenticated;
 
 -- Quem é da equipe (troque pelo e-mail de quem vai usar o painel)
 -- insert into equipe (email) values ('email-da-equipe@exemplo.com');
+
+-- Permissões das tabelas (projetos novos do Supabase não dão sozinhos)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on membros, visitas, reservas to authenticated;
+grant select on equipe to authenticated;
+grant select on config to anon, authenticated;
+grant update on config to authenticated;
+grant usage, select on all sequences in schema public to authenticated;
