@@ -7,5 +7,5 @@ window.MUSTA = {
   WHATSAPP: "27999630554",            // número do Musta com DDD, só números
   // Dias fora do normal (escala de fim de ano). true = abre; false = fechado.
   // O banco (tabela dias_especiais) também tem esses dias; isto garante o calendário mesmo se o banco demorar.
-  DIAS_ESPECIAIS: {"2026-12-24":false,"2026-12-27":true,"2026-12-28":true,"2026-12-31":false,"2027-01-01":false,"2027-01-02":false}
+  DIAS_ESPECIAIS: {"2026-12-24":false,"2026-12-25":false,"2026-12-27":true,"2026-12-28":true,"2026-12-31":false,"2027-01-01":false,"2027-01-02":false}
 };

@@ -40,3 +40,4 @@ begin
   insert into reservas (nome, zap, data, hora, pessoas, obs) values (left(trim(p_nome),80), z, p_data, p_hora, p_pessoas, left(coalesce(p_obs,''),300));
   return 'ok';
 end $$;
+insert into dias_especiais (data, aberto, aviso) values ('2026-12-25', false, 'Natal') on conflict (data) do update set aberto = excluded.aberto, aviso = excluded.aviso;
