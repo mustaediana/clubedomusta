@@ -16,7 +16,8 @@ const AREA=[
 ];
 const lado=y=>y<337?0:y<732?1:2;
 function vizinhas(n){const[x,y]=T[n];return NUMS.filter(k=>{if(k===n)return false;const[a,b]=T[k];if(lado(b)!==lado(y))return false;
-  return Math.abs(b-y)<=8&&Math.abs(a-x)<=170})}
+  const linha=Math.abs(b-y)<=8&&Math.abs(a-x)<=170,coluna=Math.abs(a-x)<=10&&Math.abs(b-y)<=70;
+  if(y<80)return linha&&Math.abs(a-x)<=120;if(lado(y)===2)return linha;return coluna})}
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function lugares(n,o){return (o.lugares&&o.lugares[n])||4}
 function mesa(n,o){

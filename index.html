@@ -100,7 +100,7 @@
         <p class="mesa-dica" id="mdica">Toque na mesa que você quer.</p>
         <div id="pref" class="pref hidden"></div>
         <div id="mapa"></div>
-        <div class="mapa-leg" id="mleg"><span><i></i> Livre</span><span><i class="s"></i> Sua escolha</span><span><i class="o"></i> Já reservada</span><span id="legviz" class="hidden"><i style="background:#fff3c4;border-style:dashed"></i> Do lado, dá para juntar</span><span id="legpq" class="hidden"><i class="f"></i> Pequena para o grupo</span></div>
+        <div class="mapa-leg" id="mleg"><span><i></i> Livre</span><span><i class="s"></i> Sua escolha</span><span><i class="o"></i> Já reservada</span><span id="legviz" class="hidden"><i style="background:#fff3c4;border-style:dashed"></i> Dá para juntar</span><span id="legpq" class="hidden"><i class="f"></i> Pequena para o grupo</span></div>
         <button type="button" class="ghost mesa-tf" id="mtf">Tanto faz, a equipe escolhe</button>
       </div>
       <div class="step">5. Seus dados</div>
@@ -277,8 +277,8 @@ MustaMapa.render($('mapa'),{modo:'cliente',lugares:LUG,fora:FORA,ocupadas:new Ma
   $('mtf').classList.toggle('on',R.tf);$('legpq').classList.toggle('hidden',!(R.p>2&&R.p<=4));$('legviz').classList.toggle('hidden',!vizSel());
   const c=capSel();
   if(R.tf)dica('Combinado: a equipe escolhe a melhor mesa para você.');
-  else if(!R.mesas.size)dica(R.p>4?`Para ${R.p} pessoas, toque na primeira mesa. Depois as mesas do lado acendem para você juntar.`:'Toque na mesa que você quer.');
-  else if(c<R.p){const v=vizSel();dica(v&&v.size?`${R.mesas.size>1?'As':'A'} ${listaM(R.mesas)} (${c} lugares) é sua. Para ${R.p} pessoas, junte com uma mesa do lado: ${listaM(v).replace(/^mesas? /,'')}.`:`A ${listaM(R.mesas)} não tem mesa livre do lado para juntar. Toque em outra mesa.`,!(v&&v.size))}
+  else if(!R.mesas.size)dica(R.p>4?`Para ${R.p} pessoas, toque na primeira mesa. Depois as mesas vizinhas acendem para você juntar.`:'Toque na mesa que você quer.');
+  else if(c<R.p){const v=vizSel();dica(v&&v.size?`${R.mesas.size>1?'As':'A'} ${listaM(R.mesas)} (${c} lugares) ${R.mesas.size>1?'são suas':'é sua'}. Para ${R.p} pessoas, junte com uma mesa vizinha: ${listaM(v).replace(/^mesas? /,'').replace(/ e (\d+)$/,' ou $1')}.`:`${R.mesas.size>1?'Essas mesas não têm':'A '+listaM(R.mesas)+' não tem'} mesa vizinha livre para juntar. Toque em outra mesa.`,!(v&&v.size))}
   else dica(R.mesas.size===1?`Mesa ${listaM(R.mesas).slice(5)}, ${c} lugares. É sua! Toque em outra para trocar.`:`Você escolheu as ${listaM(R.mesas)} (${c} lugares). Toque de novo para trocar.`);
   resumo()}
 function tocaMesa(n){R.tf=false;
