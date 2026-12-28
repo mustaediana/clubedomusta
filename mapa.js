@@ -31,27 +31,28 @@ function mesa(n,o){
 <g class="ch">${ch}</g><rect class="tb" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="9"/>
 <text class="nu" y="${fora_?10:9}">${String(n).padStart(2,'0')}</text>${st==='oc'&&o.modo==='cliente'?'<text class="rs" y="33">Reservada</text>':''}${st==='sel'?`<circle class="ok" cx="${w/2}" cy="${-h/2}" r="11"/><path class="okv" d="M${w/2-5} ${-h/2}l3.5 3.5 6-7"/>`:''}</g>`}
 function svg(o){
-  const plantas=[[34,112],[84,140],[136,110],[188,140],[238,112]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle class="fo1" cx="-9" cy="3" r="14"/><circle class="fo1" cx="9" cy="4" r="13"/><circle class="fo2" cx="0" cy="-7" r="14"/><circle class="fo3" cx="-3" cy="-10" r="5"/></g>`).join('');
+  const plantas=[[40,124],[104,138],[170,124],[234,138]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle class="vaso" r="13"/>${[0,51,103,154,206,257,309].map(r=>`<path class="fo2" transform="rotate(${r})" d="M0 0C6-8 6-22 0-30C-6-22-6-8 0 0Z"/>`).join('')}<circle class="fo3" r="4"/></g>`).join('');
 const tabuas=[...Array(9)].map((_,i)=>`<path d="M${405+i*32} 84V186"/>`).join('');
   const sofa=[...Array(8)].map((_,i)=>`<rect class="almo" x="${128+i*75}" y="1078" width="69" height="62" rx="10"/>`).join('');
   const pedras=[...Array(18)].map((_,i)=>`<path d="M${(i*41)%745} 0v76"/>`).join('');
   return `<svg class="mapa-svg" viewBox="-4 -4 753 1178" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Mapa das mesas do Musta">
-<defs><pattern id="piso" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#FAF5EA"/><path d="M40 0H0V40" fill="none" stroke="#EDE3CF" stroke-width="1.5"/></pattern>
+<defs><pattern id="piso" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#E6E4DF"/><path d="M40 0H0V40" fill="none" stroke="#DCD9D2" stroke-width="1"/></pattern>
 <pattern id="calc" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="28" height="28" fill="#E4DED2"/><path d="M28 0H0V28" fill="none" stroke="#D3CBBB" stroke-width="2"/></pattern>
-<pattern id="coz" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="14" height="14" fill="#2A2621"/><path d="M0 0V14" stroke="#3A342C" stroke-width="5"/></pattern>
+<pattern id="coz" width="24" height="16" patternUnits="userSpaceOnUse"><rect width="24" height="16" fill="#E8E1D4"/><rect x="1" y="1" width="22" height="6" rx="1" fill="#C99A84"/><rect x="-11" y="9" width="22" height="6" rx="1" fill="#C0907A"/><rect x="13" y="9" width="22" height="6" rx="1" fill="#C0907A"/></pattern>
+<pattern id="bloq" width="36" height="24" patternUnits="userSpaceOnUse"><rect width="36" height="24" fill="#CFCCC6"/><rect x="1.5" y="1.5" width="33" height="9" rx="2" fill="#D9D6D0"/><rect x="-16.5" y="13.5" width="33" height="9" rx="2" fill="#D6D3CC"/><rect x="19.5" y="13.5" width="33" height="9" rx="2" fill="#D6D3CC"/></pattern>
 <pattern id="kids" width="30" height="30" patternUnits="userSpaceOnUse"><rect width="30" height="30" fill="#FDF1C8"/><rect width="15" height="15" fill="#FBE59A"/><rect x="15" y="15" width="15" height="15" fill="#FBE59A"/></pattern></defs>
 <rect class="chao" x="0" y="0" width="745" height="1170" rx="16"/>
 <rect x="3" y="3" width="739" height="74" rx="13" fill="url(#calc)"/><text class="al sm2 cl" transform="translate(18 40) rotate(-90)" y="5">Calçada</text>
 <rect class="cant" x="6" y="82" width="265" height="104" rx="10"/>${plantas}<text class="al bra" x="138" y="182">Canteiro</text>
 <g class="palco"><rect x="405" y="82" width="286" height="104" rx="10"/><g class="tab">${tabuas}</g><circle cx="548" cy="124" r="9" class="mic"/><path class="mic2" d="M548 133v18M536 151h24"/><text class="al bra" x="548" y="178">Palco</text></g>
-<rect x="6" y="192" width="112" height="536" rx="10" fill="url(#coz)"/><text class="al coz" transform="translate(62 460) rotate(-90)" y="8">Cozinha</text>
-<g class="bar"><rect x="609" y="317" width="104" height="402" rx="10"/><path d="M609 396H713M609 483H713M609 602H713"/>
-<text x="661" y="362">Caixa</text><text x="661" y="446">Chopp</text><text x="661" y="548">Cerveja</text><text x="661" y="666">Drinks</text></g>
-<path class="mureta" d="M124 337H603M6 732H716M716 732V1056"/>
+<rect x="6" y="192" width="112" height="536" rx="10" fill="url(#coz)"/><rect x="30" y="392" width="64" height="136" rx="8" fill="#2B2420"/><text class="al coz" transform="translate(62 460) rotate(-90)" y="8">Cozinha</text>
+<g class="bar"><rect x="609" y="317" width="104" height="402" rx="10"/><rect class="topo" x="609" y="317" width="26" height="402" rx="6"/><path d="M635 396H713M635 483H713M635 602H713"/>
+<text x="674" y="362">Caixa</text><text x="674" y="446">Chopp</text><text x="674" y="548">Cerveja</text><text x="674" y="666">Drinks</text></g>
+<rect x="120" y="734" width="596" height="328" fill="url(#bloq)"/><path class="varal" d="M130 770Q421 800 712 770M130 980Q421 1010 712 980"/><circle class="luz" cx="130" cy="770" r="3.5"/><circle class="luz" cx="130" cy="980" r="3.5"/><circle class="luz" cx="178" cy="775" r="3.5"/><circle class="luz" cx="178" cy="985" r="3.5"/><circle class="luz" cx="226" cy="778" r="3.5"/><circle class="luz" cx="226" cy="988" r="3.5"/><circle class="luz" cx="274" cy="781" r="3.5"/><circle class="luz" cx="274" cy="991" r="3.5"/><circle class="luz" cx="322" cy="783" r="3.5"/><circle class="luz" cx="322" cy="993" r="3.5"/><circle class="luz" cx="370" cy="785" r="3.5"/><circle class="luz" cx="370" cy="995" r="3.5"/><circle class="luz" cx="418" cy="785" r="3.5"/><circle class="luz" cx="418" cy="995" r="3.5"/><circle class="luz" cx="466" cy="785" r="3.5"/><circle class="luz" cx="466" cy="995" r="3.5"/><circle class="luz" cx="514" cy="783" r="3.5"/><circle class="luz" cx="514" cy="993" r="3.5"/><circle class="luz" cx="562" cy="781" r="3.5"/><circle class="luz" cx="562" cy="991" r="3.5"/><circle class="luz" cx="610" cy="779" r="3.5"/><circle class="luz" cx="610" cy="989" r="3.5"/><circle class="luz" cx="658" cy="775" r="3.5"/><circle class="luz" cx="658" cy="985" r="3.5"/><circle class="luz" cx="706" cy="771" r="3.5"/><circle class="luz" cx="706" cy="981" r="3.5"/><rect class="jard" x="718" y="736" width="24" height="320" rx="4"/><ellipse class="esp" cx="725" cy="748" rx="3.5" ry="11"/><ellipse class="esp" cx="735" cy="770" rx="3.5" ry="11"/><ellipse class="esp" cx="725" cy="792" rx="3.5" ry="11"/><ellipse class="esp" cx="735" cy="814" rx="3.5" ry="11"/><ellipse class="esp" cx="725" cy="836" rx="3.5" ry="11"/><ellipse class="esp" cx="735" cy="858" rx="3.5" ry="11"/><ellipse class="esp" cx="725" cy="880" rx="3.5" ry="11"/><ellipse class="esp" cx="735" cy="902" rx="3.5" ry="11"/><ellipse class="esp" cx="725" cy="924" rx="3.5" ry="11"/><ellipse class="esp" cx="735" cy="946" rx="3.5" ry="11"/><ellipse class="esp" cx="725" cy="968" rx="3.5" ry="11"/><ellipse class="esp" cx="735" cy="990" rx="3.5" ry="11"/><ellipse class="esp" cx="725" cy="1012" rx="3.5" ry="11"/><ellipse class="esp" cx="735" cy="1034" rx="3.5" ry="11"/><path class="mureta" d="M124 337H603M6 732H716"/>
 <rect class="ban" x="6" y="738" width="112" height="136" rx="10"/><g class="ico" transform="translate(62 790)"><circle cx="-14" cy="-14" r="6"/><path d="M-21-4h14l-2 22h-10z"/><circle cx="14" cy="-14" r="6"/><path d="M5-4h18l-5 12h-8z M10 8h8v10h-8z"/></g><text class="al" x="62" y="850">Banheiros</text>
 <path class="corr" d="M62 940V884M52 896l10-12 10 12"/><text class="al sm2" x="62" y="928" dx="0"> </text>
 <rect class="kid" x="6" y="950" width="110" height="204" rx="10" fill="url(#kids)"/><g class="kidb"><circle cx="40" cy="1010" r="11" fill="#E26D5A"/><circle cx="66" cy="1030" r="9" fill="#5C9BD1"/><circle cx="86" cy="1004" r="8" fill="#6BAA5E"/></g><text class="al" x="61" y="1078">Área kids</text>
-<rect class="sofa" x="120" y="1064" width="612" height="90" rx="18"/>${sofa}<text class="al sofat" x="426" y="1117">Sofá</text>
+<rect class="sofa" x="120" y="1064" width="612" height="90" rx="18"/><rect x="128" y="1144" width="596" height="5" rx="2.5" fill="#FDC51C"/>${sofa}<text class="al sofat" x="426" y="1117">Sofá</text>
 <g class="ent"><rect x="303" y="-4" width="90" height="84" rx="6"/><path d="M309 6v32M309 6a32 32 0 0 1 32 32M387 6v32M387 6a32 32 0 0 0-32 32"/><text x="348" y="66">Entrada</text></g>
 <path class="cir" d="M124 347V722M268 347V722M424 347V722M590 347V722"/>
 ${NUMS.map(n=>mesa(n,o)).join('')}
@@ -59,32 +60,32 @@ ${NUMS.map(n=>mesa(n,o)).join('')}
 const CSS=`.mapa{position:relative}.mapa-svg{display:block;width:100%;height:auto;user-select:none;-webkit-user-select:none;touch-action:manipulation}
 .mapa-svg .chao{fill:url(#piso);stroke:#141310;stroke-width:5}
 .mapa-svg .al{font:600 20px Barlow,sans-serif;fill:#6E6350;text-anchor:middle}.mapa-svg .sm2{font-size:15px}.mapa-svg .cl{fill:#7d7566}
-.mapa-svg .cant{fill:#DCE8CF;stroke:#B9CFA4;stroke-width:2}.mapa-svg .fo1{fill:#8DB872}.mapa-svg .fo2{fill:#6E9E57}.mapa-svg .fo3{fill:#A9CF8E}
+.mapa-svg .cant{fill:#D8D3C8;stroke:#BDB6A7;stroke-width:2}.mapa-svg .vaso{fill:#3A332D}.mapa-svg .fo1{fill:#8DB872}.mapa-svg .fo2{fill:#5E8F4A}.mapa-svg .fo3{fill:#3E6B2E}
 .mapa-svg .bra{fill:#3E4A33;font-size:17px}
 .mapa-svg .palco rect{fill:#D9B98A;stroke:#B8945F;stroke-width:2}.mapa-svg .palco .tab path{stroke:#C7A372;stroke-width:2}.mapa-svg .palco .bra{fill:#4A3820}.mapa-svg .mic{fill:#141310}.mapa-svg .mic2{stroke:#141310;stroke-width:3;fill:none;stroke-linecap:round}
-.mapa-svg .coz{font:600 22px Barlow,sans-serif;fill:#FDC51C;letter-spacing:4px}
-.mapa-svg .bar rect{fill:#141310}.mapa-svg .bar path{stroke:#FDC51C;stroke-width:2;opacity:.5}.mapa-svg .bar text{font:600 18px Barlow,sans-serif;fill:#FDC51C;text-anchor:middle}
+.mapa-svg .coz{font:600 21px Barlow,sans-serif;fill:#F3E6D3;letter-spacing:3px}
+.mapa-svg .bar rect{fill:#F7F6F2;stroke:#CFCBC2;stroke-width:2}.mapa-svg .bar .topo{fill:#8A4B2C;stroke:#6B3820}.mapa-svg .bar path{stroke:#D9D5CC;stroke-width:2}.mapa-svg .bar text{font:600 16px Barlow,sans-serif;fill:#4A3F33;text-anchor:middle}
 .mapa-svg .mureta{stroke:#141310;stroke-width:4;fill:none;stroke-linecap:round}
-.mapa-svg .ban{fill:#E7EEF0;stroke:#C5D3D7;stroke-width:2}.mapa-svg .ico{fill:#6E8A93}
+.mapa-svg .ban{fill:#ECEBE7;stroke:#CFCBC2;stroke-width:2}.mapa-svg .ico{fill:#6E8A93}
 .mapa-svg .corr{stroke:#9E937D;stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:6 6}
 .mapa-svg .kid{stroke:#EDCF6E;stroke-width:2}.mapa-svg .kid+.kidb+text{fill:#6b5410}
-.mapa-svg .sofa{fill:#3B2E25}.mapa-svg .almo{fill:#5A4637;stroke:#2C221B;stroke-width:2}.mapa-svg .sofat{fill:#F3E6D3}
+.mapa-svg .sofa{fill:#6F6E6B}.mapa-svg .almo{fill:#8C8B87;stroke:#5E5D5A;stroke-width:2}.mapa-svg .sofat{fill:#fff}
 .mapa-svg .ent rect{fill:#fff;stroke:#141310;stroke-width:4}.mapa-svg .ent path{fill:none;stroke:#141310;stroke-width:3}
 .mapa-svg .ent text{font:700 18px Barlow,sans-serif;text-anchor:middle;fill:#141310}
 .mapa-svg .cir{stroke:#E3D7BE;stroke-width:2;stroke-dasharray:2 10;stroke-linecap:round;fill:none}
 .mapa-svg .m{cursor:pointer;outline:none}.mapa-svg .m[aria-disabled]{cursor:not-allowed}
-.mapa-svg .tb{fill:#E8CFA3;stroke:#7A5A30;stroke-width:3;transition:fill .15s}.mapa-svg .ch{fill:#3B2E25}
-.mapa-svg .nu{font:700 25px "Barlow Condensed",sans-serif;text-anchor:middle;fill:#2B2016;pointer-events:none}
-.mapa-svg .m-livre:hover .tb,.mapa-svg .m:focus-visible .tb{fill:#F6E2B8}
+.mapa-svg .tb{fill:#9A5533;stroke:#5E2F18;stroke-width:3;transition:fill .15s}.mapa-svg .ch{fill:#B06A3F}.mapa-svg .varal{stroke:#5a5650;stroke-width:1.5;fill:none}.mapa-svg .luz{fill:#FDC51C}.mapa-svg .jard{fill:#2E2A26}.mapa-svg .esp{fill:#5E8F4A}
+.mapa-svg .nu{font:700 25px "Barlow Condensed",sans-serif;text-anchor:middle;fill:#FFE9A8;pointer-events:none}
+.mapa-svg .m-livre:hover .tb,.mapa-svg .m:focus-visible .tb{fill:#B4683F}
 .mapa-svg .m:focus-visible .tb{stroke:#141310;stroke-width:6}
 .mapa-svg .m-sel .tb{fill:#FDC51C;stroke:#141310;stroke-width:4.5}.mapa-svg .m-sel .ch{fill:#141310}.mapa-svg .m-sel .nu{fill:#141310}
 .mapa-svg .ok{fill:#141310;stroke:#fff;stroke-width:2.5}.mapa-svg .okv{fill:none;stroke:#FDC51C;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .mapa-svg .rs{font:600 14px Barlow,sans-serif;text-anchor:middle;fill:#7a7262;pointer-events:none}.mapa-svg .m-oc .tb{fill:#D9D5CC;stroke:#ABA597}.mapa-svg .m-oc .ch{fill:#BDB7AA}.mapa-svg .m-oc .nu{fill:#8d8674;text-decoration:line-through}
-.mapa-svg .m-viz .tb{fill:#FFF0BF;stroke:#141310;stroke-dasharray:8 5;stroke-width:4}.mapa-svg .m-longe{opacity:.45}
+.mapa-svg .m-viz .nu{fill:#141310}.mapa-svg .m-viz .tb{fill:#FFE38A;stroke:#141310;stroke-dasharray:8 5;stroke-width:4}.mapa-svg .m-longe{opacity:.45}
 .mapa-svg .m-pq,.mapa-svg .m-fora{opacity:.42}.mapa-svg .m-pq .tb,.mapa-svg .m-fora .tb{fill:#EFE8DA;stroke:#A99F8A;stroke-dasharray:6 5}.mapa-svg .m-pq .ch,.mapa-svg .m-fora .ch{fill:#B9B09E}.mapa-svg .m-pq .nu,.mapa-svg .m-fora .nu{fill:#8F8672}
 .mapa.equipe .m-oc .tb{fill:#141310;stroke:#141310}.mapa.equipe .m-oc .nu{fill:#FDC51C;text-decoration:none}.mapa.equipe .m-oc .ch{fill:#141310}
 .mapa-leg{display:flex;flex-wrap:wrap;gap:6px 14px;margin:10px 0 0;font-size:14px;color:inherit}
-.mapa-leg span{display:inline-flex;align-items:center;gap:6px}.mapa-leg i{width:22px;height:14px;border-radius:4px;border:2.5px solid #7A5A30;background:#E8CFA3;display:inline-block}
+.mapa-leg span{display:inline-flex;align-items:center;gap:6px}.mapa-leg i{width:22px;height:14px;border-radius:4px;border:2.5px solid #5E2F18;background:#9A5533;display:inline-block}
 .mapa-leg i.s{background:#FDC51C;border-color:#141310}.mapa-leg i.o{background:#D9D5CC;border-color:#ABA597}.mapa-leg i.k{background:#141310;border-color:#141310}.mapa-leg i.f{background:#EFE8DA;border-style:dashed;border-color:#A99F8A}
 @media(prefers-reduced-motion:reduce){.mapa-svg .tb{transition:none}}`;
 function css(){if(document.getElementById('mapa-css'))return;const s=document.createElement('style');s.id='mapa-css';s.textContent=CSS;document.head.append(s)}
