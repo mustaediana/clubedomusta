@@ -43,3 +43,15 @@ begin
 end $$;
 grant execute on function reservar(text, text, date, time, int, text, int[]) to anon, authenticated;
 insert into dias_especiais (data, aberto, aviso) values ('2026-12-25', false, 'Natal') on conflict (data) do update set aberto = excluded.aberto, aviso = excluded.aviso;
+create temp table if not exists teste_trava (r text);
+do $$ declare d date := (now() at time zone 'America/Sao_Paulo')::date + 1; a text; b text; begin
+  while not dia_aberto(d) loop d := d + 1; end loop;
+  begin
+    a := reservar('Teste Trava', '27999990000', d, '18:00', 2, '', array[43]);
+    b := reservar('Teste Trava Dois', '27999990001', d, '18:00', 2, '', array[43]);
+    raise exception 'desfaz';
+  exception when raise_exception then null;
+  end;
+  insert into teste_trava values ('Primeira reserva da mesa 43: ' || coalesce(a,'?') || ' / Segunda na mesma mesa: ' || coalesce(b,'?') || ' (nada foi gravado)');
+end $$;
+select r as resultado from teste_trava;
