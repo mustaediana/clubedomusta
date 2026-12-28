@@ -100,7 +100,7 @@
         <p class="mesa-dica" id="mdica">Toque na mesa que você quer.</p>
         <div id="pref" class="pref hidden"></div>
         <div id="mapa"></div>
-        <div class="mapa-leg" id="mleg"><span><i></i> Livre</span><span><i class="s"></i> Sua escolha</span><span><i class="o"></i> Já reservada</span><span id="legviz" class="hidden"><i style="background:#fff3c4;border-style:dashed"></i> Dá para juntar</span><span id="legpq" class="hidden"><i class="f"></i> Pequena para o grupo</span></div>
+        <div class="mapa-leg" id="mleg"><span><i></i> Livre</span><span><i class="s"></i> Sua escolha</span><span><i class="o"></i> Já reservada</span><span id="legviz" class="hidden"><i style="background:#fff3c4;border-style:dashed"></i> Dá para juntar</span><span id="legpq" class="hidden"><i class="f"></i> Não serve para o grupo</span></div>
         <button type="button" class="ghost mesa-tf" id="mtf">Tanto faz, a equipe escolhe</button>
       </div>
       <div class="step">5. Seus dados</div>
@@ -243,50 +243,60 @@ async function vagas(){const el=$('r_vagas');R.livres=null;el.textContent='';if(
   if(!data||!data.aberto){el.textContent='Reservas pelo site abrem em breve.';return}
   R.livres=data.livres;el.textContent=data.livres>0?`Ainda temos lugar para até ${data.livres} pessoa${data.livres===1?'':'s'} reservadas neste dia.`:'As reservas deste dia acabaram. Venha por ordem de chegada ou entre na fila!';resumo()}
 function resumo(){const[a,m,d]=R.d.split('-');const dt=new Date(+a,+m-1,+d);
-  $('rres').textContent=`${R.p} pessoa${R.p>1?'s':''} · ${SEM[dt.getDay()]}, ${+d} de ${MES[+m-1]}${R.h?' · '+hm(R.h):' · escolha o horário'}${R.mesas&&R.mesas.size?' · '+listaM(R.mesas):''}${R.p>8&&R.pref?' · '+R.pref.toLowerCase():''}`}
+  $('rres').textContent=`${R.p} pessoa${R.p>1?'s':''} · ${SEM[dt.getDay()]}, ${+d} de ${MES[+m-1]}${R.h?' · '+hm(R.h):' · escolha o horário'}${R.mesas&&R.mesas.size?' · '+listaM(R.mesas):''}${pref()&&R.pref?' · '+R.pref.toLowerCase():''}`}
 $('rbtn').onclick=async()=>{const m=$('rmsg');m.className='msg';m.textContent='';
   if(!R.h)return falha(m,'Escolha o horário.');
   if(dig($('r_zap').value).length<10)return falha(m,'Confira o WhatsApp: DDD + número.');
   if($('r_nome').value.trim().length<2)return falha(m,'Escreva seu nome.');
   if(!sb)return falha(m,'Estamos terminando de ligar o sistema.');
   const b=$('rbtn');b.disabled=true;m.textContent='Enviando…';
-  if(R.mesas.size&&capSel()<R.p){b.disabled=false;m.textContent='';return falha(m,`Para ${R.p} pessoas, escolha mais uma mesa ou toque em "Tanto faz".`)}
-  const ms=[...R.mesas].sort((x,y)=>x-y),args={p_nome:$('r_nome').value,p_zap:$('r_zap').value,p_data:R.d,p_hora:R.h,p_pessoas:R.p,p_obs:(grande()?`Grupo grande: equipe arruma as mesas. Preferência: ${(R.pref||'tanto faz').toLowerCase()}. `:'')+$('r_obs').value};
+  if(R.mesas.size&&!certo(capSel())){b.disabled=false;m.textContent='';return falha(m,`Para ${R.p} pessoas, complete a mesa no mapa ou toque em "Tanto faz".`)}
+  const ms=[...R.mesas].sort((x,y)=>x-y),args={p_nome:$('r_nome').value,p_zap:$('r_zap').value,p_data:R.d,p_hora:R.h,p_pessoas:R.p,p_obs:(pref()?`Grupo grande: equipe arruma as mesas. Preferência: ${(R.pref||'tanto faz').toLowerCase()}. `:'')+$('r_obs').value};
   let{data,error}=await sb.rpc('reservar',{...args,p_mesas:ms});
   if(error&&!TEM_MESAS){args.p_obs=(ms.length?'Pediu '+listaM(ms)+'. ':'')+args.p_obs;({data,error}=await sb.rpc('reservar',args))}
   b.disabled=false;
   const t={lotado:'Não temos mais lugar reservado para esse dia e essa quantidade. Tente menos pessoas ou outro dia.',hora:'Escolha um horário até o limite de reservas.',data:'Escolha uma data a partir de hoje.',zap:'Confira o WhatsApp: DDD + número.',nome:'Escreva seu nome.',pessoas:'Quantidade de pessoas entre 1 e 40.',fechado:'Reservas pelo site abrem em breve.',prazo:'Reserva para hoje só até as 16h. Escolha outro dia ou entre na fila quando chegar.',dia:'O Musta não abre nesse dia.',mesa:'Essa mesa não está disponível para reserva. Escolha outra.',mesa_ocupada:'Alguém acabou de reservar essa mesa. Escolha outra.',mesa_lugares:'As mesas escolhidas não cabem todo mundo. Escolha mais uma.'};
   if(error)return falha(m);
   if(data!=='ok'){if(data==='mesa_ocupada')ocupadas();return falha(m,t[data])}
-  m.textContent='';$('roktxt').textContent=$('rres').textContent;{const z=$('rzap');z.classList.toggle('hidden',!grande()||!C.WHATSAPP);if(grande()&&C.WHATSAPP){const[a2,m2,d2]=R.d.split('-');z.href='https://wa.me/55'+dig(C.WHATSAPP)+'?text='+encodeURIComponent(`Oi! Fiz uma reserva pelo site para ${R.p} pessoas, dia ${d2}/${m2}, às ${hm(R.h)}, em nome de ${$('r_nome').value.trim()}. Preferência de lugar: ${(R.pref||'tanto faz').toLowerCase()}.`)}}$('rform').classList.add('hidden');$('rok').classList.remove('hidden');vagas();ocupadas()};
+  m.textContent='';$('roktxt').textContent=$('rres').textContent;{const z=$('rzap');z.classList.toggle('hidden',!pref()||!C.WHATSAPP);if(pref()&&C.WHATSAPP){const[a2,m2,d2]=R.d.split('-');z.href='https://wa.me/55'+dig(C.WHATSAPP)+'?text='+encodeURIComponent(`Oi! Fiz uma reserva pelo site para ${R.p} pessoas, dia ${d2}/${m2}, às ${hm(R.h)}, em nome de ${$('r_nome').value.trim()}. Preferência de lugar: ${(R.pref||'tanto faz').toLowerCase()}.`)}}$('rform').classList.add('hidden');$('rok').classList.remove('hidden');vagas();ocupadas()};
 $('rnova').onclick=()=>{R.h='';R.mesas.clear();R.pref='';R.tf=false;desenhaMapa();$('r_obs').value='';$('rok').classList.add('hidden');$('rform').classList.remove('hidden');horas()};
 
 // ---------- Mapa das mesas ----------
-function vizSel(){if(!C.JUNTAR_LADO||R.p<=4||!R.mesas.size||capSel()>=R.p||R.mesas.size>=3)return null;const v=new Set();R.mesas.forEach(n=>MustaMapa.vizinhas(n).forEach(k=>{if(!R.mesas.has(k)&&!OCUP.has(k)&&!FORA.has(k))v.add(k)}));return v}
 const GRANDE=12,PREFS=['Na calçada','Perto do palco','Perto do balcão','Perto da área kids','No sofá','No meio do salão','Tanto faz'];
-const grande=()=>R.p>GRANDE;
+const capSel=()=>[...R.mesas].reduce((s,n)=>s+(LUG[n]||4),0);
+const capDe=ms=>ms.reduce((s,n)=>s+(LUG[n]||4),0);
+const listaM=ms=>{const a=[...ms].sort((x,y)=>x-y).map(n=>String(n).padStart(2,'0'));return a.length>1?'mesas '+a.slice(0,-1).join(', ')+' e '+a.at(-1):'mesa '+a[0]};
+const certo=c=>c>=R.p&&c<=R.p+1;
+function combos(){const livre=n=>!OCUP.has(n)&&!FORA.has(n),out=new Map();
+  for(const n of MustaMapa.NUMS){if(!livre(n))continue;const add=ch=>{if(certo(capDe(ch)))out.set([...ch].sort((x,y)=>x-y).join(','),ch)};add([n]);
+    if(!C.JUNTAR_LADO)continue;
+    for(const k of MustaMapa.vizinhas(n)){if(!livre(k))continue;add([n,k]);for(const j of MustaMapa.vizinhas(k)){if(j!==n&&livre(j)&&!MustaMapa.vizinhas(n).includes(j))add([n,k,j])}}}
+  return [...out.values()]}
+let CB=[];
+const pref=()=>R.p>GRANDE||!CB.length;
 function desenhaPref(){$('pref').innerHTML=PREFS.map(p=>`<button type="button" class="${R.pref===p?'on':''}" aria-pressed="${R.pref===p}">${p}</button>`).join('');
   [...$('pref').children].forEach(b=>b.onclick=()=>{R.pref=b.textContent;desenhaPref();dica(`Combinado: ${R.pref.toLowerCase()}. A equipe arruma as mesas para o seu grupo.`)})}
-const capSel=()=>[...R.mesas].reduce((s,n)=>s+(LUG[n]||4),0);
-const listaM=ms=>{const a=[...ms].sort((x,y)=>x-y).map(n=>String(n).padStart(2,'0'));return a.length>1?'mesas '+a.slice(0,-1).join(', ')+' e '+a.at(-1):'mesa '+a[0]};
 function dica(t,bad){const d=$('mdica');d.textContent=t;d.classList.toggle('bad',!!bad)}
-function desenhaMapa(){const g=grande();['mapa','mleg','mtf'].forEach(i=>$(i).classList.toggle('hidden',g));$('pref').classList.toggle('hidden',!g);
+function desenhaMapa(){CB=R.p>GRANDE?[]:combos();const g=pref();['mapa','mleg','mtf'].forEach(i=>$(i).classList.toggle('hidden',g));$('pref').classList.toggle('hidden',!g);
   $('mtit').textContent=g?'4. Onde vocês preferem ficar?':'4. Escolha a sua mesa';
-  if(g){R.mesas.clear();desenhaPref();dica(R.pref?`Combinado: ${R.pref.toLowerCase()}. A equipe arruma as mesas para o seu grupo.`:`Para mais de ${GRANDE} pessoas, a nossa equipe junta as mesas para vocês. Escolha onde preferem ficar:`);resumo();return}
-MustaMapa.render($('mapa'),{modo:'cliente',lugares:LUG,fora:FORA,ocupadas:new Map([...OCUP].map(n=>[n,''])),sel:R.mesas,min:R.p<=4?R.p:0,viz:vizSel(),onTap:tocaMesa});
-  $('mtf').classList.toggle('on',R.tf);$('legpq').classList.toggle('hidden',!(R.p>2&&R.p<=4));$('legviz').classList.toggle('hidden',!vizSel());
-  const c=capSel();
+  if(g){R.mesas.clear();desenhaPref();dica(R.pref?`Combinado: ${R.pref.toLowerCase()}. A equipe arruma as mesas para o seu grupo.`:R.p>GRANDE?`Para mais de ${GRANDE} pessoas, a nossa equipe junta as mesas para vocês. Escolha onde preferem ficar:`:`Para ${R.p} pessoas, não sobrou mesa certinha livre nesse dia. Escolha onde preferem ficar, que a equipe arruma para vocês:`);resumo();return}
+  const sel=[...R.mesas],ok=certo(capSel())&&CB.some(c=>c.length===sel.length&&sel.every(n=>c.includes(n)));
+  const todas=new Set(CB.flat()),compat=new Set(CB.filter(c=>sel.every(n=>c.includes(n))).flat());sel.forEach(n=>compat.delete(n));
+  const bloq=new Set(MustaMapa.NUMS.filter(n=>!todas.has(n)&&!R.mesas.has(n)));
+  MustaMapa.render($('mapa'),{modo:'cliente',lugares:LUG,fora:FORA,ocupadas:new Map([...OCUP].map(n=>[n,''])),sel:R.mesas,bloq,viz:sel.length&&!ok?compat:null,onTap:tocaMesa});
+  $('mtf').classList.toggle('on',R.tf);$('legpq').classList.toggle('hidden',!bloq.size);$('legviz').classList.toggle('hidden',!(sel.length&&!ok));
+  const c=capSel(),pp=R.p>1?'pessoas':'pessoa';
   if(R.tf)dica('Combinado: a equipe escolhe a melhor mesa para você.');
-  else if(!R.mesas.size)dica(R.p>4?`Para ${R.p} pessoas, toque na primeira mesa. Depois as mesas vizinhas acendem para você juntar.`:'Toque na mesa que você quer.');
-  else if(c<R.p){const v=vizSel();dica(v&&v.size?`${R.mesas.size>1?'As':'A'} ${listaM(R.mesas)} (${c} lugares) ${R.mesas.size>1?'são suas':'é sua'}. Para ${R.p} pessoas, junte com uma mesa vizinha: ${listaM(v).replace(/^mesas? /,'').replace(/ e (\d+)$/,' ou $1')}.`:`${R.mesas.size>1?'Essas mesas não têm':'A '+listaM(R.mesas)+' não tem'} mesa vizinha livre para juntar. Toque em outra mesa.`,!(v&&v.size))}
-  else dica(R.mesas.size===1?`Mesa ${listaM(R.mesas).slice(5)}, ${c} lugares. É sua! Toque em outra para trocar.`:`Você escolheu as ${listaM(R.mesas)} (${c} lugares). Toque de novo para trocar.`);
+  else if(!sel.length)dica(CB.some(x=>x.length>1)?`Para ${R.p} ${pp}, toque na primeira mesa. As que ficam acesas formam a mesa certa para o grupo.`:`Para ${R.p} ${pp}, as mesas acesas são do tamanho certo. Toque na que você quer.`);
+  else if(!ok)dica(`${sel.length>1?'As':'A'} ${listaM(R.mesas)} (${c} lugares) ${sel.length>1?'são suas':'é sua'}. Para ${R.p} pessoas, toque nas acesas para completar: ${[...compat].sort((x,y)=>x-y).map(n=>String(n).padStart(2,'0')).join(', ')}.`);
+  else dica(sel.length===1?`Mesa ${listaM(R.mesas).slice(5)}, ${c} lugares. É sua! Toque em outra para trocar.`:`Você escolheu as ${listaM(R.mesas)} (${c} lugares). Toque de novo para trocar.`);
   resumo()}
 function tocaMesa(n){R.tf=false;
   if(R.mesas.has(n)){R.mesas.delete(n);return desenhaMapa()}
-  const v=vizSel();
-  if(capSel()>=R.p||(v&&!v.has(n))||R.mesas.size>=3)R.mesas.clear();
+  const sel=[...R.mesas],cabe=CB.some(c=>c.includes(n)&&sel.every(k=>c.includes(k)))&&!(certo(capSel())&&sel.length);
+  if(!cabe)R.mesas.clear();
   R.mesas.add(n);desenhaMapa()}
-function ajustaMesas(){if(R.p<=4)R.mesas.forEach(n=>{if((LUG[n]||4)<R.p)R.mesas.delete(n)});let c=capSel();const a=[...R.mesas];while(a.length>1&&c-(LUG[a.at(-1)]||4)>=R.p){c-=LUG[a.at(-1)]||4;R.mesas.delete(a.pop())}desenhaMapa()}
+function ajustaMesas(){R.mesas.clear();desenhaMapa()}
 $('mtf').onclick=()=>{R.tf=!R.tf;if(R.tf)R.mesas.clear();desenhaMapa()};
 async function ocupadas(){OCUP=new Set();if(sb){const{data,error}=await sb.rpc('mesas_ocupadas',{p_data:R.d});if(!error&&data)OCUP=new Set(data.map(x=>+(x.mesas_ocupadas??x)))}
   let tirou=false;R.mesas.forEach(n=>{if(OCUP.has(n)){R.mesas.delete(n);tirou=true}});desenhaMapa();if(tirou)dica('A mesa que você escolheu já foi reservada nesse dia. Escolha outra.',true)}
