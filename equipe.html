@@ -25,6 +25,9 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 #printwrap{display:none}.placa{width:48%;display:inline-block;margin:1%;border:3px solid #141310;border-radius:14px;padding:22px;text-align:center;page-break-inside:avoid;font-family:"Barlow Condensed",sans-serif}
 .placa .t{font-size:26px;font-weight:700}.placa .n{font-size:54px;font-weight:800;line-height:1}.placa .h{font-size:34px;font-weight:800}
 .hidden{display:none!important}
+.res-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-top:14px;align-items:start}@media(min-width:900px){.res-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}.res-mapa{position:sticky;top:74px}}
+.res-mapa{padding:12px}.list li.flash{border-color:var(--y);box-shadow:0 0 0 3px var(--y)}
+.mesas-tag{display:inline-block;background:var(--k);color:var(--y);font-weight:700;border-radius:8px;padding:1px 8px;font-size:14px;margin-left:4px}
 .vform{flex:1 1 100%;background:#fff8e1;border:2px solid var(--y);border-radius:14px;padding:12px;margin-top:8px}.vgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.vgrid label{margin:0;font-size:14px}@media(max-width:560px){.vgrid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -64,8 +67,15 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 <div id="v-reservas" class="v">
   <h2>Reservas</h2>
   <div class="row"><input id="rd" type="date" style="width:auto"><span id="rres" class="sm"></span><button type="button" id="placas" class="y">Imprimir plaquinhas</button></div>
-  
-  <ul id="rlista" class="list"></ul>
+  <div class="res-grid">
+    <div class="card res-mapa" id="rm_card">
+      <p class="nm" id="rm_msg" style="margin:0 0 10px">Mesas do dia</p>
+      <div id="rmapa"></div>
+      <div class="mapa-leg"><span><i></i> Livre</span><span><i class="k"></i> Reservada</span><span><i class="s"></i> Escolhendo</span><span><i class="f"></i> Fora da reserva</span></div>
+      <div id="rm_bt" class="row hidden" style="margin-top:12px"><button type="button" class="y" id="rm_salvar">Salvar mesas</button><button type="button" class="ghost" id="rm_cancel">Cancelar</button></div>
+    </div>
+    <ul id="rlista" class="list" style="margin-top:0"></ul>
+  </div>
 </div>
 
 <div id="v-painel" class="v">
@@ -96,10 +106,16 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
   <label for="a_pre">Qual é o prêmio</label><input id="a_pre">
   <label for="a_aniv">Presente de aniversário</label><input id="a_aniv">
   <button class="y" style="margin-top:14px">Salvar</button><div id="amsg" class="msg"></div>
+  <h2 style="margin-top:28px">Mesas do salão</h2>
+  <p class="sm" id="am_info" style="margin:0 0 10px">Toque numa mesa para trocar: 4 lugares, 2 lugares ou fora da reserva pelo site. Salva na hora.</p>
+  <div id="amapa"></div>
+  <div class="mapa-leg"><span><i></i> 4 lugares (mesa larga)</span><span><i style="width:14px"></i> 2 lugares (mesa estreita)</span><span><i class="f"></i> Fora da reserva</span></div>
+  <p class="msg" id="am_tot"></p>
 </form>
 </main>
 
 <script src="config.js"></script>
+<script src="mapa.js"></script>
 <script src="vendor/supabase-2.45.4.js"></script>
 <script>
 {
@@ -128,7 +144,7 @@ $('flogin').addEventListener('submit',async e=>{e.preventDefault();$('lmsg').tex
   const{error}=await sb.auth.signInWithPassword({email:$('l_mail').value,password:$('l_pw').value});
   if(error)$('lmsg').textContent=/confirm/i.test(error.message)?'Este e-mail ainda não foi confirmado no Supabase.':/invalid/i.test(error.message)?'E-mail ou senha não conferem.':'Erro: '+error.message});
 $('sair').addEventListener('click',async e=>{e.preventDefault();await sb.auth.signOut()});
-sb.auth.onAuthStateChange((_,s)=>{logado=!!s;rota();if(logado)carregar()});
+sb.auth.onAuthStateChange((_,s)=>{logado=!!s;rota();if(logado){carregar();carregaMesas()}});
 
 async function carregar(){
   const[m,v,c]=await Promise.all([sb.from('membros').select('*'),sb.from('visitas').select('*'),sb.from('config').select('*').eq('id',1).maybeSingle()]);
@@ -217,15 +233,46 @@ async function carregaReservas(){const{data,error}=await sb.from('reservas').sel
   const ativas=data.filter(r=>r.status!=='cancelada'),pes=ativas.reduce((s,r)=>s+r.pessoas,0),lim=CFG.lugares_salao?Math.floor(CFG.lugares_salao*(CFG.pct_reserva||60)/100):null,conf=ativas.filter(r=>r.cliente_confirmou).length;
   $('rres').textContent=`${ativas.length} reserva(s) · ${pes} pessoas${lim!=null?` de ${lim} lugares`:''} · ${conf} confirmada(s) pelo cliente`;
   const[a,m,d]=$('rd').value.split('-');
-  $('rlista').innerHTML=data.length?data.map(r=>{const t=encodeURIComponent(`Oi, ${r.nome.split(' ')[0]}! Aqui é do Musta. Confirmando sua reserva para ${d}/${m} às ${r.hora.slice(0,5).replace(':','h')}, mesa para ${r.pessoas} pessoa${r.pessoas>1?'s':''}. A mesa fica guardada até 30 minutos depois do horário. Você confirma? Responda SIM, ou avise se não puder vir.`);
-    return `<li><div><div class="nm">${esc(r.hora.slice(0,5))} · ${esc(r.nome)} · ${r.pessoas} pessoa${r.pessoas>1?'s':''} ${r.cliente_confirmou?'<span class="badge" style="background:var(--ok);color:#fff">Cliente confirmou</span>':r.avisado?'<span class="badge">Aguardando resposta</span>':''}</div><div class="sm">${esc(fone(r.zap))}${r.obs?' · '+esc(r.obs):''} · <b>${esc(ST[r.status]||r.status)}</b></div></div>
-    <div class="row">${r.status==='confirmada'&&!r.cliente_confirmou?`<a class="btn y" data-avis="${r.id}" href="https://wa.me/55${esc(r.zap)}?text=${t}" target="_blank" rel="noopener">${r.avisado?'Mandar de novo':'Mandar confirmação'}</a><button class="ghost" data-conf="${r.id}">Cliente confirmou</button>`:''}${['chegou','nao_veio','cancelada'].filter(s=>s!==r.status).map(s=>`<button class="ghost" data-rst="${r.id}" data-st="${s}">${ST[s]}</button>`).join('')}</div></li>`}).join(''):'<li class="sm">Nenhuma reserva neste dia.</li>'}
+  $('rlista').innerHTML=data.length?data.map(r=>{const t=encodeURIComponent(`Oi, ${r.nome.split(' ')[0]}! Aqui é do Musta. Confirmando sua reserva para ${d}/${m} às ${r.hora.slice(0,5).replace(':','h')}, ${(r.mesas||[]).length?listaM(r.mesas)+', ':''}mesa para ${r.pessoas} pessoa${r.pessoas>1?'s':''}. A mesa fica guardada até 30 minutos depois do horário. Você confirma? Responda SIM, ou avise se não puder vir.`);
+    return `<li id="res_${r.id}"><div><div class="nm">${esc(r.hora.slice(0,5))} · ${esc(r.nome)} · ${r.pessoas} pessoa${r.pessoas>1?'s':''}${(r.mesas||[]).length?`<span class="mesas-tag">${esc(listaM(r.mesas))}</span>`:''} ${r.cliente_confirmou?'<span class="badge" style="background:var(--ok);color:#fff">Cliente confirmou</span>':r.avisado?'<span class="badge">Aguardando resposta</span>':''}</div><div class="sm">${esc(fone(r.zap))}${r.obs?' · '+esc(r.obs):''} · <b>${esc(ST[r.status]||r.status)}</b></div></div>
+    <div class="row">${TEM_MESAS&&r.status!=='cancelada'?`<button class="y" data-pmesa="${r.id}">${(r.mesas||[]).length?'Trocar mesa':'Pôr na mesa'}</button>`:''}${r.status==='confirmada'&&!r.cliente_confirmou?`<a class="btn y" data-avis="${r.id}" href="https://wa.me/55${esc(r.zap)}?text=${t}" target="_blank" rel="noopener">${r.avisado?'Mandar de novo':'Mandar confirmação'}</a><button class="ghost" data-conf="${r.id}">Cliente confirmou</button>`:''}${['chegou','nao_veio','cancelada'].filter(s=>s!==r.status).map(s=>`<button class="ghost" data-rst="${r.id}" data-st="${s}">${ST[s]}</button>`).join('')}</div></li>`}).join(''):'<li class="sm">Nenhuma reserva neste dia.</li>';desenhaRM()}
 document.addEventListener('click',async e=>{const a=e.target.closest('a[data-avis]');if(a){await sb.from('reservas').update({avisado:true}).eq('id',a.dataset.avis);carregaReservas();return}
   const b=e.target.closest('button[data-conf]');if(b){b.disabled=true;await sb.from('reservas').update({cliente_confirmou:true}).eq('id',b.dataset.conf);carregaReservas()}});
 $('placas').onclick=()=>{let w=document.getElementById('printwrap');if(!w){w=document.createElement('div');w.id='printwrap';document.body.append(w)}
   const[a,m,d]=$('rd').value.split('-');
-  w.innerHTML=RES.filter(r=>r.status!=='cancelada').map(r=>`<div class="placa"><div class="t">RESERVADO</div><div class="n">${esc(r.nome.split(' ')[0])}</div><div class="h">${esc(r.hora.slice(0,5).replace(':','h'))} · ${r.pessoas} pessoas</div><div class="t">${d}/${m} · Musta</div></div>`).join('')||'<p>Nenhuma reserva.</p>';
+  w.innerHTML=RES.filter(r=>r.status!=='cancelada').map(r=>`<div class="placa"><div class="t">RESERVADO</div><div class="n">${esc(r.nome.split(' ')[0])}</div><div class="h">${esc(r.hora.slice(0,5).replace(':','h'))} · ${r.pessoas} pessoas</div>${(r.mesas||[]).length?`<div class="h">${esc(listaM(r.mesas).replace('mesa','Mesa'))}</div>`:''}<div class="t">${d}/${m} · Musta</div></div>`).join('')||'<p>Nenhuma reserva.</p>';
   window.print()};
+
+
+// Mapa das mesas
+let LUG={},FORA=new Set((C.MESAS_FORA||[]).map(Number)),TEM_MESAS=false,EDIT=null;(C.MESAS_2||[]).forEach(n=>LUG[n]=2);
+const listaM=ms=>{const a=[...ms].sort((x,y)=>x-y).map(n=>pad(n));return a.length>1?'mesas '+a.slice(0,-1).join(', ')+' e '+a.at(-1):'mesa '+a[0]};
+async function carregaMesas(){const{data,error}=await sb.from('mesas').select('*').order('numero');
+  if(error){TEM_MESAS=false;$('rm_msg').textContent='Para pôr reserva na mesa, falta rodar o mesas.sql no Supabase.';$('am_info').textContent='Para salvar as mesas, falta rodar o mesas.sql no Supabase.';desenhaAM();desenhaRM();return}
+  TEM_MESAS=true;LUG={};FORA=new Set();data.forEach(m=>{LUG[m.numero]=m.lugares;if(!m.reserva)FORA.add(m.numero)});desenhaAM();if(location.hash==='#reservas')carregaReservas()}
+function ocupRM(){const o=new Map();RES.filter(r=>r.status!=='cancelada'&&(!EDIT||r.id!==EDIT.id)).forEach(r=>(r.mesas||[]).forEach(n=>o.set(n,r)));return o}
+function desenhaRM(){if(!$('rmapa'))return;const oc=ocupRM();
+  MustaMapa.render($('rmapa'),{modo:'equipe',lugares:LUG,fora:FORA,ocupadas:new Map([...oc].map(([n,r])=>[n,r.nome.split(' ')[0]])),sel:EDIT?EDIT.sel:new Set(),onTap:n=>tocaRM(n,oc)});
+  $('rm_bt').classList.toggle('hidden',!EDIT);
+  if(EDIT){const cap=[...EDIT.sel].reduce((s,n)=>s+(LUG[n]||4),0);$('rm_msg').textContent=`${EDIT.nome}, ${EDIT.p} pessoas: toque nas mesas. ${EDIT.sel.size?`Escolhidas: ${listaM(EDIT.sel)} (${cap} lugares).`:''}`}
+  else if(TEM_MESAS){const n=new Set(oc.keys()).size;$('rm_msg').textContent=`${n} mesa${n===1?'':'s'} reservada${n===1?'':'s'} neste dia. Toque numa mesa preta para ver de quem é.`}}
+function tocaRM(n,oc){if(EDIT){if(oc.has(n)){$('rm_msg').textContent=`A mesa ${pad(n)} já é de ${oc.get(n).nome}.`;return}
+    EDIT.sel.has(n)?EDIT.sel.delete(n):EDIT.sel.add(n);desenhaRM();return}
+  if(oc.has(n)){const r=oc.get(n),li=$('res_'+r.id);$('rm_msg').textContent=`Mesa ${pad(n)}: ${r.nome}, ${r.pessoas} pessoas, ${r.hora.slice(0,5)}.`;
+    if(li){document.querySelectorAll('.list li.flash').forEach(x=>x.classList.remove('flash'));li.classList.add('flash');li.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+  else $('rm_msg').textContent=`Mesa ${pad(n)} livre neste dia.`}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-pmesa]');if(!b)return;const r=RES.find(x=>x.id==b.dataset.pmesa);if(!r)return;
+  EDIT={id:r.id,nome:r.nome.split(' ')[0],p:r.pessoas,sel:new Set(r.mesas||[])};desenhaRM();$('rm_card').scrollIntoView({block:'start',behavior:'smooth'})});
+$('rm_cancel').onclick=()=>{EDIT=null;desenhaRM()};
+$('rm_salvar').onclick=async()=>{const b=$('rm_salvar');b.disabled=true;const{error}=await sb.from('reservas').update({mesas:[...EDIT.sel].sort((x,y)=>x-y)}).eq('id',EDIT.id);b.disabled=false;
+  if(error){$('rm_msg').textContent='Não salvou. Tente de novo.';return}EDIT=null;carregaReservas()};
+function desenhaAM(){if(!$('amapa'))return;MustaMapa.render($('amapa'),{modo:'ajuste',lugares:LUG,fora:FORA,ocupadas:new Map(),sel:new Set(),onTap:tocaAM});
+  const nums=MustaMapa.NUMS,tot=nums.reduce((s,n)=>s+(LUG[n]||4),0),dois=nums.filter(n=>(LUG[n]||4)===2).length;
+  $('am_tot').textContent=`Pelo mapa: ${nums.length} mesas, ${dois} de 2 lugares, ${tot} lugares.`}
+async function tocaAM(n){if(!TEM_MESAS)return;const cap=LUG[n]||4,fo=FORA.has(n);let up;
+  if(!fo&&cap!==2)up={lugares:2,reserva:true};else if(!fo)up={lugares:4,reserva:false};else up={lugares:4,reserva:true};
+  const{error}=await sb.from('mesas').update(up).eq('numero',n);if(error){$('am_tot').textContent='Não salvou. Tente de novo.';return}
+  LUG[n]=up.lugares;up.reserva?FORA.delete(n):FORA.add(n);desenhaAM()}
 
 // Fila
 async function carregaFila(){if(!logado)return;const{data,error}=await sb.from('fila').select('*').eq('data',hoje()).in('status',['aguardando','chamado']).order('criado_em');if(error)return;
