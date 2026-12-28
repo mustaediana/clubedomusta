@@ -11,5 +11,7 @@ window.MUSTA = {
   MESAS_2: [16,19,22,25,28],
   // Mesas que não entram na reserva pelo site.
   MESAS_FORA: [],
+  // Grupo de 5 a 12 pessoas: só deixa juntar mesas vizinhas da mesma linha (lado a lado).
+  JUNTAR_LADO: false,
   DIAS_ESPECIAIS: {"2026-12-24":false,"2026-12-25":false,"2026-12-27":true,"2026-12-28":true,"2026-12-31":false,"2027-01-01":false,"2027-01-02":false}
 };

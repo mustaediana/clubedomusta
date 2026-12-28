@@ -59,6 +59,7 @@
 @media(max-width:520px){.mesa-box{margin:0 -12px;padding:10px 6px}#reservas .card{padding:16px 14px}}
 .mesa-dica{margin:0 0 10px;font-weight:700;font-size:16px;min-height:1.5em}
 .mesa-dica.bad{color:var(--bad)}
+.pref{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.pref button{background:#fff;color:var(--k);border:2px solid var(--line);min-height:52px;border-radius:12px;padding:8px 10px;font-weight:700}.pref button.on{background:var(--y);border-color:var(--y)}
 .mesa-tf{width:100%;margin-top:12px;color:var(--k);border-color:var(--line)}
 .mesa-tf.on{background:var(--y);border-color:var(--y)}
 .regra{margin-top:18px;border:2px solid var(--y);border-radius:16px;padding:14px 16px}.regra b{color:var(--y)}.regra p{margin:6px 0 0;color:#e9e2d2}
@@ -94,11 +95,12 @@
       <div class="step">3. Que horas?</div>
       <div class="grid-h" id="horas"></div>
       <div id="r_vagas" class="sm" style="margin-top:8px"></div>
-      <div class="step">4. Escolha a sua mesa</div>
+      <div class="step" id="mtit">4. Escolha a sua mesa</div>
       <div class="mesa-box">
         <p class="mesa-dica" id="mdica">Toque na mesa que você quer.</p>
+        <div id="pref" class="pref hidden"></div>
         <div id="mapa"></div>
-        <div class="mapa-leg"><span><i></i> Livre</span><span><i class="s"></i> Sua escolha</span><span><i class="o"></i> Já reservada</span><span id="legpq" class="hidden"><i class="f"></i> Pequena para o grupo</span></div>
+        <div class="mapa-leg" id="mleg"><span><i></i> Livre</span><span><i class="s"></i> Sua escolha</span><span><i class="o"></i> Já reservada</span><span id="legviz" class="hidden"><i style="background:#fff3c4;border-style:dashed"></i> Do lado, dá para juntar</span><span id="legpq" class="hidden"><i class="f"></i> Pequena para o grupo</span></div>
         <button type="button" class="ghost mesa-tf" id="mtf">Tanto faz, a equipe escolhe</button>
       </div>
       <div class="step">5. Seus dados</div>
@@ -109,7 +111,7 @@
       <button class="y" id="rbtn" type="button" style="width:100%;margin-top:14px">Confirmar reserva</button>
       <div id="rmsg" class="msg" role="status"></div>
     </div>
-    <div id="rok" class="ok-card hidden"><div class="big">✓</div><h3 style="font-size:36px">Reserva feita!</h3><p id="roktxt"></p><p class="sm">Vamos confirmar pelo WhatsApp no dia. A mesa fica guardada por 30 minutos depois do horário.</p><button type="button" class="ghost" id="rnova">Fazer outra reserva</button></div>
+    <div id="rok" class="ok-card hidden"><div class="big">✓</div><h3 style="font-size:36px">Reserva feita!</h3><p id="roktxt"></p><a id="rzap" class="btn y hidden" target="_blank" rel="noopener" style="margin:6px 0 10px">Falar com a equipe no WhatsApp</a><p class="sm">Vamos confirmar pelo WhatsApp no dia. A mesa fica guardada por 30 minutos depois do horário.</p><button type="button" class="ghost" id="rnova">Fazer outra reserva</button></div>
   </div>
 </div></section>
 
@@ -241,7 +243,7 @@ async function vagas(){const el=$('r_vagas');R.livres=null;el.textContent='';if(
   if(!data||!data.aberto){el.textContent='Reservas pelo site abrem em breve.';return}
   R.livres=data.livres;el.textContent=data.livres>0?`Ainda temos lugar para até ${data.livres} pessoa${data.livres===1?'':'s'} reservadas neste dia.`:'As reservas deste dia acabaram. Venha por ordem de chegada ou entre na fila!';resumo()}
 function resumo(){const[a,m,d]=R.d.split('-');const dt=new Date(+a,+m-1,+d);
-  $('rres').textContent=`${R.p} pessoa${R.p>1?'s':''} · ${SEM[dt.getDay()]}, ${+d} de ${MES[+m-1]}${R.h?' · '+hm(R.h):' · escolha o horário'}${R.mesas&&R.mesas.size?' · '+listaM(R.mesas):''}`}
+  $('rres').textContent=`${R.p} pessoa${R.p>1?'s':''} · ${SEM[dt.getDay()]}, ${+d} de ${MES[+m-1]}${R.h?' · '+hm(R.h):' · escolha o horário'}${R.mesas&&R.mesas.size?' · '+listaM(R.mesas):''}${R.p>8&&R.pref?' · '+R.pref.toLowerCase():''}`}
 $('rbtn').onclick=async()=>{const m=$('rmsg');m.className='msg';m.textContent='';
   if(!R.h)return falha(m,'Escolha o horário.');
   if(dig($('r_zap').value).length<10)return falha(m,'Confira o WhatsApp: DDD + número.');
@@ -249,31 +251,40 @@ $('rbtn').onclick=async()=>{const m=$('rmsg');m.className='msg';m.textContent=''
   if(!sb)return falha(m,'Estamos terminando de ligar o sistema.');
   const b=$('rbtn');b.disabled=true;m.textContent='Enviando…';
   if(R.mesas.size&&capSel()<R.p){b.disabled=false;m.textContent='';return falha(m,`Para ${R.p} pessoas, escolha mais uma mesa ou toque em "Tanto faz".`)}
-  const ms=[...R.mesas].sort((x,y)=>x-y),args={p_nome:$('r_nome').value,p_zap:$('r_zap').value,p_data:R.d,p_hora:R.h,p_pessoas:R.p,p_obs:$('r_obs').value};
+  const ms=[...R.mesas].sort((x,y)=>x-y),args={p_nome:$('r_nome').value,p_zap:$('r_zap').value,p_data:R.d,p_hora:R.h,p_pessoas:R.p,p_obs:(grande()?`Grupo grande: equipe arruma as mesas. Preferência: ${(R.pref||'tanto faz').toLowerCase()}. `:'')+$('r_obs').value};
   let{data,error}=await sb.rpc('reservar',{...args,p_mesas:ms});
   if(error&&!TEM_MESAS){args.p_obs=(ms.length?'Pediu '+listaM(ms)+'. ':'')+args.p_obs;({data,error}=await sb.rpc('reservar',args))}
   b.disabled=false;
   const t={lotado:'Não temos mais lugar reservado para esse dia e essa quantidade. Tente menos pessoas ou outro dia.',hora:'Escolha um horário até o limite de reservas.',data:'Escolha uma data a partir de hoje.',zap:'Confira o WhatsApp: DDD + número.',nome:'Escreva seu nome.',pessoas:'Quantidade de pessoas entre 1 e 40.',fechado:'Reservas pelo site abrem em breve.',prazo:'Reserva para hoje só até as 16h. Escolha outro dia ou entre na fila quando chegar.',dia:'O Musta não abre nesse dia.',mesa:'Essa mesa não está disponível para reserva. Escolha outra.',mesa_ocupada:'Alguém acabou de reservar essa mesa. Escolha outra.',mesa_lugares:'As mesas escolhidas não cabem todo mundo. Escolha mais uma.'};
   if(error)return falha(m);
   if(data!=='ok'){if(data==='mesa_ocupada')ocupadas();return falha(m,t[data])}
-  m.textContent='';$('roktxt').textContent=$('rres').textContent;$('rform').classList.add('hidden');$('rok').classList.remove('hidden');vagas();ocupadas()};
-$('rnova').onclick=()=>{R.h='';R.mesas.clear();R.tf=false;desenhaMapa();$('r_obs').value='';$('rok').classList.add('hidden');$('rform').classList.remove('hidden');horas()};
+  m.textContent='';$('roktxt').textContent=$('rres').textContent;{const z=$('rzap');z.classList.toggle('hidden',!grande()||!C.WHATSAPP);if(grande()&&C.WHATSAPP){const[a2,m2,d2]=R.d.split('-');z.href='https://wa.me/55'+dig(C.WHATSAPP)+'?text='+encodeURIComponent(`Oi! Fiz uma reserva pelo site para ${R.p} pessoas, dia ${d2}/${m2}, às ${hm(R.h)}, em nome de ${$('r_nome').value.trim()}. Preferência de lugar: ${(R.pref||'tanto faz').toLowerCase()}.`)}}$('rform').classList.add('hidden');$('rok').classList.remove('hidden');vagas();ocupadas()};
+$('rnova').onclick=()=>{R.h='';R.mesas.clear();R.pref='';R.tf=false;desenhaMapa();$('r_obs').value='';$('rok').classList.add('hidden');$('rform').classList.remove('hidden');horas()};
 
 // ---------- Mapa das mesas ----------
+function vizSel(){if(!C.JUNTAR_LADO||R.p<=4||!R.mesas.size||capSel()>=R.p||R.mesas.size>=3)return null;const v=new Set();R.mesas.forEach(n=>MustaMapa.vizinhas(n).forEach(k=>{if(!R.mesas.has(k)&&!OCUP.has(k)&&!FORA.has(k))v.add(k)}));return v}
+const GRANDE=12,PREFS=['Na calçada','Perto do palco','Perto do balcão','Perto da área kids','No sofá','No meio do salão','Tanto faz'];
+const grande=()=>R.p>GRANDE;
+function desenhaPref(){$('pref').innerHTML=PREFS.map(p=>`<button type="button" class="${R.pref===p?'on':''}" aria-pressed="${R.pref===p}">${p}</button>`).join('');
+  [...$('pref').children].forEach(b=>b.onclick=()=>{R.pref=b.textContent;desenhaPref();dica(`Combinado: ${R.pref.toLowerCase()}. A equipe arruma as mesas para o seu grupo.`)})}
 const capSel=()=>[...R.mesas].reduce((s,n)=>s+(LUG[n]||4),0);
 const listaM=ms=>{const a=[...ms].sort((x,y)=>x-y).map(n=>String(n).padStart(2,'0'));return a.length>1?'mesas '+a.slice(0,-1).join(', ')+' e '+a.at(-1):'mesa '+a[0]};
 function dica(t,bad){const d=$('mdica');d.textContent=t;d.classList.toggle('bad',!!bad)}
-function desenhaMapa(){MustaMapa.render($('mapa'),{modo:'cliente',lugares:LUG,fora:FORA,ocupadas:new Map([...OCUP].map(n=>[n,''])),sel:R.mesas,min:R.p<=4?R.p:0,onTap:tocaMesa});
-  $('mtf').classList.toggle('on',R.tf);$('legpq').classList.toggle('hidden',!(R.p>2&&R.p<=4));
+function desenhaMapa(){const g=grande();['mapa','mleg','mtf'].forEach(i=>$(i).classList.toggle('hidden',g));$('pref').classList.toggle('hidden',!g);
+  $('mtit').textContent=g?'4. Onde vocês preferem ficar?':'4. Escolha a sua mesa';
+  if(g){R.mesas.clear();desenhaPref();dica(R.pref?`Combinado: ${R.pref.toLowerCase()}. A equipe arruma as mesas para o seu grupo.`:`Para mais de ${GRANDE} pessoas, a nossa equipe junta as mesas para vocês. Escolha onde preferem ficar:`);resumo();return}
+MustaMapa.render($('mapa'),{modo:'cliente',lugares:LUG,fora:FORA,ocupadas:new Map([...OCUP].map(n=>[n,''])),sel:R.mesas,min:R.p<=4?R.p:0,viz:vizSel(),onTap:tocaMesa});
+  $('mtf').classList.toggle('on',R.tf);$('legpq').classList.toggle('hidden',!(R.p>2&&R.p<=4));$('legviz').classList.toggle('hidden',!vizSel());
   const c=capSel();
   if(R.tf)dica('Combinado: a equipe escolhe a melhor mesa para você.');
-  else if(!R.mesas.size)dica(R.p>4?`Para ${R.p} pessoas, toque nas mesas que você quer juntar.`:'Toque na mesa que você quer.');
-  else if(c<R.p)dica(`Você escolheu ${R.mesas.size>1?"as":"a"} ${listaM(R.mesas)} (${c} lugares). Para ${R.p} pessoas, escolha mais uma mesa.`);
+  else if(!R.mesas.size)dica(R.p>4?`Para ${R.p} pessoas, toque na primeira mesa. Depois as mesas do lado acendem para você juntar.`:'Toque na mesa que você quer.');
+  else if(c<R.p){const v=vizSel();dica(v&&v.size?`${R.mesas.size>1?'As':'A'} ${listaM(R.mesas)} (${c} lugares) é sua. Para ${R.p} pessoas, junte com uma mesa do lado: ${listaM(v).replace(/^mesas? /,'')}.`:`A ${listaM(R.mesas)} não tem mesa livre do lado para juntar. Toque em outra mesa.`,!(v&&v.size))}
   else dica(R.mesas.size===1?`Mesa ${listaM(R.mesas).slice(5)}, ${c} lugares. É sua! Toque em outra para trocar.`:`Você escolheu as ${listaM(R.mesas)} (${c} lugares). Toque de novo para trocar.`);
   resumo()}
 function tocaMesa(n){R.tf=false;
   if(R.mesas.has(n)){R.mesas.delete(n);return desenhaMapa()}
-  if(capSel()>=R.p){if(R.mesas.size===1)R.mesas.clear();else{dica(`As mesas escolhidas já cabem ${R.p} pessoas. Toque numa delas para tirar.`,true);return}}
+  const v=vizSel();
+  if(capSel()>=R.p||(v&&!v.has(n))||R.mesas.size>=3)R.mesas.clear();
   R.mesas.add(n);desenhaMapa()}
 function ajustaMesas(){if(R.p<=4)R.mesas.forEach(n=>{if((LUG[n]||4)<R.p)R.mesas.delete(n)});let c=capSel();const a=[...R.mesas];while(a.length>1&&c-(LUG[a.at(-1)]||4)>=R.p){c-=LUG[a.at(-1)]||4;R.mesas.delete(a.pop())}desenhaMapa()}
 $('mtf').onclick=()=>{R.tf=!R.tf;if(R.tf)R.mesas.clear();desenhaMapa()};
