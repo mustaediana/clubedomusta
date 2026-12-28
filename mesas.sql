@@ -1,6 +1,6 @@
 create table if not exists mesas (numero int primary key, lugares int not null default 4 check (lugares between 1 and 12), reserva boolean not null default true);
 insert into mesas (numero) select g from generate_series(1,43) g on conflict (numero) do nothing;
-update mesas set lugares = 2 where numero in (16,19,22,25,28);
+update mesas set lugares = 2 where numero in (13,16,19,22,25,28);
 alter table mesas enable row level security;
 drop policy if exists le_mesas on mesas; create policy le_mesas on mesas for select using (true);
 drop policy if exists eq_mesas on mesas; create policy eq_mesas on mesas for all to authenticated using (e_equipe()) with check (e_equipe());
