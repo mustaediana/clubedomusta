@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toque no Musta · Agenda dos cantores</title>
+<meta name="description" content="Cantor, dupla ou banda: escolha as datas livres de música ao vivo no Musta, em Linhares, e mande seu cadastro para a casa.">
+<meta name="theme-color" content="#FDC51C">
+<link rel="icon" href="img/logo-amarelo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="musica.css">
+</head>
+<body>
+<nav class="top"><div class="wrap"><b>MUSTA</b><a href="#agenda">Escolher datas</a><a href="index.html">Site do Musta</a></div></nav>
+<header class="hero"><div class="wrap">
+  <h1>Toque no Musta</h1>
+  <p>Música ao vivo toda sexta e sábado, em Linhares. Escolha as datas que você quer, deixe seu cadastro e a casa responde pelo WhatsApp.</p>
+  <a class="btn" href="#agenda">Ver datas livres</a>
+</div></header>
+
+<section id="meus" class="hidden"><div class="wrap">
+  <h2>Suas datas</h2><ul id="mlista" class="mlista"></ul>
+</div></section>
+
+<section id="agenda"><div class="wrap">
+  <div id="fechado" class="card hidden"><h3>A agenda abre em breve</h3><p>Enquanto isso, fale com a gente pelo WhatsApp.</p><a class="btn y zapcasa" target="_blank" rel="noopener">Chamar no WhatsApp</a></div>
+  <form id="f" class="mus-grid" novalidate>
+    <div>
+      <h2>Escolha as datas</h2>
+      <p>Toque em uma ou mais datas amarelas.</p>
+      <div class="mcal" id="cal"></div>
+      <div class="mleg"><span><i class="l"></i> Livre</span><span><i class="s"></i> Sua escolha</span><span><i class="o"></i> Ocupada</span><span id="legk"><i class="k"></i> Karaokê</span></div>
+    </div>
+    <div class="card">
+      <h2>Seu cadastro</h2>
+      <div class="resumo" id="res" role="status">Nenhuma data escolhida ainda.</div>
+      <label for="nome">Nome artístico</label><input id="nome" maxlength="80" autocomplete="off">
+      <label for="zap">WhatsApp com DDD</label><input id="zap" inputmode="tel" autocomplete="tel" placeholder="27 99999-9999">
+      <label for="insta">Instagram</label><input id="insta" maxlength="60" autocapitalize="none" autocomplete="off" placeholder="@seuperfil">
+      <label id="lform">Você vem sozinho, em dupla ou em trio?</label>
+      <div class="chips" id="form" role="group" aria-labelledby="lform"></div>
+      <label for="estilo">Estilo de música</label><input id="estilo" maxlength="80" placeholder="MPB, sertanejo, pop rock…">
+      <label for="video">Link de um vídeo seu (opcional)</label><input id="video" type="url" maxlength="300" autocapitalize="none" placeholder="YouTube, Instagram…">
+      <label for="pix">Chave Pix para receber o cachê</label><input id="pix" maxlength="100" autocapitalize="none" autocomplete="off" placeholder="CPF, celular, e-mail ou chave aleatória">
+      <label for="pixn">Nome de quem recebe o Pix</label><input id="pixn" maxlength="80" autocomplete="off">
+      <p class="sm" style="margin:6px 0 0">Só a equipe do Musta vê a chave, para pagar o seu cachê.</p>
+      <label for="recado">Recado para a casa (opcional)</label><textarea id="recado" rows="2" maxlength="300"></textarea>
+      <label class="ck" style="margin-top:14px"><input type="checkbox" id="ok"> Aceito que o Musta guarde meu cadastro e fale comigo pelo WhatsApp sobre música ao vivo</label>
+      <button class="y" style="width:100%;margin-top:14px">Continuar</button>
+      <div id="msg" class="msg" role="status"></div>
+      <p class="sm">Na próxima tela você vê o cardápio de cantor e dá o seu ok.</p>
+    </div>
+  </form>
+  <div id="card" class="card hidden mcard">
+    <h2>Falta o seu ok</h2>
+    <p id="ctit" style="margin:0 0 6px"></p>
+    <div class="cgrid"><div><h3>Comidas</h3><ul id="ccom"></ul></div><div><h3>Bebidas</h3><ul id="cbeb"></ul></div></div>
+    <div class="cregras"><h3>Combinados da casa</h3><ul id="creg"></ul></div>
+    <label class="ck" style="margin-top:16px"><input type="checkbox" id="cok"> Li e estou de acordo: vou pedir só o que está neste cardápio</label>
+    <div class="row" style="margin-top:14px"><button type="button" class="y" id="bt" style="flex:1 1 220px" disabled>Estou de acordo, enviar para análise</button><button type="button" class="ghost" id="volta">Voltar</button></div>
+    <div id="cmsg" class="msg" role="status"></div>
+    <p class="sm">A data só fica confirmada depois que o Musta aceitar.</p>
+  </div>
+  <div id="pronto" class="card hidden" style="max-width:620px;text-align:center;margin:0 auto">
+    <h2>Pedido enviado!</h2><p id="ptxt" style="font-weight:600"></p>
+    <p>Suas datas estão <b>em análise</b>. O Musta responde pelo WhatsApp, e você também vê a resposta nesta página.</p>
+    <div class="row" style="justify-content:center"><a class="btn y" id="pzap" target="_blank" rel="noopener">Avisar o Musta no WhatsApp</a><button type="button" class="ghost" id="outra">Pedir outras datas</button></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><h2 style="color:var(--y)">Musta</h2><p id="end"></p><p class="sm" style="color:#aaa">Seus dados são vistos só pela equipe do Musta, para a agenda de música ao vivo e o pagamento do cachê. Para apagar seu cadastro, peça pelo <a class="zapcasa" target="_blank" rel="noopener">WhatsApp</a>.</p></div></footer>
+
+<script src="config.js"></script>
+<script src="vendor/supabase-2.45.4.js"></script>
+<script>
+{
+const C=window.MUSTA||{},$=i=>document.getElementById(i),dig=s=>String(s||'').replace(/\D/g,''),pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),dt=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],SEMC=['dom','seg','ter','qua','qui','sex','sáb'];
+const curta=s=>{const d=dt(s);return `${SEMC[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)}`},junta=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a.at(-1):a[0]||'';
+const sb=C.SUPABASE_URL&&window.supabase?window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY):null;
+const KEY='musta_cantor',lotes=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}},guarda=l=>{try{localStorage.setItem(KEY,JSON.stringify([l,...lotes()].slice(0,20)))}catch(e){}};
+const zapCasa=t=>'https://wa.me/55'+dig(C.WHATSAPP)+(t?'?text='+encodeURIComponent(t):'');
+document.querySelectorAll('.zapcasa').forEach(a=>a.href=zapCasa('Oi! Sou músico e quero falar sobre música ao vivo no Musta.'));
+$('end').textContent=C.ENDERECO||'';
+let EST={},FIXA={},SEL=new Set(),MV=null,FORM='',CARD=null;
+const FORMS=['Solo','Dupla','Trio'];
+function chips(){$('form').innerHTML=FORMS.map(x=>`<button type="button" aria-pressed="${x===FORM}" class="${x===FORM?'on':''}">${x}</button>`).join('');[...$('form').children].forEach(b=>b.onclick=()=>{FORM=b.textContent;chips()})}
+chips();
+function cal(){const h=new Date(),ini=new Date(h.getFullYear(),h.getMonth(),1),ks=Object.keys(EST).sort(),fim=ks.length?dt(ks.at(-1)):h;
+  if(!MV){const p=ks.find(k=>EST[k]==='livre');const x=p?dt(p):h;MV=new Date(x.getFullYear(),x.getMonth(),1)}
+  const y=MV.getFullYear(),mo=MV.getMonth(),n=new Date(y,mo+1,0).getDate();let g='<span></span>'.repeat(new Date(y,mo,1).getDay());
+  for(let d=1;d<=n;d++){const x=new Date(y,mo,d),k=ymd(x),e=EST[k],kar=!e&&x>h&&x<=fim&&FIXA[x.getDay()],nm=`${d} de ${MES[mo]}`;
+    if(e==='livre')g+=`<button type="button" data-d="${k}" class="livre${SEL.has(k)?' on':''}" aria-pressed="${SEL.has(k)}" aria-label="${nm}, ${SEM[x.getDay()]}, livre">${d}<small>${SEL.has(k)?'sua':'livre'}</small></button>`;
+    else if(e==='ocupada')g+=`<span class="dia ocup" aria-label="${nm}, ocupada">${d}<small>ocupada</small></span>`;
+    else if(kar)g+=`<span class="dia kar" aria-label="${nm}, karaokê">${d}<small class="lg">karaokê</small></span>`;
+    else g+=`<span class="dia">${d}</span>`}
+  $('cal').innerHTML=`<div class="mtop"><button type="button" id="ant" aria-label="Mês anterior" ${MV<=ini?'disabled':''}>‹</button><b>${MES[mo][0].toUpperCase()+MES[mo].slice(1)} ${y}</b><button type="button" id="prox" aria-label="Próximo mês" ${new Date(y,mo+1,1)>fim?'disabled':''}>›</button></div><div class="msem">${SEMC.map(s=>`<span>${s}</span>`).join('')}</div><div class="mdias">${g}</div>`;
+  $('ant').onclick=()=>{MV=new Date(y,mo-1,1);cal()};$('prox').onclick=()=>{MV=new Date(y,mo+1,1);cal()};
+  $('cal').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d;if(SEL.has(k))SEL.delete(k);else if(SEL.size>=10)return erro('Dá para pedir até 10 datas por vez.');else SEL.add(k);cal();$('cal').querySelector(`[data-d="${k}"]`).focus({preventScroll:true})});
+  const s=[...SEL].sort();$('res').textContent=s.length?`${s.length} data${s.length>1?'s':''}: ${junta(s.map(curta))}`:'Nenhuma data escolhida ainda.'}
+function erro(t,id){$('msg').className='msg bad';$('msg').textContent=t;if(id)$(id).focus()}
+async function agenda(){let r=sb?await sb.rpc('agenda_musica'):{error:1};
+  if(r.error||!r.data||!r.data.cardapio){$('f').classList.add('hidden');$('fechado').classList.remove('hidden');return}
+  EST={};r.data.dias.forEach(x=>EST[x.data]=x.estado);FIXA=r.data.fixa||{};CARD=r.data.cardapio;
+  const kar=Object.entries(FIXA)[0];$('legk').classList.toggle('hidden',!kar);if(kar)$('legk').lastChild.textContent=` ${SEM[kar[0]][0].toUpperCase()+SEM[kar[0]].slice(1)}: ${kar[1]}`;
+  SEL.forEach(k=>{if(EST[k]!=='livre')SEL.delete(k)});cal()}
+async function meus(){const l=lotes();if(!l.length||!sb)return;const{data}=await sb.rpc('meus_pedidos_musica',{p_lotes:l});if(!data||!data.length)return;
+  const T={analise:['Em análise','an'],aceito:['Confirmada','ac'],recusado:['Não deu desta vez','re'],cancelado:['Cancelada','re']};
+  $('mlista').innerHTML=data.map(p=>`<li><b>${curta(p.data)}</b><span class="st ${T[p.status][1]}">${T[p.status][0]}${p.status==='aceito'&&p.hora?' · '+p.hora.slice(0,5).replace(':','h'):''}</span></li>`).join('');$('meus').classList.remove('hidden')}
+$('f').addEventListener('submit',async e=>{e.preventDefault();const v=i=>$(i).value.trim();$('msg').textContent='';
+  if(!SEL.size)return erro('Escolha pelo menos uma data no calendário.');
+  if(v('nome').length<2)return erro('Escreva seu nome artístico.','nome');
+  if(![10,11].includes(dig(v('zap')).length))return erro('Confira o WhatsApp: DDD + número.','zap');
+  if(v('pix').length<5)return erro('Escreva a chave Pix para receber o cachê.','pix');
+  if(v('pixn').length<2)return erro('Escreva o nome de quem recebe o Pix.','pixn');
+  if(!$('ok').checked)return erro('Marque que aceita o cadastro e o contato pelo WhatsApp.','ok');
+  if(!FORM)return erro('Diga se você vem sozinho, em dupla ou em trio.');
+  mostraCard()});
+function tela(x){['f','card','pronto'].forEach(i=>$(i).classList.toggle('hidden',i!==x));$('agenda').scrollIntoView()}
+function mostraCard(){const c=CARD.conteudo,li=a=>(a||[]).map(t=>{const e=document.createElement('li');e.textContent=t;return e});
+  $('ctit').textContent=`Este é o cardápio de cantor do Musta para quem vem ${FORM==='Solo'?'sozinho':'em '+FORM.toLowerCase()}. Seu pedido só entra em análise depois do seu ok.`;
+  $('ccom').replaceChildren(...li(FORM==='Solo'?c.solo:c.grupo));$('cbeb').replaceChildren(...li(c.bebidas));$('creg').replaceChildren(...li(c.regras));
+  $('cok').checked=false;$('bt').disabled=true;$('cmsg').textContent='';tela('card')}
+$('cok').onchange=()=>$('bt').disabled=!$('cok').checked;
+$('volta').onclick=()=>tela('f');
+$('bt').onclick=async()=>{const v=i=>$(i).value.trim(),ds=[...SEL].sort(),b=$('bt');b.disabled=true;$('cmsg').className='msg';$('cmsg').textContent='Enviando…';
+  const{data,error}=await sb.rpc('cantor_pedir',{p_nome:v('nome'),p_zap:v('zap'),p_instagram:v('insta'),p_formacao:FORM,p_estilo:v('estilo'),p_video:v('video'),p_recado:v('recado'),p_datas:ds,p_aceita:true,p_cardapio:CARD.versao,p_pix:v('pix'),p_pix_nome:v('pixn')});b.disabled=false;
+  if(error||!data){$('cmsg').className='msg bad';$('cmsg').textContent='Não deu certo agora. Tente de novo.';return}
+  if(data.r==='cardapio'){await agenda();mostraCard();$('cmsg').className='msg bad';$('cmsg').textContent='O cardápio acabou de mudar. Confira e dê o seu ok de novo.';return}
+  if(data.r==='ocupada'){await agenda();tela('f');return erro(`${junta(data.datas.map(curta))} acabou de sair da agenda. Confira as datas e envie de novo.`)}
+  const T={nome:'Escreva seu nome artístico.',zap:'Confira o WhatsApp: DDD + número.',aceite:'Marque que aceita o contato pelo WhatsApp.',pix:'Confira a chave Pix e o nome de quem recebe.',formacao:'Diga se você vem sozinho, em dupla ou em trio.',datas:'Escolha de 1 a 10 datas.',limite:'Você já tem muitas datas em análise. Espere a resposta do Musta para pedir mais.',cheio:'Recebemos muitos pedidos hoje. Tente amanhã.'};
+  if(data.r!=='ok'){tela('f');return erro(T[data.r]||'Não deu certo agora. Tente de novo.')}
+  guarda(data.lote);const t=junta(ds.map(curta));$('ptxt').textContent=t;
+  $('pzap').href=zapCasa(`Oi! Aqui é ${v('nome')}. Li o cardápio de cantor, estou de acordo e pedi pelo site para tocar no Musta: ${t}.`);
+  SEL.clear();cal();tela('pronto');meus()};
+$('outra').onclick=()=>tela('f');
+agenda();meus();
+}
+</script>
+</body>
+</html>

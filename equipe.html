@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="musica.css">
 <style>
 main{padding:22px 0 60px}.v{display:none}.v.on{display:block}
 .list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
@@ -33,7 +34,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 </head>
 <body>
 <nav class="top"><div class="wrap"><b>MUSTA · Equipe</b>
-  <a href="#mesa" data-v="mesa">Na mesa</a><a href="#fila" data-v="fila">Fila</a><a href="#reservas" data-v="reservas">Reservas</a><a href="#painel" data-v="painel">Painel</a><a href="#membros" data-v="membros">Membros</a><a href="#ajustes" data-v="ajustes">Ajustes</a><a href="#" id="sair">Sair</a>
+  <a href="#mesa" data-v="mesa">Na mesa</a><a href="#fila" data-v="fila">Fila</a><a href="#reservas" data-v="reservas">Reservas</a><a href="#musica" data-v="musica">Música</a><a href="#painel" data-v="painel">Painel</a><a href="#membros" data-v="membros">Membros</a><a href="#ajustes" data-v="ajustes">Ajustes</a><a href="#" id="sair">Sair</a>
 </div></nav>
 <main class="wrap">
 <form id="flogin" class="card v" style="max-width:420px">
@@ -78,6 +79,30 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
   </div>
 </div>
 
+<div id="v-musica" class="v">
+  <h2>Música ao vivo</h2>
+  <p id="mu_off" class="msg bad hidden">Para ligar a agenda dos cantores, falta rodar o cantores.sql no Supabase.</p>
+  <div id="mu_on" class="hidden">
+    <div class="row"><span id="mu_res" style="font-weight:700"></span><button type="button" class="ghost" data-mu="copia">Copiar link dos cantores</button><a class="btn y" id="mu_share" target="_blank" rel="noopener">Mandar link no WhatsApp</a></div>
+    <div id="mu_msg" class="msg" role="status"></div>
+    <div class="mus-grid mbloco">
+      <div>
+        <div class="mcal" id="mu_cal"></div>
+        <div class="mleg"><span><i class="s"></i> Cantor confirmado</span><span><i class="l"></i> Tem pedido</span><span><i class="p"></i> Livre no site</span></div>
+        <div class="card mbloco" id="mu_dia"></div>
+      </div>
+      <div>
+        <h3>Para responder</h3><ul id="mu_pend" class="list"></ul>
+        <div id="mu_avb" class="mbloco"><h3>Falta avisar o cantor</h3><ul id="mu_av" class="list"></ul></div>
+      </div>
+    </div>
+    <div class="mbloco card"><h3>Pagamentos dos cantores</h3><p id="mu_ptot" style="font-weight:700;margin:0"></p><p class="sm" style="margin:4px 0 0">O Pix é feito no banco de vocês. Aqui fica o controle: quem veio, quanto e se já foi pago.</p><ul id="mu_pag" class="list"></ul></div>
+    <div class="mbloco"><h3>Cadastro dos cantores</h3><div class="row"><input id="mu_q" type="search" placeholder="Nome ou estilo" aria-label="Buscar cantor" style="flex:1 1 200px"><span id="mu_tot" class="sm"></span></div><ul id="mu_k" class="list"></ul></div>
+    <div class="mbloco card"><h3>Cardápio de cantor</h3><div id="mu_card"></div></div>
+    <div class="mbloco"><h3>Dias fixos de música</h3><p class="sm" style="margin:0 0 8px">Os dias marcados abrem toda semana para os cantores escolherem.</p><div class="chips" id="mu_sem"></div></div>
+  </div>
+</div>
+
 <div id="v-painel" class="v">
   <h2>Como está o Clube</h2>
   <div class="card hoje-aniv" id="anivhoje" style="margin-bottom:14px"></div>
@@ -116,6 +141,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 
 <script src="config.js"></script>
 <script src="mapa.js"></script>
+<script src="musica-equipe.js"></script>
 <script src="vendor/supabase-2.45.4.js"></script>
 <script>
 {
@@ -132,19 +158,20 @@ $('n_mes').innerHTML='<option value="">Mês</option>'+MES.map((m,i)=>`<option va
 if(!C.SUPABASE_URL){document.querySelector('main').innerHTML='<p class="msg bad">Sistema ainda não ligado ao banco de dados.</p>';throw new Error('sem config')}
 const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);
 let M=[],V=[],CFG={},logado=false;
+const MUS=MustaMusica({sb,esc,fone,dig,hoje,addD});
 
-const VIEWS=['mesa','fila','reservas','painel','membros','ajustes'];
+const VIEWS=['mesa','fila','reservas','musica','painel','membros','ajustes'];
 function rota(){document.querySelectorAll('.v').forEach(e=>e.classList.remove('on'));
   if(!logado){$('flogin').classList.add('on');return}
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'mesa';$('v-'+v).classList.add('on');
-  document.querySelectorAll('nav.top a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='reservas')carregaReservas();if(v==='fila')carregaFila()}
+  document.querySelectorAll('nav.top a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='reservas')carregaReservas();if(v==='fila')carregaFila();if(v==='musica')MUS.carrega()}
 addEventListener('hashchange',rota);
 
 $('flogin').addEventListener('submit',async e=>{e.preventDefault();$('lmsg').textContent='';
   const{error}=await sb.auth.signInWithPassword({email:$('l_mail').value,password:$('l_pw').value});
   if(error)$('lmsg').textContent=/confirm/i.test(error.message)?'Este e-mail ainda não foi confirmado no Supabase.':/invalid/i.test(error.message)?'E-mail ou senha não conferem.':'Erro: '+error.message});
 $('sair').addEventListener('click',async e=>{e.preventDefault();await sb.auth.signOut()});
-sb.auth.onAuthStateChange((_,s)=>{logado=!!s;rota();if(logado){carregar();carregaMesas()}});
+sb.auth.onAuthStateChange((_,s)=>{logado=!!s;rota();if(logado){carregar();carregaMesas();MUS.carrega()}});
 
 async function carregar(){
   const[m,v,c]=await Promise.all([sb.from('membros').select('*'),sb.from('visitas').select('*'),sb.from('config').select('*').eq('id',1).maybeSingle()]);
@@ -285,6 +312,7 @@ $('fila_tg').onclick=async()=>{const{error}=await sb.from('config').update({fila
 document.addEventListener('click',async e=>{const a=e.target.closest('a[data-cham]');if(a){await sb.from('fila').update({status:'chamado',chamado_em:new Date().toISOString()}).eq('id',a.dataset.cham);carregaFila();return}
   const b=e.target.closest('button[data-fst]');if(b){b.disabled=true;await sb.from('fila').update({status:b.dataset.v2}).eq('id',b.dataset.fst);carregaFila()}});
 setInterval(()=>{if(logado&&location.hash==='#fila')carregaFila()},20000);
+setInterval(()=>{if(logado)MUS.atualiza()},60000);
 
 // Ajustes
 function preencheCfg(){if(document.activeElement?.closest('#v-ajustes'))return;$('a_lug').value=CFG.lugares_salao??'';$('a_pct').value=CFG.pct_reserva??60;$('a_ini').value=(CFG.hora_inicio||'17:00').slice(0,5);$('a_lim').value=(CFG.hora_limite||'19:00').slice(0,5);$('a_cada').value=CFG.premio_cada??'';$('a_pre').value=CFG.premio||'';$('a_aniv').value=CFG.cortesia_aniv||'';$('a_min').value=CFG.minimo_pessoa??150;$('a_box').value=CFG.box_visitas??6}
