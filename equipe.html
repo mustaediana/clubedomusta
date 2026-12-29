@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="musica.css">
 <link rel="stylesheet" href="fila.css">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="etiquetas.css?v=5">
+<link rel="stylesheet" href="etiquetas.css?v=6">
 <style>
 main{padding:22px 0 60px}.v{display:none}.v.on{display:block}
 .list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
@@ -101,7 +101,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
     <div class="row"><button type="button" class="y" id="etq_go">Imprimir</button><button type="button" class="ghost" id="etq_t">Etiqueta de teste</button></div>
     <div id="etq_lista" class="etq-lista"></div>
     <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">Medida do rolo</summary>
-      <div class="etq-cfg"><div><label for="etq_w">Largura (mm)</label><input id="etq_w" inputmode="decimal"></div><div><label for="etq_h">Altura (mm)</label><input id="etq_h" inputmode="decimal"></div><div><label for="etq_c">Etiquetas por fileira</label><input id="etq_c" inputmode="numeric"></div><div><label for="etq_g">Espaço entre elas (mm)</label><input id="etq_g" inputmode="decimal"></div></div>
+      <div class="etq-cfg"><div><label for="etq_w">Largura (mm)</label><input id="etq_w" inputmode="decimal"></div><div><label for="etq_h">Altura (mm)</label><input id="etq_h" inputmode="decimal"></div><div><label for="etq_c">Etiquetas por fileira</label><input id="etq_c" inputmode="numeric"></div><div><label for="etq_g">Espaço entre elas (mm)</label><input id="etq_g" inputmode="decimal"></div><div><label for="etq_e">Puxar para a esquerda (mm)</label><input id="etq_e" inputmode="decimal"></div></div>
       <p class="sm" style="margin:10px 0 0">Fica guardada neste computador.</p></details>
   </div>
   <div class="res-grid">
@@ -180,7 +180,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 <script src="mapa.js"></script>
 <script src="musica-equipe.js"></script>
 <script src="fila-equipe.js"></script>
-<script src="etiquetas.js?v=5"></script>
+<script src="etiquetas.js?v=6"></script>
 <script src="vendor/supabase-2.45.4.js"></script>
 <script>
 {
