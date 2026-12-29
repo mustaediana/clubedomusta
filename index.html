@@ -286,7 +286,7 @@ function desenhaMapa(){CB=R.p>GRANDE?[]:combos();const g=pref();['mapa','mleg','
   const sel=[...R.mesas],ok=certo(capSel())&&CB.some(c=>c.length===sel.length&&sel.every(n=>c.includes(n)));
   const todas=new Set(CB.flat()),compat=new Set(CB.filter(c=>sel.every(n=>c.includes(n))).flat());sel.forEach(n=>compat.delete(n));
   const bloq=new Set(MustaMapa.NUMS.filter(n=>!todas.has(n)&&!R.mesas.has(n)));
-  MustaMapa.render($('mapa'),{modo:'cliente',lugares:LUG,fora:FORA,ocupadas:new Map([...OCUP].map(n=>[n,''])),sel:R.mesas,bloq,viz:sel.length&&!ok?compat:null,onTap:tocaMesa});
+  MustaMapa.render($('mapa'),{modo:'cliente',girar:true,lugares:LUG,fora:FORA,ocupadas:new Map([...OCUP].map(n=>[n,''])),sel:R.mesas,bloq,viz:sel.length&&!ok?compat:null,onTap:tocaMesa});
   $('mtf').classList.toggle('on',R.tf);$('legpq').classList.toggle('hidden',!bloq.size);$('legviz').classList.toggle('hidden',!(sel.length&&!ok));
   const c=capSel(),pp=R.p>1?'pessoas':'pessoa';
   if(R.tf)dica('Combinado: a equipe escolhe a melhor mesa para você.');
