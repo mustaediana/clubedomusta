@@ -18,7 +18,7 @@
 .mdias .kar{background:#fff;border:2px dashed var(--line);color:var(--mute)}
 .mleg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--mute)}
 .mleg span{display:inline-flex;align-items:center;gap:6px}
-.mleg i{width:18px;height:18px;border-radius:5px;display:inline-block;border:2px solid transparent}
+.mleg i{flex:none;width:18px;height:18px;border-radius:5px;display:inline-block;border:2px solid transparent}
 .mleg .l{background:var(--y)}.mleg .s{background:var(--k)}.mleg .o{background:#d9d4c5}.mleg .k{border:2px dashed #bdb6a4}.mleg .p{background:#fff;border-color:var(--y)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chips button{background:#fff;color:var(--k);border:2px solid var(--line);min-height:46px;padding:8px 14px}.chips button.on{background:var(--y);border-color:var(--y)}

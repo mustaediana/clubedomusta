@@ -8,6 +8,7 @@ const ST={analise:'Em análise',aceito:'Confirmado',recusado:'Recusado',cancelad
 let P=[],K=[],CARD=null,DIAS={},ALM={},AVD={},ESP={},CFG={},MV='',SEL='',ligado=false,FORM=null;
 const cant=id=>K.find(k=>k.id===id)||{nome:'?',zap:''};
 const abre=d=>d in ESP?ESP[d]:dow(d)>1,rot=d=>curta(d)+(AVD[d]?` (${AVD[d]})`:''),abreM=d=>abre(d)||!!ALM[d],noite=d=>abreM(d)&&(d in DIAS?DIAS[d]:(CFG.musica_semana||[]).includes(dow(d)));
+const fixo=d=>(CFG.musica_fixa||{})[dow(d)]||((window.MUSTA?.KARAOKE_EXTRA?.[+d.slice(5,7)]||[]).includes(dow(d))?'Karaokê':'');
 const fora=p=>!!cant(p.cantor).nao_chamar&&p.status!=='aceito';
 const doDia=d=>P.filter(p=>p.data===d&&!fora(p)),show=d=>P.find(p=>p.data===d&&p.status==='aceito'),pend=()=>P.filter(p=>p.status==='analise'&&!fora(p)&&p.data>=hoje()).sort((a,b)=>a.data.localeCompare(b.data)||a.id-b.id);
 const editando=()=>!!FORM||!!document.activeElement?.closest('#v-musica input,#v-musica select,#v-musica textarea');
@@ -72,12 +73,12 @@ const PARTES=[['solo','Comidas para quem vem sozinho'],['grupo','Comidas para du
 function cardapio(){if(document.activeElement?.closest('#mu_card'))return;const c=CARD?.conteudo||{};
   $('mu_card').innerHTML=`<p class="sm" style="margin:0 0 8px">É o que o cantor lê e aceita antes de o pedido chegar aqui. Um item por linha. Quando você salva, os próximos aceitam o novo; quem já aceitou continua com o antigo registrado.${CARD?` Em uso desde ${quando(CARD.criado_em)}.`:''}</p><form data-mu="cardapio"><div class="grid2">${PARTES.map(([k,t])=>`<label>${t}<textarea name="${k}" rows="7">${esc((c[k]||[]).join('\n'))}</textarea></label>`).join('')}</div><button class="y" style="margin-top:12px">Salvar cardápio de cantor</button></form>`}
 function cal(){const[y,m]=MV.split('-').map(Number),n=new Date(y,m,0).getDate();let g='<span></span>'.repeat(new Date(y,m-1,1).getDay());
-  for(let i=1;i<=n;i++){const d=`${MV}-${pad(i)}`,s=show(d),np=doDia(d).filter(p=>p.status==='analise').length,fx=(CFG.musica_fixa||{})[dow(d)];let c='sem',t='';
+  for(let i=1;i<=n;i++){const d=`${MV}-${pad(i)}`,s=show(d),np=doDia(d).filter(p=>p.status==='analise').length,fx=fixo(d);let c='sem',t='';
     if(s){c='show';t=esc(cant(s.cantor).nome)}else if(d<hoje()){}else if(!abreM(d)){t='<span class="lg">fechado</span>'}else if(np){c='pede';t=np+(np>1?' pedidos':' pedido')}else if(noite(d)){c='aberta';t=ALM[d]?'almoço':'livre'}else if(fx){c='kar';t='<span class="lg">karaokê</span>'}
     g+=`<button type="button" data-mu="dia" data-d="${d}" class="${c}${d===SEL?' sel':''}" aria-label="${curta(d)} ${t.replace(/<[^>]+>/g,'')}">${i}<small>${t}</small></button>`}
   $('mu_cal').innerHTML=`<div class="mtop"><button type="button" data-mu="mes" data-n="-1" aria-label="Mês anterior">‹</button><b>${MES[m-1]} ${y}</b><button type="button" data-mu="mes" data-n="1" aria-label="Próximo mês">›</button></div><div class="msem">${SEM.map(s=>`<span>${s}</span>`).join('')}</div><div class="mdias eq">${g}</div>`}
 function dia(){const el=$('mu_dia');if(!SEL){el.innerHTML='<p class="sm" style="margin:0">Toque num dia para ver quem toca, abrir ou fechar a noite, ou colocar um cantor.</p>';return}
-  const l=doDia(SEL).filter(p=>p.status!=='cancelado'),s=show(SEL),ab=noite(SEL),fut=SEL>=hoje(),fx=(CFG.musica_fixa||{})[dow(SEL)];
+  const l=doDia(SEL).filter(p=>p.status!=='cancelado'),s=show(SEL),ab=noite(SEL),fut=SEL>=hoje(),fx=fixo(SEL);
   el.innerHTML=`<h3>${esc(rot(SEL))}</h3><p class="sm" style="margin:0 0 8px">${!abreM(SEL)?'O Musta está fechado neste dia.':s?'Noite fechada com cantor.':ab?'Aberta para os cantores escolherem no site.':fx?esc(fx)+'. Não aparece para os cantores escolherem.':'Sem música ao vivo. Não aparece para os cantores escolherem.'}</p>
   <ul class="list">${l.map(p=>item(p)).join('')}</ul>
   ${abreM(SEL)&&!s&&fut?`<div class="row" style="margin-top:12px"><button type="button" class="y" data-mu="por">Pôr um cantor</button><button type="button" class="ghost" data-mu="abrefecha">${ab?'Fechar esta noite para música':'Abrir esta noite para música'}</button></div>`:''}

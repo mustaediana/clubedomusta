@@ -80,7 +80,7 @@
     <a class="act" href="#clube"><span class="tag ok">grátis</span><h3>Clube do Musta</h3><p>Cada visita conta. Ganhe prêmios e presente de aniversário.</p></a>
   </div>
   <div class="prog" aria-label="Programação da semana">
-    <div class="pg"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><div><b>Karaokê toda quinta</b><span>Com rodada dupla de caipirinha</span></div><small id="pg_qui"></small></div>
+    <div class="pg"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><div><b id="pg_kt">Karaokê toda quinta</b><span id="pg_ks">Com rodada dupla de caipirinha</span></div><small id="pg_qui"></small></div>
     <div class="pg"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><div><b>Música ao vivo</b><span>Toda sexta e sábado</span></div><small id="pg_sex"></small></div>
   </div>
 </div></header>
@@ -218,10 +218,12 @@ Object.entries(C.DIAS_ESPECIAIS||{}).forEach(([k,v])=>ESP[k]={data:k,aberto:v});
 const aberto=d=>{const e=ESP[ymd(d)];return e?e.aberto:d.getDay()>1};
 function primeiroDia(){const t=new Date();if(t.getHours()>=16)t.setDate(t.getDate()+1);let n=0;while(!aberto(t)&&n++<30)t.setDate(t.getDate()+1);R.d=ymd(t)}
 primeiroDia();
-function proxProg(dows){const t=new Date();t.setHours(12,0,0,0);for(let i=0;i<60;i++){const d=new Date(t);d.setDate(t.getDate()+i);if(dows.includes(d.getDay())&&aberto(d))return d}return null}
+const karExtra=d=>(C.KARAOKE_EXTRA?.[d.getMonth()+1]||[]).includes(d.getDay());
+function proxProg(dows,ex){const t=new Date();t.setHours(12,0,0,0);for(let i=0;i<60;i++){const d=new Date(t);d.setDate(t.getDate()+i);if((dows.includes(d.getDay())||(ex&&ex(d)))&&aberto(d))return d}return null}
 const NDIA=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
 function pgTxt(d){if(!d)return '';const h=new Date();const hj=ymd(h)===ymd(d);return hj?'Hoje':`${NDIA[d.getDay()].slice(0,3)}, ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`}
-$('pg_qui').textContent=pgTxt(proxProg([4]));$('pg_sex').textContent=pgTxt(proxProg([5,6]));
+const pk=proxProg([4],karExtra);$('pg_qui').textContent=pgTxt(pk);if(pk&&C.KARAOKE_EXTRA?.[pk.getMonth()+1]?.includes(2)){$('pg_kt').textContent='Karaokê toda terça e quinta';$('pg_ks').textContent='Na quinta, rodada dupla de caipirinha'}
+$('pg_sex').textContent=pgTxt(proxProg([5,6]));
 const hm=t=>t.slice(0,5).replace(':','h').replace('h00','h');
 function stepper(menos,mais,out,get,set){$(menos).onclick=()=>{set(Math.max(1,get()-1));$(out).textContent=get()};$(mais).onclick=()=>{set(Math.min(40,get()+1));$(out).textContent=get()}}
 stepper('pmenos','pmais','pnum',()=>R.p,v=>{R.p=v;ajustaMesas();resumo()});

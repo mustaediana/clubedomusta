@@ -94,7 +94,7 @@ chips();
 function cal(){const h=new Date(),ini=new Date(h.getFullYear(),h.getMonth(),1),ks=Object.keys(EST).sort(),fim=ks.length?dt(ks.at(-1)):h;
   if(!MV){const p=ks.find(k=>EST[k]==='livre');const x=p?dt(p):h;MV=new Date(x.getFullYear(),x.getMonth(),1)}
   const y=MV.getFullYear(),mo=MV.getMonth(),n=new Date(y,mo+1,0).getDate();let g='<span></span>'.repeat(new Date(y,mo,1).getDay());
-  for(let d=1;d<=n;d++){const x=new Date(y,mo,d),k=ymd(x),e=EST[k],kar=!e&&x>h&&x<=fim&&FIXA[x.getDay()],nm=`${d} de ${MES[mo]}`;
+  for(let d=1;d<=n;d++){const x=new Date(y,mo,d),k=ymd(x),e=EST[k],kar=!e&&x>h&&x<=fim&&(FIXA[x.getDay()]||(C.KARAOKE_EXTRA?.[mo+1]||[]).includes(x.getDay())),nm=`${d} de ${MES[mo]}`;
     if(e==='livre')g+=`<button type="button" data-d="${k}" class="livre${SEL.has(k)?' on':''}" aria-pressed="${SEL.has(k)}" aria-label="${nm}, ${SEM[x.getDay()]}${AV[k]?', '+AV[k]:''}, livre">${d}<small>${SEL.has(k)?'sua':ALM[k]?'almoço':'livre'}</small></button>`;
     else if(e==='ocupada')g+=`<span class="dia ocup" aria-label="${nm}, ocupada">${d}<small>ocupada</small></span>`;
     else if(kar)g+=`<span class="dia kar" aria-label="${nm}, karaokê">${d}<small class="lg">karaokê</small></span>`;
@@ -109,7 +109,7 @@ function erro(t,id){$('msg').className='msg bad';$('msg').textContent=t;if(id)$(
 async function agenda(){let r=sb?await sb.rpc('agenda_musica'):{error:1};
   if(r.error||!r.data||!r.data.cardapio){$('f').classList.add('hidden');$('fechado').classList.remove('hidden');return}
   EST={};r.data.dias.forEach(x=>{EST[x.data]=x.estado;AV[x.data]=x.aviso;ALM[x.data]=x.almoco});FIXA=r.data.fixa||{};CARD=r.data.cardapio;
-  const kar=Object.entries(FIXA)[0];$('legk').classList.toggle('hidden',!kar);if(kar)$('legk').lastChild.textContent=` ${SEM[kar[0]][0].toUpperCase()+SEM[kar[0]].slice(1)}: ${kar[1]}`;
+  const kar=Object.entries(FIXA)[0];$('legk').classList.toggle('hidden',!kar);if(kar)$('legk').lastChild.textContent=` ${SEM[kar[0]][0].toUpperCase()+SEM[kar[0]].slice(1)}: ${kar[1]}${(C.KARAOKE_EXTRA?.[12]||[]).includes(2)?'. Em dezembro, karaokê também na terça':''}`;
   SEL.forEach(k=>{if(EST[k]!=='livre')SEL.delete(k)});cal()}
 async function meus(){const l=lotes();if(!l.length||!sb)return;const{data}=await sb.rpc('meus_pedidos_musica',{p_lotes:l});if(!data||!data.length)return;
   const T={analise:['Em análise','an'],aceito:['Confirmada','ac'],recusado:['Não deu desta vez','re'],cancelado:['Cancelada','re']};
