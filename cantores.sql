@@ -22,7 +22,7 @@ insert into musica_cardapio (conteudo) select '{
 "solo":["Isca","Batata com cheddar e bacon","Gurjão","Barriguinha","Prato kids","Saladas"],
 "grupo":["Carne de sol","Isca com fritas","Gurjão com fritas","Quarteto mineiro","Pratos individuais"],
 "bebidas":["Água à vontade","1 refrigerante ou suco para acompanhar a refeição"],
-"regras":["Por conta da casa é só o que está neste cardápio.","O que for pedido e não estiver no cardápio será cobrado à parte."]}'::jsonb
+"regras":["Por conta da casa é só o que está neste cardápio.","O que for pedido e não estiver no cardápio será cobrado à parte.","O som é ambiente: não é permitido tocar alto. Se a equipe pedir para baixar, é para baixar na hora."]}'::jsonb
 where not exists (select 1 from musica_cardapio);
 create table if not exists musica_pedidos (
   id bigserial primary key,
@@ -37,6 +37,9 @@ create table if not exists musica_pedidos (
   pix_nome text,
   confirmou boolean not null default false,
   veio boolean not null default false,
+  furou boolean not null default false,
+  pediu_em timestamptz,
+  presenca_em timestamptz,
   pago_em timestamptz,
   formacao text,
   cardapio int references musica_cardapio(versao),
