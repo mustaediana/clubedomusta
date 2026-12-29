@@ -41,6 +41,8 @@ window.MUSTA = {
       "Bar da Fila":["Coxinha à lá Musta (3 un.)", "Camaralho", "Picanha com Crosta de Alho", "Camarão à Portuguesa", "Baby Beef com Crosta de Gorgonzola", "Baby Musta", "Azeitona Surpresa"]}},
   // Fila do portão: depois de quantos minutos casal ou pessoa sozinha também pega mesa de 4 (0 = sempre, pela ordem de chegada; null = nunca).
   FILA_MESA_MAIOR_MIN: 0,
+  // Convite do Clube na tela de espera da fila (fila.html). Desligado até o Clube começar; para religar, true.
+  CLUBE_NA_FILA: false,
   // Karaokê a mais, além da quinta: mês -> dias da semana (0 = domingo). Dezembro: terça também, todo ano.
   KARAOKE_EXTRA: {12:[2]},
   DIAS_ESPECIAIS: {"2026-12-24":false,"2026-12-25":false,"2026-12-27":true,"2026-12-28":true,"2026-12-31":false,"2027-01-01":false,"2027-01-02":false,"2027-03-26":false}
