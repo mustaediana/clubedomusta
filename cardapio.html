@@ -242,6 +242,43 @@ textarea.cx{resize:vertical;min-height:74px}
 .ret-prato{margin-top:24px;display:inline-block;background:var(--ink);color:#fff}
 .dg-pe .denovo{flex:none;text-decoration:underline;text-underline-offset:3px;padding:12px 0}
 @media(max-width:640px){dialog{margin:auto 0 0;width:100%;border-radius:22px 22px 0 0}}
+/* carnes: vídeo, bolinhas dos pratos e foto grande que troca */
+.carnes{margin-top:52px;background:var(--ink);color:#fff;border-radius:26px;overflow:hidden;scroll-margin-top:140px}
+.cn-v{position:relative;height:clamp(230px,30vw,400px);display:grid;place-items:end start}
+.cn-v video,.cn-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cn-v::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--ink),rgba(27,20,10,.12) 62%)}
+.cn-v h2{position:relative;z-index:1;text-transform:uppercase;font-weight:700;font-size:clamp(46px,7.6vw,104px);line-height:.88;color:var(--y);padding:0 36px 6px;letter-spacing:-.01em}
+.cn-v button{position:absolute;z-index:2;right:14px;top:14px;width:44px;height:44px;border-radius:50%;background:rgba(27,20,10,.72);color:#fff;display:grid;place-items:center}
+.cn-b{display:flex;align-items:flex-start;gap:22px;overflow-x:auto;scrollbar-width:none;padding:26px 36px 24px}
+.cn-b::-webkit-scrollbar{display:none}
+.cn-b button{flex:0 0 92px;text-align:center;font-size:15px;line-height:1.15;color:#E9DFC9}
+.cn-b img{width:84px;height:84px;border-radius:50%;object-fit:cover;margin:0 auto 9px;box-shadow:0 0 0 3px var(--ink),0 0 0 5px #6A5D45}
+.cn-b [aria-current=true]{color:#fff;font-weight:600}
+.cn-b [aria-current=true] img{box-shadow:0 0 0 3px var(--ink),0 0 0 7px var(--y)}
+.cn-c{position:relative}
+.cn-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.cn-t::-webkit-scrollbar{display:none}
+.cn-t>li{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;display:grid;grid-template-columns:1.15fr 1fr;align-items:center}
+.cn-t img{width:100%;height:clamp(300px,36vw,500px);object-fit:cover}
+.cn-t .tx{padding:28px 84px 28px 48px}
+.cn-t h3{text-transform:uppercase;font-size:clamp(32px,3.4vw,48px);line-height:1;font-weight:700;text-wrap:balance}
+.cn-t p{color:#E9DFC9;font-size:19px;margin-top:14px;max-width:32em}
+.cn-t .preco{display:block;font-size:28px;margin:18px 0 22px;color:var(--y)}
+.cn-t .preco small{color:#E9DFC9;font-size:17px}
+.cn-t .amarelo{display:inline-block}
+.cn-s{position:absolute;top:50%;translate:0 -50%;z-index:2;width:48px;height:48px;border-radius:50%;background:var(--y);color:var(--ink);display:grid;place-items:center}
+.cn-s.a{left:14px}.cn-s.p{right:14px}
+.cn-s[disabled]{visibility:hidden}
+@media(max-width:900px){
+  .carnes{margin:36px -16px 0;border-radius:0}
+  .cn-v h2{padding:0 16px 4px}
+  .cn-b{padding:20px 16px 20px;gap:12px}.cn-b button{flex-basis:78px;font-size:14px}.cn-b img{width:68px;height:68px}
+  .cn-t>li{grid-template-columns:1fr;align-content:start}
+  .cn-t img{height:min(86vw,460px)}
+  .cn-t .tx{padding:20px 16px 34px}
+  .cn-t p{font-size:18px;margin-top:10px}.cn-t .preco{margin:12px 0 18px}
+  .cn-s{top:min(43vw,230px)}
+}
 </style>
 </head>
 <body>
@@ -307,6 +344,8 @@ const MENUS=[
   {id:'bebidas',nome:'Bebidas',foto:'img/p/jessica-c.webp',cats:['Drinks instagramáveis','Drinks','Sem álcool','Cervejas','Doses','Drinks de aniversário'],conv:'Do drink para a foto à cerveja geladíssima.'},
   {id:'carta',nome:'Vinhos',vinho:1,cats:['Vinhos'],conv:'Garrafas de 750 ml. Toque no vinho para ver com o que ele combina.'},
   {id:'menu-sobremesas',nome:'Sobremesas',foto:'img/p/petit-c.webp',cats:['Sobremesas'],conv:'Pra fechar com chave de ouro.'}];
+/* Destaque das carnes: nomes iguais aos do cardapio.json, na ordem das bolinhas. O item precisa ter foto. */
+const CARNES=['Picanha com Aligot do Musta','Trio da Felicidade','Refeição na Chapa','Carne de Sol (fritas ou aipim)','Filé ao Molho Gorgonzola','Torresmo Barriguinha'];
 let D=null,IDX=[],ATUAL=MENUS[0];
 
 const mini=f=>f.replace(/\.webp$/,'-c.webp');
@@ -336,17 +375,34 @@ function secao(c){
   }
   return h+'</section>'}
 
+const VC={v:'img/p/chapa-chef-l.mp4',f:'img/p/chapa-chef-l.webp'};
+function carnes(){const l=CARNES.map(n=>IDX.find(i=>i.nome===n)).filter(i=>i&&i.foto);if(l.length<2)return '';
+  const seta=(c,t,d)=>`<button type="button" class="cn-s ${c}" data-cs="${c==='a'?-1:1}" aria-label="${t}"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="${d}"/></svg></button>`;
+  return `<section class="carnes" id="carnes" aria-label="Carnes do Musta"><div class="cn-v"><video src="${VC.v}" poster="${VC.f}" muted loop playsinline preload="none" aria-hidden="true"></video><h2>Carnes<br>do Musta</h2><button type="button" data-pausa aria-label="Pausar vídeo"></button></div>
+  <div class="cn-b">${l.map((i,k)=>`<button type="button" data-cb="${k}" aria-current="${!k}"><img src="${esc(mini(i.foto))}" alt="" width="84" height="84">${esc(i.nome.replace(/ \(.*/,''))}</button>`).join('')}</div>
+  <div class="cn-c">${seta('a','Carne anterior','M15 5l-7 7 7 7')}<ul class="cn-t">${l.map(i=>`<li><img src="${esc(i.foto)}" alt="${esc(i.nome)}" loading="lazy"><div class="tx"><h3>${esc(i.nome.replace(/ \(.*/,''))}</h3><p>${esc(i.desc)}</p>${preco(i)}<a class="amarelo" href="#prato-${i._s}">Ver o prato</a></div></li>`).join('')}</ul>${seta('p','Próxima carne','M9 5l7 7-7 7')}</div></section>`}
+let ioV;
+function ligaCarnes(){ioV?.disconnect();const s=$('carnes');if(!s)return;
+  const t=s.querySelector('.cn-t'),bs=[...s.querySelectorAll('[data-cb]')],ss=[...s.querySelectorAll('[data-cs]')],v=s.querySelector('video'),pz=s.querySelector('[data-pausa]');let at=0,parado=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const pinta=k=>{at=k;bs.forEach((b,j)=>b.setAttribute('aria-current',j===k));ss[0].disabled=!k;ss[1].disabled=k===bs.length-1;const b=bs[k],r=b.parentElement;r.scrollTo({left:b.offsetLeft-r.offsetLeft-r.clientWidth/2+b.offsetWidth/2,behavior:suave()})};
+  const vai1=k=>t.scrollTo({left:k*t.clientWidth,behavior:suave()});
+  t.addEventListener('scroll',()=>{const k=Math.round(t.scrollLeft/t.clientWidth);if(k!==at)pinta(k)},{passive:true});
+  bs.forEach((b,k)=>b.onclick=()=>vai1(k));ss.forEach(b=>b.onclick=()=>vai1(at+ +b.dataset.cs));ss[0].disabled=true;
+  const ic=()=>{const p=v.paused;pz.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${p?'M7 4l13 8-13 8z':'M6 4h4v16H6zM14 4h4v16h-4z'}"/></svg>`;pz.setAttribute('aria-label',p?'Tocar vídeo':'Pausar vídeo')};
+  v.onplay=v.onpause=ic;ic();pz.onclick=()=>{parado=!v.paused;parado?v.pause():v.play().catch(()=>{})};
+  ioV=new IntersectionObserver(e=>{e[0].isIntersecting&&!parado?v.play().catch(()=>{}):v.pause()},{threshold:.15});ioV.observe(v)}
+
 function menus(){$('menus').innerHTML=MENUS.map(m=>`<a href="#${m.id}"${m===ATUAL?' aria-current="page"':''}><span class="im${m.vinho?' adega':''}">${m.vinho?['prophecia-branco','sin-rodeo','prophecia-rose'].map(n=>`<img src="img/v/${n}.webp" alt="">`).join(''):`<img src="${m.foto}" alt="">`}</span>${esc(m.nome)}</a>`).join('')}
 
 function lista(m){
   ATUAL=m;menus();
   const cs=m.cats.map(n=>D.cats.find(c=>c.nome===n)).filter(Boolean);
   const top=m.id==='principal'?IDX.filter(i=>i.top&&i.foto&&m.cats.includes(i._c)):[];
-  const abas=[...(top.length?[['queridinhos','Queridinhos da casa']]:[]),...cs.map(c=>c.nome==='Drinks de aniversário'?['aniversario','Aniversário']:[slug(c.nome),c.nome])];
+  const abas=[...(top.length?[['queridinhos','Queridinhos da casa']]:[]),...(m.id==='principal'&&carnes()?[['carnes','Carnes do Musta']]:[]),...cs.map(c=>c.nome==='Drinks de aniversário'?['aniversario','Aniversário']:[slug(c.nome),c.nome])];
   $('tela').innerHTML=`<p class="wrap conv">${esc(m.conv)}</p>`+(RT.ATIVA&&!PEDINDO?`<button type="button" class="abre-ret" data-ret><svg width="22" height="22" aria-hidden="true"><use href="#sacola"/></svg>Pedir para retirar no local</button>`:'')+
     (abas.length>1?`<nav class="trilho" aria-label="Categorias"><div class="wrap" id="abas">${abas.map(([h,n],k)=>`<a href="#${h}"${k?'':' class="on"'}>${esc(n)}</a>`).join('')}</div></nav>`:'')+
-    `<div class="wrap">`+(top.length?`<section class="cat" id="queridinhos"><h2>Queridinhos da casa</h2><ul class="grade">${top.map(cartao).join('')}</ul></section>`:'')+cs.map(secao).join('')+`</div>`;
-  marca()}
+    `<div class="wrap">`+(top.length?`<section class="cat" id="queridinhos"><h2>Queridinhos da casa</h2><ul class="grade">${top.map(cartao).join('')}</ul></section>`:'')+(m.id==='principal'?carnes():'')+cs.map(secao).join('')+`</div>`;
+  marca();ligaCarnes()}
 
 function prato(i){
   const m=MENUS.find(m=>m.cats.includes(i._c))||MENUS[0];ATUAL=m;menus();
@@ -381,7 +437,7 @@ function rota(clique){
   if(h==='retirar'){liga(true);TELA='';h='principal';barra()}
   if(h.startsWith('prato-')){const i=IDX.find(x=>x._s===h.slice(6));if(i){prato(i);TELA='prato';const t=$('menus');scrollTo({top:document.querySelector('.prato').getBoundingClientRect().top+scrollY-$('topo').offsetHeight});return}}
   let m=MENUS.find(m=>m.id===h),alvo=null;
-  if(!m&&h){m=MENUS.find(m=>m.cats.some(c=>slug(c)===h));alvo=h;if(h==='aniversario')m=MENUS[3];if(h==='queridinhos')m=MENUS[0]}
+  if(!m&&h){m=MENUS.find(m=>m.cats.some(c=>slug(c)===h));alvo=h;if(h==='aniversario')m=MENUS[3];if(h==='queridinhos'||h==='carnes')m=MENUS[0]}
   m=m||MENUS[0];
   const mesma=TELA===m.id;if(!mesma){lista(m);TELA=m.id}
   if(m.cats.length===1&&!clique)alvo=alvo&&h?h:null;
