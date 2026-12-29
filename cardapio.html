@@ -187,8 +187,11 @@ body,.trilho{background:var(--fundo)}
 .l1 .preco,.op b{flex:none}
 @media(max-width:900px){.linhas{padding:4px 16px}.linhas p{padding-right:0}}
 /* pedir para retirar */
-.abre-ret{display:flex;width:fit-content;align-items:center;gap:10px;margin:20px auto 0;background:var(--ink);color:#fff;border-radius:99px;padding:12px 22px;font-weight:600;font-size:17px}
-.abre-ret svg{color:var(--y)}
+.convite{display:flex;align-items:center;justify-content:space-between;gap:20px;max-width:760px;margin:26px auto 0;background:#fff;border-radius:16px;padding:18px 24px}
+.convite b{font-size:20px;font-weight:600}.convite p{color:var(--txt);font-size:17px;line-height:1.35;margin-top:2px;text-wrap:pretty}
+.convite a{flex:none;background:var(--ink);color:#fff;border-radius:99px;padding:12px 20px;font-weight:600;font-size:16px}
+.topo nav .menor{text-transform:none;font-size:14px;font-weight:400;color:var(--txt);align-self:center}
+@media(max-width:900px){.convite{padding:16px;gap:14px;margin-top:22px}.convite p{font-size:16px}.convite a{padding:12px 16px;font-size:15px}.topo nav .menor{align-self:stretch;font-size:15px;border:0}}
 .grade li,.vinhos li{position:relative}
 .mais1{display:none;flex:none;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff}
 .mais1.tem{background:var(--y);color:var(--ink);font-weight:700;font-size:17px}
@@ -274,7 +277,7 @@ textarea.cx{resize:vertical;min-height:74px}
 <header class="topo" id="topo"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Musta, página inicial"><img src="img/logo-preto.png" alt="musta"></a>
   <label class="campo"><span class="sr">Pesquisar</span><input type="search" class="busca" placeholder="Pesquisar" autocomplete="off"><svg width="20" height="20"><use href="#lupa"/></svg></label>
-  <nav id="nav"><a href="#principal" class="aqui">Cardápio</a><a href="#retirar" id="nret" hidden>Pedir para retirar</a><a href="index.html#reservas">Reservas</a><a href="index.html#fila">Fila de espera</a><a href="index.html#clube">Clube do Musta</a></nav>
+  <nav id="nav"><a href="#principal" class="aqui">Cardápio</a><a href="index.html#reservas">Reservas</a><a href="index.html#fila">Fila de espera</a><a href="index.html#fclube">Clube do Musta</a><a href="#retirar" id="nret" class="menor" hidden>Pedir para retirar</a></nav>
   <a class="reserva" href="index.html#reservas">Reservar</a>
   <button class="abre-menu" id="abre" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
@@ -372,12 +375,13 @@ function ligaCarnes(){const s=$('carnes');if(!s)return;
 
 function menus(){$('menus').innerHTML=MENUS.map(m=>`<a href="#${m.id}"${m===ATUAL?' aria-current="page"':''}><span class="im"><img src="${m.foto}" alt="" width="640" height="560"></span>${esc(m.nome)}</a>`).join('')}
 
+const CLUBE='<div class="wrap"><aside class="convite"><div><b>Clube do Musta</b><p>A cada 5 visitas, um petisco lançamento por conta da casa. É grátis.</p></div><a href="index.html#fclube">Entrar no Clube</a></aside></div>';
 function lista(m){
   ATUAL=m;menus();
   const cs=m.cats.map(n=>D.cats.find(c=>c.nome===n)).filter(Boolean);
   const top=m.id==='principal'?QUERI.length?QUERI.map(n=>IDX.find(i=>i.nome===n)).filter(Boolean):IDX.filter(i=>i.top&&i.foto&&m.cats.includes(i._c)):[];
   const abas=[...(top.length?[['queridinhos','Queridinhos da casa']]:[]),...(m.id==='principal'&&carnes()?[['carnes','Carnes do Musta']]:[]),...cs.map(c=>c.nome==='Drinks de aniversário'?['aniversario','Aniversário']:[slug(c.nome),c.nome])];
-  $('tela').innerHTML=`<p class="wrap conv">${esc(m.conv)}</p>`+(RT.ATIVA&&!PEDINDO?`<button type="button" class="abre-ret" data-ret><svg width="22" height="22" aria-hidden="true"><use href="#sacola"/></svg>Pedir para retirar no local</button>`:'')+
+  $('tela').innerHTML=`<p class="wrap conv">${esc(m.conv)}</p>`+(PEDINDO?'':CLUBE)+
     (abas.length>1?`<nav class="trilho" aria-label="Categorias"><div class="wrap" id="abas">${abas.map(([h,n],k)=>`<a href="#${h}"${k?'':' class="on"'}>${esc(n)}</a>`).join('')}</div></nav>`:'')+
     `<div class="wrap">`+(top.length?`<section class="cat" id="queridinhos"><h2>Queridinhos da casa</h2>${bloco(top)}</section>`:'')+(m.id==='principal'?carnes():'')+cs.map(secao).join('')+`</div>`;
   marca();ligaCarnes()}
@@ -390,7 +394,7 @@ function prato(i){
   <div class="duas"><div class="foto${i._c==='Vinhos'?' garrafao':''}">${i.video?`<video src="${esc(i.video)}" poster="${esc(i.foto)}" muted loop playsinline autoplay></video>`:i.foto?`<img src="${esc(i.foto)}" alt="${esc(i.nome)}">`:vidro(i)}</div>
   <div><p class="de">${esc(i._c)}</p><h1>${esc(i.nome)}</h1>${d?`<p class="desc">${esc(d)}</p>`:''}${t.length?chips(t):''}
   ${i.op?`<ul class="ops">${i.op.map(o=>`<li><span>${esc(o.n)}</span><span class="preco">${real(o.p)}</span></li>`).join('')}</ul>`:i.preco!=null?`<p class="valor">${real(i.preco)}</p>`:''}
-  ${i.cod?`<p class="cod">Peça ao garçom pelo nome ou pelo código ${esc(i.cod)}.</p>`:''}${vai(i)?`<button type="button" class="amarelo ret-prato" data-mais="${esc(i._s)}">Pedir para retirar</button>`:''}</div></div>
+  ${i.cod?`<p class="cod">Peça ao garçom pelo nome ou pelo código ${esc(i.cod)}.</p>`:''}${PEDINDO&&vai(i)?`<button type="button" class="amarelo ret-prato" data-mais="${esc(i._s)}">Pedir para retirar</button>`:''}</div></div>
   ${irmaos.length?`<section class="cat mais"><h2>Peça também</h2><ul class="grade">${irmaos.map(cartao).join('')}</ul></section>`:''}</div>`;
   const v=document.querySelector('.prato video');if(v&&matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause();v.controls=true}}
 

@@ -100,13 +100,20 @@ button,.btn{border-radius:99px}
 .semana .pg>div{flex:1}
 .semana b{display:block;font-size:21px;font-weight:500}.semana span{color:var(--mute);font-size:17px}
 .semana small{background:none!important;padding:0;font-size:16px;font-weight:500;color:var(--k)}
+.topo nav .menor{font-size:14px;font-weight:400;color:var(--mute);align-self:center}
+.clubinho{background:#F4F2EE;margin-top:64px;padding:44px 0}
+.clubinho .wrap{display:flex;align-items:center;justify-content:space-between;gap:40px}
+.clubinho h2{font-size:clamp(26px,2.6vw,34px);line-height:1.1;margin:0}
+.clubinho p{color:var(--mute);font-size:18px;line-height:1.45;margin:8px 0 0}
+.clubinho .btn{flex:none;padding:13px 26px;font-size:17px;font-weight:600}
+#fclube h3{font-size:26px;margin:0 0 18px}
 .quadro{padding:76px 0 0}
 .quadro .wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:72px;align-items:center}
 .quadro.inv .wrap{grid-template-columns:1fr 1.6fr}.quadro.inv img{order:2}
 .quadro img{display:block;width:100%;height:auto;aspect-ratio:7/5;object-fit:cover;border-radius:6px}
 .quadro p{color:var(--mute);font-size:18px;line-height:1.5;margin:14px 0 20px;max-width:26em}
 .atalhos{padding:92px 0 104px}
-.atalhos .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:72px}
+.atalhos .wrap{display:grid;grid-template-columns:repeat(2,1fr);gap:72px}
 .atalhos a{color:var(--k);text-decoration:none;border-top:1px solid var(--k);padding-top:20px;display:block}
 .atalhos b{font-size:22px;font-weight:500;display:block}.atalhos a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
 .atalhos span{display:block;color:var(--mute);font-size:17px;line-height:1.45;margin-top:6px}
@@ -129,6 +136,8 @@ button,.btn{border-radius:99px}
   .capa .tx{width:auto;margin:0}.capa .wrap{padding-bottom:36px}
   .capa h1{font-size:38px}.capa .bts{margin-top:22px;gap:24px}
   .semana{padding:52px 0 0}.semana .prog{grid-template-columns:1fr}.semana .pg{padding:14px 0}
+  .clubinho{margin-top:44px;padding:36px 0}.clubinho .wrap{flex-direction:column;align-items:flex-start;gap:20px}
+  .topo nav .menor{align-self:stretch;font-size:15px;border:0}
   .quadro{padding:60px 0 0}.quadro .wrap,.quadro.inv .wrap{grid-template-columns:1fr;gap:24px;padding:0}
   .quadro img,.quadro.inv img{order:0;border-radius:0;aspect-ratio:1/1}.quadro .tx{padding:0 20px}
   .atalhos{padding:64px 0 76px}.atalhos .wrap{grid-template-columns:1fr;gap:30px}
@@ -138,7 +147,7 @@ button,.btn{border-radius:99px}
 <body>
 <header class="topo" id="topo"><div class="wrap">
   <a class="logo" href="#inicio" aria-label="Musta, início"><img src="img/logo-preto.png" alt="musta"></a>
-  <nav id="nav"><a href="cardapio.html">Cardápio</a><a href="cardapio.html#retirar">Pedir para retirar</a><a href="#fila">Fila de espera</a><a href="#clube">Clube do Musta</a><a href="#visitas">Minhas visitas</a></nav>
+  <nav id="nav"><a href="cardapio.html">Cardápio</a><a href="#fila">Fila de espera</a><a href="#fclube">Clube do Musta</a><a href="#visitas">Minhas visitas</a><a class="menor" href="cardapio.html#retirar">Pedir para retirar</a></nav>
   <a class="res" href="#reservas">Reservar</a>
   <button class="abre" id="abre" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
@@ -155,14 +164,15 @@ button,.btn{border-radius:99px}
     <div class="pg"><div><b>Música ao vivo</b><span>Toda sexta e sábado</span></div><small id="pg_sex"></small></div>
   </div></div></div>
 
+<div class="clubinho"><div class="wrap"><div><h2>Clube do Musta</h2><p>A cada 5 visitas, um petisco lançamento por conta da casa. É grátis.</p></div><a class="btn" href="#fclube">Entrar no Clube</a></div></div>
+
 <div class="quadro"><div class="wrap"><img src="img/capa/gorgonzola.webp" alt="Filé ao molho gorgonzola com torradas" loading="lazy" width="1400" height="990"><div class="tx"><h2>Para dividir na mesa</h2><p>Filé ao molho gorgonzola, croquete de costela e camarão maluco.</p><a class="lk" href="cardapio.html">Ver o cardápio</a></div></div></div>
 
 <div class="quadro inv"><div class="wrap"><img src="img/capa/brinde.webp" alt="Brinde com gin tônica e sex on the beach do Musta" loading="lazy" width="1400" height="990"><div class="tx"><h2>Drinks da casa</h2><p>Gin tônica, sex on the beach, moscow mule e os drinks para foto.</p><a class="lk" href="cardapio.html#bebidas">Ver os drinks</a></div></div></div>
 
 <div class="atalhos"><div class="wrap">
-  <a href="cardapio.html#retirar"><b>Pedir para retirar</b><span>Monte o pedido pelo celular e venha buscar.</span></a>
   <a href="#fila"><b>Fila de espera</b><span>Acompanhe a sua vez de onde estiver. Agora: <i class="tag" id="tagfila">fila</i></span></a>
-  <a href="#clube"><b>Clube do Musta</b><span>Cada visita conta para o seu prêmio. É grátis.</span></a>
+  <a href="#visitas"><b>Minhas visitas</b><span>Já é do Clube? Veja quanto falta para o prêmio.</span></a>
 </div></div>
 
 <section id="reservas"><div class="wrap grid2">
@@ -225,7 +235,7 @@ button,.btn{border-radius:99px}
     </ul>
     <div class="regra"><b>Como a visita conta</b><p>Na hora de fechar a conta, fale o seu nome ou WhatsApp para o garçom. A equipe marca a visita com o número da sua comanda. Conta como visita a conta com consumo a partir de <b id="minp">R$ 150</b> por pessoa.</p></div>
   </div>
-  <form id="fclube" class="card">
+  <form id="fclube" class="card"><h3>Entre no Clube</h3>
     <label for="c_nome" style="margin-top:0">Seu nome</label><input id="c_nome" autocomplete="name" required>
     <label for="c_zap">WhatsApp com DDD</label><input id="c_zap" inputmode="tel" autocomplete="tel" placeholder="27 99999-9999" required>
     <label>Seu aniversário</label>
