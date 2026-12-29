@@ -11,3 +11,10 @@
 .etq-o2{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .etq-pg{display:flex}
 @media print{#printwrap.etqs .etq-pg{break-after:page;break-inside:avoid}#printwrap.etqs .etq-pg:last-child{break-after:auto}}
+.etq-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px}
+.etq-item{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.etq-item .etq-prev{margin:0;padding:14px;border-radius:0}
+.etq-op{padding:14px;display:grid;gap:10px}.etq-op label{margin:0;font-size:14px}.etq-op input{margin-top:4px}
+.etq-mod{display:flex;flex-wrap:wrap;gap:6px}
+.etq-mod button{min-height:44px;padding:6px 14px;border-radius:999px;background:#fff;color:var(--k);border:2px solid var(--k);font-size:15px}
+.etq-mod button.on{background:var(--k);color:var(--y)}.etq-mod small{font-weight:500;margin-left:6px;opacity:.75}
