@@ -75,6 +75,8 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 .grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(188px,1fr));gap:34px;margin-top:26px}
 .cartao{display:flex;flex-direction:column;width:100%;height:100%;border-radius:16px;background:#fff;box-shadow:0 6px 18px rgba(60,42,0,.11);text-align:center}
 .cartao img{width:100%;aspect-ratio:8/7;object-fit:cover;border-radius:16px;background:var(--soft)}
+.selo{display:inline-block;font-style:normal;font-weight:600;font-size:14px;line-height:1;background:var(--k,#1B140A);color:#FDC51C;border-radius:4px;padding:6px 9px;margin-bottom:8px}
+.cartao{position:relative}.cartao .selo{position:absolute;left:10px;top:10px;margin:0;z-index:1}
 .cartao .tx{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:14px 10px 17px;min-height:92px}
 .cartao b{font-weight:500;font-size:19px;line-height:1.12;text-wrap:balance}
 .preco{font-weight:700;font-variant-numeric:tabular-nums}
@@ -332,7 +334,8 @@ const MENUS=[
   {id:'menu-sobremesas',nome:'Sobremesas',foto:'img/capa/sobremesas.webp',cats:['Sobremesas'],conv:'Pra fechar com chave de ouro.'}];
 /* Destaque das carnes: nomes iguais aos do cardapio.json, na ordem em que passam. O item precisa ter foto. */
 const CARNES=['Picanha com Aligot do Musta','Parmegiana','Filé ao Molho Gorgonzola','Carne de Sol (fritas ou aipim)','Torresmo Barriguinha'];
-const {QUERIDINHOS:QUERI=[],ORDEM={}}=M.CARDAPIO||{};
+const {QUERIDINHOS:QUERI=[],SUGESTAO=[],ORDEM={}}=M.CARDAPIO||{};
+const selo=i=>SUGESTAO.includes(i.nome)?'<em class="selo">Sugestão da casa</em>':'';
 let D=null,IDX=[],ATUAL=MENUS[0];
 
 const mini=f=>f.replace(/\.webp$/,'-c.webp');
@@ -341,19 +344,20 @@ function garrafa(t){
   const c={espumante:['#1f2a1c','#e9d28a','#d4b25a'],rose:['#e8a4a0','#f5e6d8','#c9726c'],branco:['#c9cf9a','#f4efdc','#9aa060'],tinto:['#2a0d14','#efe3cc','#7a1f2c']}[t]||['#2a0d14','#efe3cc','#7a1f2c'];
   return `<svg viewBox="0 0 60 200" aria-hidden="true"><path d="M24 4h12v40c0 8 14 16 14 34v110c0 5-4 8-8 8H18c-4 0-8-3-8-8V78c0-18 14-26 14-34z" fill="${c[0]}"/><rect x="23" y="2" width="14" height="22" rx="2" fill="${t==='espumante'?'#d4b25a':'#1a1611'}"/><rect x="12" y="104" width="36" height="52" rx="3" fill="${c[1]}"/><rect x="12" y="112" width="36" height="5" fill="${c[2]}"/><path d="M30 128c-6 0-8 4-8 6 3-1 5-2 8-5 3 3 5 4 8 5 0-2-2-6-8-6z" fill="${c[2]}"/></svg>`}
 const vidro=i=>i.garrafa?`<img src="${esc(i.garrafa)}" alt="Garrafa de ${esc(i.nome)}">`:garrafa(i.tipo);
-const cartao=i=>`<li><a class="cartao" href="#prato-${i._s}"><img src="${esc(mini(i.foto))}" alt="" width="520" height="455" loading="lazy"><span class="tx"><b>${esc(i.nome)}</b>${preco(i)}${vai(i)?'':naovai}</span></a>${mais(i)}</li>`;
-const linha=i=>`<li><div class="l1${i.preco!=null?'':' so1'}"><span>${esc(i.nome)}</span>${i.preco!=null?`<i></i><span class="preco">${real(i.preco)}</span>`:''}${mais(i)}</div>${vai(i)?'':naovai}${i.desc?`<p>${esc(i.desc)}</p>`:''}${(i.op||[]).map(o=>`<div class="op"><span>${esc(o.n)}</span><i></i><b>${real(o.p)}</b></div>`).join('')}</li>`;
+const cartao=i=>`<li><a class="cartao" href="#prato-${i._s}"><img src="${esc(mini(i.foto))}" alt="" width="520" height="455" loading="lazy">${selo(i)}<span class="tx"><b>${esc(i.nome)}</b>${preco(i)}${vai(i)?'':naovai}</span></a>${mais(i)}</li>`;
+const linha=i=>`<li>${selo(i)}<div class="l1${i.preco!=null?'':' so1'}"><span>${esc(i.nome)}</span>${i.preco!=null?`<i></i><span class="preco">${real(i.preco)}</span>`:''}${mais(i)}</div>${vai(i)?'':naovai}${i.desc?`<p>${esc(i.desc)}</p>`:''}${(i.op||[]).map(o=>`<div class="op"><span>${esc(o.n)}</span><i></i><b>${real(o.p)}</b></div>`).join('')}</li>`;
 const bloco=l=>{const f=l.filter(i=>i.foto),s=l.filter(i=>!i.foto);return (f.length?`<ul class="grade">${f.map(cartao).join('')}</ul>`:'')+(s.length?`<ul class="linhas">${s.map(linha).join('')}</ul>`:'')};
 const partes=d=>{const k=d.indexOf('. ');return k<0?[d.split(' · '),'']:[d.slice(0,k).split(' · '),d.slice(k+2)]};
 const chips=l=>`<div class="chips">${l.map(x=>`<span>${esc(x[0].toUpperCase()+x.slice(1))}</span>`).join('')}</div>`;
-const vinho=i=>{const [t,d]=partes(i.desc);return `<li><a class="vinho" href="#prato-${i._s}"><div><h4>${esc(i.nome)}</h4><p>${esc(d.split('Combina com')[0])}</p><span class="preco">${real(i.preco)}</span>${chips(t)}</div><div class="garrafa">${vidro(i)}</div></a>${mais(i)}</li>`};
+const vinho=i=>{const [t,d]=partes(i.desc);return `<li><a class="vinho" href="#prato-${i._s}"><div>${selo(i)}<h4>${esc(i.nome)}</h4><p>${esc(d.split('Combina com')[0])}</p><span class="preco">${real(i.preco)}</span>${chips(t)}</div><div class="garrafa">${vidro(i)}</div></a>${mais(i)}</li>`};
 
 function secao(c){
   if(c.nome==='Drinks de aniversário')return `<section class="niver" id="aniversario"><div><h2>É seu aniversário?</h2><p>${esc(c.sub)}</p></div>${c.itens.map(i=>`<div><h3>${esc(i.nome)}</h3><ul>${(i.desc||'').split(' · ').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</section>`;
   let h=`<section class="cat" id="${slug(c.nome)}"><h2>${esc(c.nome==='Vinhos'?'Carta de vinhos':c.nome)}</h2>`;
   if(c.sub&&c.nome!=='Vinhos'&&c.nome!=='Bar da Fila')h+=`<p class="sub">${esc(c.sub)}</p>`;
   if(c.nome==='Vinhos'){
-    const g=[['espumante','Espumante'],['branco','Brancos'],['rose','Rosé'],['tinto','Tintos']],v=c.itens.filter(i=>i.desc&&i.preco>=60);
+    const g=[['espumante','Espumante'],['branco','Brancos'],['rose','Rosé'],['tinto','Tintos']],v=c.itens.filter(i=>i.desc&&i.preco>=60),p1=t=>v.findIndex(i=>i.tipo===t);
+    if((ORDEM.Vinhos||[]).length)g.sort((a,b)=>p1(a[0])-p1(b[0])); // o tipo do primeiro vinho da lista abre a carta
     h+=g.map(([t,n])=>{const l=v.filter(i=>i.tipo===t);return l.length?`<h3>${n}</h3><ul class="vinhos">${l.map(vinho).join('')}</ul>`:''}).join('');
     const o=c.itens.filter(i=>!v.includes(i));if(o.length)h+=`<h3>Taça e rolha</h3><ul class="linhas">${o.map(linha).join('')}</ul>`;
   }else{
@@ -392,7 +396,7 @@ function prato(i){
   const irmaos=IDX.filter(x=>x._c===i._c&&x!==i&&x.foto).slice(0,7);
   $('tela').innerHTML=`<div class="wrap prato"><a class="volta" href="#${slug(i._c)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Voltar para ${esc(i._c)}</a>
   <div class="duas"><div class="foto${i._c==='Vinhos'?' garrafao':''}">${i.video?`<video src="${esc(i.video)}" poster="${esc(i.foto)}" muted loop playsinline autoplay></video>`:i.foto?`<img src="${esc(i.foto)}" alt="${esc(i.nome)}">`:vidro(i)}</div>
-  <div><p class="de">${esc(i._c)}</p><h1>${esc(i.nome)}</h1>${d?`<p class="desc">${esc(d)}</p>`:''}${t.length?chips(t):''}
+  <div><p class="de">${esc(i._c)}</p>${selo(i)}<h1>${esc(i.nome)}</h1>${d?`<p class="desc">${esc(d)}</p>`:''}${t.length?chips(t):''}
   ${i.op?`<ul class="ops">${i.op.map(o=>`<li><span>${esc(o.n)}</span><span class="preco">${real(o.p)}</span></li>`).join('')}</ul>`:i.preco!=null?`<p class="valor">${real(i.preco)}</p>`:''}
   ${i.cod?`<p class="cod">Peça ao garçom pelo nome ou pelo código ${esc(i.cod)}.</p>`:''}${PEDINDO&&vai(i)?`<button type="button" class="amarelo ret-prato" data-mais="${esc(i._s)}">Pedir para retirar</button>`:''}</div></div>
   ${irmaos.length?`<section class="cat mais"><h2>Peça também</h2><ul class="grade">${irmaos.map(cartao).join('')}</ul></section>`:''}</div>`;

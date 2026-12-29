@@ -22,8 +22,23 @@ window.MUSTA = {
     FORA_CATEGORIAS:["Drinks instagramáveis","Drinks","Doses","Drinks de aniversário"],
     FORA_ITENS:["Embalagem (un.)","Taça Suave Galiotto","Rolha (por garrafa)","Heineken 600 ml","Corona 600 ml","Stella Pure Gold 600 ml","Stella 600 ml","Original 600 ml","Brahma 600 ml"]},
   // Cardápio do site. QUERIDINHOS: nomes iguais aos do cardapio.json, de qualquer menu, na ordem em que aparecem (vazio = os marcados com "top").
+  // SUGESTAO: itens que levam o selo "Sugestão da casa".
   // ORDEM: em cada categoria, os itens que vêm primeiro; o resto segue como está. Ex.: {"Petiscos":["Frango Crocante"]}
-  CARDAPIO: {QUERIDINHOS:[], ORDEM:{}},
+  CARDAPIO: {
+    QUERIDINHOS:["Croquete de Costela (12 un.)", "Carne de Sol (fritas ou aipim)", "Frango Crocante", "Gurjão de Peixe", "Refeição na Chapa", "Chapa de Picanha", "Picanha com Aligot do Musta", "Jessica Hemilly", "Do Lixo ao Luxo", "Aperol", "Petit Gâteau"],
+    SUGESTAO:["Camarão Elite", "Carne Seca Especial do Musta", "Fire Bird", "Camila Rocha", "La Chapelle Saint-Loup"],
+    ORDEM:{
+      "Petiscos":["Croquete de Costela (12 un.)", "Gurjão de Peixe", "Frango Crocante", "Carne Seca Especial do Musta", "Camarão Maluco", "Quarteto Mineiro", "Filé ao Molho Gorgonzola"],
+      "Comida de buteco":["Carne de Sol (fritas ou aipim)", "Torresmo Barriguinha", "Kieber (1 un.)", "Mocotó (caldo)", "Jiló Fatiado", "Caldinho de Feijão Raiz", "Fígado à Mineira", "Bife de Fígado Acebolado"],
+      "Pratos":["Picanha com Aligot do Musta", "Refeição na Chapa", "Camarão Elite", "Parmegiana", "Baião de Dois", "Arroz Sertanejo"],
+      "Vem chiando":["Chapa de Picanha", "Trio da Felicidade", "Chapa de Baby Beef", "Filé Mignon a 3 Queijos", "Musta Supreme"],
+      "Executivos e kids":["Parmegiana Executiva de Mignon", "Parmegiana Executiva de Frango", "Kids Mignon Grelhado", "Kids Frango Grelhado", "Salada (monte a sua)"],
+      "Sobremesas":["Fire Bird", "Petit Gâteau", "Brownie", "Cheesecake (fatia)"],
+      "Drinks instagramáveis":["Do Lixo ao Luxo", "Mar Vermelho", "Fake Egg", "Tropicália (sem álcool)"],
+      "Drinks":["Jessica Hemilly", "Aperol", "Camila Rocha", "Sex on the Beach", "Moscow Mule", "Caipivodka", "Caipirinha"],
+      "Sem álcool":["Coquetel Frutas Vermelhas", "Caipilé sem álcool", "Paradise", "Soda Italiana"],
+      "Vinhos":["Yoli Reserva", "La Chapelle Saint-Loup", "Famiglia Ricciadoro Primitivo", "Alterra Reserva Especial", "Sin Rodeo", "Torre de l'Ile", "Prophecia Vinho Verde Branco"],
+      "Bar da Fila":["Coxinha à lá Musta (3 un.)", "Camaralho", "Picanha com Crosta de Alho", "Camarão à Portuguesa", "Baby Beef com Crosta de Gorgonzola", "Baby Musta", "Azeitona Surpresa"]}},
   // Fila do portão: depois de quantos minutos casal ou pessoa sozinha também pega mesa de 4 (0 = sempre, pela ordem de chegada; null = nunca).
   FILA_MESA_MAIOR_MIN: 0,
   // Karaokê a mais, além da quinta: mês -> dias da semana (0 = domingo). Dezembro: terça também, todo ano.
