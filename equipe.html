@@ -11,6 +11,8 @@
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="musica.css">
 <link rel="stylesheet" href="fila.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="etiquetas.css">
 <style>
 main{padding:22px 0 60px}.v{display:none}.v.on{display:block}
 .list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
@@ -92,7 +94,15 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 
 <div id="v-reservas" class="v">
   <h2>Reservas</h2>
-  <div class="row"><input id="rd" type="date" style="width:auto"><span id="rres" class="sm"></span><button type="button" id="placas" class="y">Imprimir plaquinhas</button></div>
+  <div class="row"><input id="rd" type="date" style="width:auto"><span id="rres" class="sm"></span><button type="button" id="placas" class="y">Imprimir plaquinhas</button><button type="button" id="etqs" class="y">Imprimir etiquetas</button></div>
+  <div id="etq_card" class="card hidden" style="margin-top:14px;max-width:560px">
+    <p class="nm" style="margin:0">Etiquetas do dia</p>
+    <div class="etq-prev" id="etq_prev"></div>
+    <div class="row"><button type="button" class="y" id="etq_go">Imprimir</button><button type="button" class="ghost" id="etq_t">Etiqueta de teste</button></div>
+    <details style="margin-top:14px"><summary style="cursor:pointer;font-weight:700">Medida do rolo</summary>
+      <div class="etq-cfg"><div><label for="etq_w">Largura (mm)</label><input id="etq_w" inputmode="decimal"></div><div><label for="etq_h">Altura (mm)</label><input id="etq_h" inputmode="decimal"></div><div><label for="etq_c">Etiquetas por fileira</label><input id="etq_c" inputmode="numeric"></div><div><label for="etq_g">Espaço entre elas (mm)</label><input id="etq_g" inputmode="decimal"></div></div>
+      <p class="sm" style="margin:10px 0 0">Fica guardada neste computador.</p></details>
+  </div>
   <div class="res-grid">
     <div class="card res-mapa" id="rm_card">
       <p class="nm" id="rm_msg" style="margin:0 0 10px">Mesas do dia</p>
@@ -169,6 +179,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 <script src="mapa.js"></script>
 <script src="musica-equipe.js"></script>
 <script src="fila-equipe.js"></script>
+<script src="etiquetas.js"></script>
 <script src="vendor/supabase-2.45.4.js"></script>
 <script>
 {
@@ -290,10 +301,11 @@ async function carregaReservas(){const{data,error}=await sb.from('reservas').sel
   const[a,m,d]=$('rd').value.split('-');
   $('rlista').innerHTML=data.length?data.map(r=>{const t=encodeURIComponent(`Oi, ${r.nome.split(' ')[0]}! Aqui é do Musta. Confirmando sua reserva para ${d}/${m} às ${r.hora.slice(0,5).replace(':','h')}, ${(r.mesas||[]).length?listaM(r.mesas)+', ':''}mesa para ${r.pessoas} pessoa${r.pessoas>1?'s':''}. A mesa fica guardada até 30 minutos depois do horário. Você confirma? Responda SIM, ou avise se não puder vir.`);
     return `<li id="res_${r.id}"><div><div class="nm">${esc(r.hora.slice(0,5))} · ${esc(r.nome)} · ${r.pessoas} pessoa${r.pessoas>1?'s':''}${(r.mesas||[]).length?`<span class="mesas-tag">${esc(listaM(r.mesas))}</span>`:''} ${r.cliente_confirmou?'<span class="badge" style="background:var(--ok);color:#fff">Cliente confirmou</span>':r.avisado?'<span class="badge">Aguardando resposta</span>':''}</div><div class="sm">${esc(fone(r.zap))}${r.obs?' · '+esc(r.obs):''} · <b>${esc(ST[r.status]||r.status)}</b></div></div>
-    <div class="row">${TEM_MESAS&&r.status!=='cancelada'?`<button class="y" data-pmesa="${r.id}">${(r.mesas||[]).length?'Trocar mesa':'Pôr na mesa'}</button>`:''}${r.status==='confirmada'&&!r.cliente_confirmou?`<a class="btn y" data-avis="${r.id}" href="https://wa.me/55${esc(r.zap)}?text=${t}" target="_blank" rel="noopener">${r.avisado?'Mandar de novo':'Mandar confirmação'}</a><button class="ghost" data-conf="${r.id}">Cliente confirmou</button>`:''}${['chegou','nao_veio','cancelada'].filter(s=>s!==r.status).map(s=>`<button class="ghost" data-rst="${r.id}" data-st="${s}">${ST[s]}</button>`).join('')}</div></li>`}).join(''):'<li class="sm">Nenhuma reserva neste dia.</li>';desenhaRM()}
+    <div class="row">${TEM_MESAS&&r.status!=='cancelada'?`<button class="y" data-pmesa="${r.id}">${(r.mesas||[]).length?'Trocar mesa':'Pôr na mesa'}</button>`:''}${r.status==='confirmada'&&!r.cliente_confirmou?`<a class="btn y" data-avis="${r.id}" href="https://wa.me/55${esc(r.zap)}?text=${t}" target="_blank" rel="noopener">${r.avisado?'Mandar de novo':'Mandar confirmação'}</a><button class="ghost" data-conf="${r.id}">Cliente confirmou</button>`:''}${r.status==='confirmada'?`<button class="ghost" data-etq="${r.id}">Etiqueta</button>`:''}${['chegou','nao_veio','cancelada'].filter(s=>s!==r.status).map(s=>`<button class="ghost" data-rst="${r.id}" data-st="${s}">${ST[s]}</button>`).join('')}</div></li>`}).join(''):'<li class="sm">Nenhuma reserva neste dia.</li>';desenhaRM();ETIQUETAS.previa()}
+ETIQUETAS.ligar(()=>RES);
 document.addEventListener('click',async e=>{const a=e.target.closest('a[data-avis]');if(a){await sb.from('reservas').update({avisado:true}).eq('id',a.dataset.avis);carregaReservas();return}
   const b=e.target.closest('button[data-conf]');if(b){b.disabled=true;await sb.from('reservas').update({cliente_confirmou:true}).eq('id',b.dataset.conf);carregaReservas()}});
-$('placas').onclick=()=>{let w=document.getElementById('printwrap');if(!w){w=document.createElement('div');w.id='printwrap';document.body.append(w)}
+$('placas').onclick=()=>{ETIQUETAS.limpar();let w=document.getElementById('printwrap');if(!w){w=document.createElement('div');w.id='printwrap';document.body.append(w)}
   const[a,m,d]=$('rd').value.split('-');
   w.innerHTML=RES.filter(r=>r.status!=='cancelada').map(r=>`<div class="placa"><div class="t">RESERVADO</div><div class="n">${esc(r.nome.split(' ')[0])}</div><div class="h">${esc(r.hora.slice(0,5).replace(':','h'))} · ${r.pessoas} pessoas</div>${(r.mesas||[]).length?`<div class="h">${esc(listaM(r.mesas).replace('mesa','Mesa'))}</div>`:''}<div class="t">${d}/${m} · Musta</div></div>`).join('')||'<p>Nenhuma reserva.</p>';
   window.print()};

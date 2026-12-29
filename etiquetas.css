@@ -1,0 +1,10 @@
+.etq-cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.etq-prev{display:flex;justify-content:center;padding:18px;margin:14px 0;background:var(--y);border-radius:14px;overflow:hidden}
+.etq{box-sizing:border-box;background:#fff;color:#000;font-family:Poppins,sans-serif;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;overflow:hidden;flex:none;white-space:nowrap}
+.etq-prev .etq{border-radius:1.5mm}
+.etq-m{font-size:calc(var(--u)*2.3);font-weight:500;line-height:1.1}
+.etq-n{font-weight:600;line-height:1;letter-spacing:-.01em}
+.etq-p{align-self:stretch;display:flex;justify-content:space-between;align-items:center;border-top:calc(var(--u)*.25) solid #000;padding-top:calc(var(--u)*.7);font-size:calc(var(--u)*2.3);font-weight:600;line-height:1}
+.etq-p img{height:calc(var(--u)*2.5);width:auto;filter:brightness(0)}
+.etq-pg{display:flex}
+@media print{#printwrap.etqs .etq-pg{break-after:page;break-inside:avoid}#printwrap.etqs .etq-pg:last-child{break-after:auto}}
