@@ -207,7 +207,7 @@ if(C.WHATSAPP){const a=document.createElement('a');a.href='https://wa.me/55'+dig
 
 // ---------- Reservas ----------
 let CFG={},R={p:2,d:'',h:'',livres:null,mesas:new Set(),tf:false},ESP={},MV=null,OCUP=new Set(),LUG={},FORA=new Set((C.MESAS_FORA||[]).map(Number)),TEM_MESAS=false;
-(C.MESAS_2||[]).forEach(n=>LUG[n]=2);
+(C.MESAS_2||[]).forEach(n=>LUG[n]=2);(C.MESAS_6||[]).forEach(n=>LUG[n]=6);
 Object.entries(C.DIAS_ESPECIAIS||{}).forEach(([k,v])=>ESP[k]={data:k,aberto:v});
 const aberto=d=>{const e=ESP[ymd(d)];return e?e.aberto:d.getDay()>1};
 function primeiroDia(){const t=new Date();if(t.getHours()>=16)t.setDate(t.getDate()+1);let n=0;while(!aberto(t)&&n++<30)t.setDate(t.getDate()+1);R.d=ymd(t)}

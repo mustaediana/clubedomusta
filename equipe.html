@@ -107,7 +107,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
   <label for="a_aniv">Presente de aniversário</label><input id="a_aniv">
   <button class="y" style="margin-top:14px">Salvar</button><div id="amsg" class="msg"></div>
   <h2 style="margin-top:28px">Mesas do salão</h2>
-  <p class="sm" id="am_info" style="margin:0 0 10px">Toque numa mesa para trocar: 4 lugares, 2 lugares ou fora da reserva pelo site. Salva na hora.</p>
+  <p class="sm" id="am_info" style="margin:0 0 10px">Toque numa mesa para trocar: 4 lugares, 2 lugares, 6 lugares ou fora da reserva pelo site. Salva na hora.</p>
   <div id="amapa"></div>
   <div class="mapa-leg"><span><i></i> 4 lugares (mesa larga)</span><span><i style="width:14px"></i> 2 lugares (mesa estreita)</span><span><i class="f"></i> Fora da reserva</span></div>
   <p class="msg" id="am_tot"></p>
@@ -245,7 +245,7 @@ $('placas').onclick=()=>{let w=document.getElementById('printwrap');if(!w){w=doc
 
 
 // Mapa das mesas
-let LUG={},FORA=new Set((C.MESAS_FORA||[]).map(Number)),TEM_MESAS=false,EDIT=null;(C.MESAS_2||[]).forEach(n=>LUG[n]=2);
+let LUG={},FORA=new Set((C.MESAS_FORA||[]).map(Number)),TEM_MESAS=false,EDIT=null;(C.MESAS_2||[]).forEach(n=>LUG[n]=2);(C.MESAS_6||[]).forEach(n=>LUG[n]=6);
 const listaM=ms=>{const a=[...ms].sort((x,y)=>x-y).map(n=>pad(n));return a.length>1?'mesas '+a.slice(0,-1).join(', ')+' e '+a.at(-1):'mesa '+a[0]};
 async function carregaMesas(){const{data,error}=await sb.from('mesas').select('*').order('numero');
   if(error){TEM_MESAS=false;$('rm_msg').textContent='Para pôr reserva na mesa, falta rodar o mesas.sql no Supabase.';$('am_info').textContent='Para salvar as mesas, falta rodar o mesas.sql no Supabase.';desenhaAM();desenhaRM();return}
@@ -267,10 +267,10 @@ $('rm_cancel').onclick=()=>{EDIT=null;desenhaRM()};
 $('rm_salvar').onclick=async()=>{const b=$('rm_salvar');b.disabled=true;const{error}=await sb.from('reservas').update({mesas:[...EDIT.sel].sort((x,y)=>x-y)}).eq('id',EDIT.id);b.disabled=false;
   if(error){$('rm_msg').textContent='Não salvou. Tente de novo.';return}EDIT=null;carregaReservas()};
 function desenhaAM(){if(!$('amapa'))return;MustaMapa.render($('amapa'),{modo:'ajuste',lugares:LUG,fora:FORA,ocupadas:new Map(),sel:new Set(),onTap:tocaAM});
-  const nums=MustaMapa.NUMS,tot=nums.reduce((s,n)=>s+(LUG[n]||4),0),dois=nums.filter(n=>(LUG[n]||4)===2).length;
-  $('am_tot').textContent=`Pelo mapa: ${nums.length} mesas, ${dois} de 2 lugares, ${tot} lugares.`}
+  const nums=MustaMapa.NUMS,tot=nums.reduce((s,n)=>s+(LUG[n]||4),0),dois=nums.filter(n=>(LUG[n]||4)===2).length,seis=nums.filter(n=>(LUG[n]||4)===6).length;
+  $('am_tot').textContent=`Pelo mapa: ${nums.length} mesas, ${dois} de 2 lugares, ${seis} de 6 lugares, ${tot} lugares.`}
 async function tocaAM(n){if(!TEM_MESAS)return;const cap=LUG[n]||4,fo=FORA.has(n);let up;
-  if(!fo&&cap!==2)up={lugares:2,reserva:true};else if(!fo)up={lugares:4,reserva:false};else up={lugares:4,reserva:true};
+  if(!fo&&cap===4)up={lugares:2,reserva:true};else if(!fo&&cap===2)up={lugares:6,reserva:true};else if(!fo)up={lugares:4,reserva:false};else up={lugares:4,reserva:true};
   const{error}=await sb.from('mesas').update(up).eq('numero',n);if(error){$('am_tot').textContent='Não salvou. Tente de novo.';return}
   LUG[n]=up.lugares;up.reserva?FORA.delete(n):FORA.add(n);desenhaAM()}
 

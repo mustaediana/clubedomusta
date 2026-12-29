@@ -15,7 +15,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 function lugares(n,o){return (o.lugares&&o.lugares[n])||4}
 function mesa(n,o){
   const[x,y]=T[n],cap=lugares(n,o),fora=o.fora&&o.fora.has(n),oc=o.ocupadas&&o.ocupadas.has(n),sel=o.sel&&o.sel.has(n);
-  const w=cap<=2?42:64;
+  const w=cap<=2?42:cap>=6?98:64;
   let st='livre';if(sel)st='sel';else if(oc)st='oc';else if(fora)st='fora';else if((o.min&&cap<o.min)||(o.bloq&&o.bloq.has(n)))st='pq';
   const lab=o.modo==='ajuste'?`Mesa ${n}, ${cap} lugares${fora?', fora da reserva':''}`:
     `Mesa ${n}, ${cap} lugares, ${st==='sel'?'escolhida':st==='oc'?(o.modo==='equipe'?'reservada para '+(o.ocupadas.get(n)||''):'já reservada'):st==='fora'?'não reservável':st==='pq'?'não serve para esse grupo':'livre'}`;
@@ -23,13 +23,13 @@ function mesa(n,o){
   const fora_=n<=5,h=fora_?36:30;
   const ch=fora_?(cap<=2?`<rect x="${-w/2-9}" y="-11" width="6" height="22" rx="3"/><rect x="${w/2+3}" y="-11" width="6" height="22" rx="3"/>`
     :`<rect x="${-w/2-9}" y="-15" width="6" height="12" rx="3"/><rect x="${-w/2-9}" y="3" width="6" height="12" rx="3"/><rect x="${w/2+3}" y="-15" width="6" height="12" rx="3"/><rect x="${w/2+3}" y="3" width="6" height="12" rx="3"/>`)
-    :(cap<=2?`<rect x="-10" y="${-h/2-7}" width="20" height="5" rx="2.5"/><rect x="-10" y="${h/2+2}" width="20" height="5" rx="2.5"/>`
+    :cap>=6?[-42,-12,20].map(x=>`<rect x="${x}" y="${-h/2-7}" width="22" height="5" rx="2.5"/><rect x="${x}" y="${h/2+2}" width="22" height="5" rx="2.5"/>`).join(''):(cap<=2?`<rect x="-10" y="${-h/2-7}" width="20" height="5" rx="2.5"/><rect x="-10" y="${h/2+2}" width="20" height="5" rx="2.5"/>`
     :`<rect x="-25" y="${-h/2-7}" width="20" height="5" rx="2.5"/><rect x="5" y="${-h/2-7}" width="20" height="5" rx="2.5"/><rect x="-25" y="${h/2+2}" width="20" height="5" rx="2.5"/><rect x="5" y="${h/2+2}" width="20" height="5" rx="2.5"/>`);
   const ex=st==='livre'&&o.viz?(o.viz.has(n)?' m-viz':' m-longe'):'';
   return `<g class="m m-${st}${ex}" data-n="${n}" transform="translate(${x} ${y})" ${tap?'role="button" tabindex="0"':'aria-disabled="true"'} aria-label="${esc(lab)}">
 <rect class="hit" x="-70" y="-30" width="140" height="60" fill="transparent"/>
 <g class="ch">${ch}</g><rect class="tb" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="9"/>
-<text class="nu" y="${fora_?10:9}">${String(n).padStart(2,'0')}</text>${st==='oc'&&o.modo==='cliente'?'<text class="rs" y="33">Reservada</text>':''}${st==='sel'?`<circle class="ok" cx="${w/2}" cy="${-h/2}" r="11"/><path class="okv" d="M${w/2-5} ${-h/2}l3.5 3.5 6-7"/>`:''}</g>`}
+${cap>=6&&!fora_?`<path class="emenda" d="M${w/2-24} ${-h/2+3}V${h/2-3}"/>`:''}<text class="nu" y="${fora_?10:9}">${String(n).padStart(2,'0')}</text>${st==='oc'&&o.modo==='cliente'?'<text class="rs" y="33">Reservada</text>':''}${st==='sel'?`<circle class="ok" cx="${w/2}" cy="${-h/2}" r="11"/><path class="okv" d="M${w/2-5} ${-h/2}l3.5 3.5 6-7"/>`:''}</g>`}
 function svg(o){
   const plantas=[[40,124],[104,138],[170,124],[234,138]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle class="vaso" r="13"/>${[0,51,103,154,206,257,309].map(r=>`<path class="fo2" transform="rotate(${r})" d="M0 0C6-8 6-22 0-30C-6-22-6-8 0 0Z"/>`).join('')}<circle class="fo3" r="4"/></g>`).join('');
 const tabuas=[...Array(9)].map((_,i)=>`<path d="M${405+i*32} 84V186"/>`).join('');
@@ -74,7 +74,7 @@ const CSS=`.mapa{position:relative}.mapa-svg{display:block;width:100%;height:aut
 .mapa-svg .ent text{font:700 18px Barlow,sans-serif;text-anchor:middle;fill:#141310}
 .mapa-svg .cir{stroke:#E3D7BE;stroke-width:2;stroke-dasharray:2 10;stroke-linecap:round;fill:none}
 .mapa-svg .m{cursor:pointer;outline:none}.mapa-svg .m[aria-disabled]{cursor:not-allowed}
-.mapa-svg .tb{fill:#9A5533;stroke:#5E2F18;stroke-width:3;transition:fill .15s}.mapa-svg .ch{fill:#B06A3F}.mapa-svg .varal{stroke:#5a5650;stroke-width:1.5;fill:none}.mapa-svg .luz{fill:#FDC51C}.mapa-svg .jard{fill:#2E2A26}.mapa-svg .esp{fill:#5E8F4A}
+.mapa-svg .tb{fill:#9A5533;stroke:#5E2F18;stroke-width:3;transition:fill .15s}.mapa-svg .ch{fill:#B06A3F}.mapa-svg .emenda{stroke:#5E2F18;stroke-width:2;opacity:.6}.mapa-svg .varal{stroke:#5a5650;stroke-width:1.5;fill:none}.mapa-svg .luz{fill:#FDC51C}.mapa-svg .jard{fill:#2E2A26}.mapa-svg .esp{fill:#5E8F4A}
 .mapa-svg .nu{font:700 25px "Barlow Condensed",sans-serif;text-anchor:middle;fill:#FFE9A8;pointer-events:none}
 .mapa-svg .m-livre:hover .tb,.mapa-svg .m:focus-visible .tb{fill:#B4683F}
 .mapa-svg .m:focus-visible .tb{stroke:#141310;stroke-width:6}

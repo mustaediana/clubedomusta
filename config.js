@@ -9,6 +9,7 @@ window.MUSTA = {
   // O banco (tabela dias_especiais) também tem esses dias; isto garante o calendário mesmo se o banco demorar.
   // Mesas de 2 lugares (as outras têm 4). Quando o banco tiver a tabela "mesas", vale o que estiver lá (painel > Ajustes).
   MESAS_2: [13,16,19,22,25,28],
+  MESAS_6: [30,33,37,41],
   // Mesas que não entram na reserva pelo site.
   MESAS_FORA: [],
   // Grupo de 5 a 12 pessoas: só deixa juntar mesas vizinhas (calçada e fundo: lado a lado; meio e frente: uma atrás da outra).
