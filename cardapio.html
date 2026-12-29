@@ -56,6 +56,8 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 .menus a{display:block;text-align:center;text-transform:uppercase;font-size:20px;line-height:1.15}
 .menus .im{display:block;border-radius:14px;overflow:hidden;aspect-ratio:3/2;background:var(--ink);margin-bottom:12px}
 .menus img{width:100%;height:100%;object-fit:cover;display:block}
+.menus .adega{display:flex;justify-content:center;gap:7%;padding-top:7%;background:var(--soft)}
+.menus .adega img{width:auto;height:172%;object-fit:contain;flex:none}
 .menus a[aria-current]{font-weight:700}
 .menus a[aria-current] .im{box-shadow:0 0 0 4px #fff,0 0 0 8px var(--ink)}
 .conv{text-align:center;color:var(--txt);font-size:19px;margin:44px auto 0;max-width:46em}
@@ -96,7 +98,8 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 .vinho h4{font-size:20px;font-weight:600;line-height:1.15}
 .vinho p{color:var(--txt);font-size:16px;margin:6px 0 10px}
 .vinho .garrafa{display:grid;place-items:center;border-radius:12px;background:var(--soft);padding:10px 0}
-.vinho .garrafa svg{height:128px}
+.vinho .garrafa svg,.vinho .garrafa img{height:172px;width:auto;max-width:none}
+.garrafa img,.garrafao img,.menus .adega img{mix-blend-mode:multiply}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .chips span{background:var(--soft);border-radius:99px;padding:3px 11px;font-size:14px}
 
@@ -112,6 +115,8 @@ button{background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
 .prato .foto{border-radius:20px;overflow:hidden;background:var(--soft);aspect-ratio:1;display:grid;place-items:center}
 .prato .foto img,.prato .foto video{width:100%;height:100%;object-fit:cover}
 .prato .foto svg{height:78%}
+.prato .garrafao{position:relative}
+.prato .garrafao img{position:absolute;inset:6% 0;height:88%;width:100%;object-fit:contain}
 .prato .de{text-transform:uppercase;font-size:20px}
 .prato h1{text-transform:uppercase;font-size:clamp(34px,3.6vw,46px);line-height:1.02;font-weight:700;margin:6px 0 20px;text-wrap:balance}
 .prato .desc{color:var(--txt);font-size:20px;line-height:1.5;max-width:34em}
@@ -234,12 +239,13 @@ const preco=i=>i.preco!=null?`<span class="preco">${real(i.preco)}</span>`:i.op?
 function garrafa(t){
   const c={espumante:['#1f2a1c','#e9d28a','#d4b25a'],rose:['#e8a4a0','#f5e6d8','#c9726c'],branco:['#c9cf9a','#f4efdc','#9aa060'],tinto:['#2a0d14','#efe3cc','#7a1f2c']}[t]||['#2a0d14','#efe3cc','#7a1f2c'];
   return `<svg viewBox="0 0 60 200" aria-hidden="true"><path d="M24 4h12v40c0 8 14 16 14 34v110c0 5-4 8-8 8H18c-4 0-8-3-8-8V78c0-18 14-26 14-34z" fill="${c[0]}"/><rect x="23" y="2" width="14" height="22" rx="2" fill="${t==='espumante'?'#d4b25a':'#1a1611'}"/><rect x="12" y="104" width="36" height="52" rx="3" fill="${c[1]}"/><rect x="12" y="112" width="36" height="5" fill="${c[2]}"/><path d="M30 128c-6 0-8 4-8 6 3-1 5-2 8-5 3 3 5 4 8 5 0-2-2-6-8-6z" fill="${c[2]}"/></svg>`}
+const vidro=i=>i.garrafa?`<img src="${esc(i.garrafa)}" alt="Garrafa de ${esc(i.nome)}">`:garrafa(i.tipo);
 const cartao=i=>`<li><a class="cartao" href="#prato-${i._s}"><img src="${esc(mini(i.foto))}" alt="" width="520" height="455" loading="lazy"><span class="tx"><b>${esc(i.nome)}</b>${preco(i)}</span></a></li>`;
 const linha=i=>`<li><div class="l1"><span>${esc(i.nome)}</span>${i.preco!=null?`<i></i><span class="preco">${real(i.preco)}</span>`:''}</div>${i.desc?`<p>${esc(i.desc)}</p>`:''}${(i.op||[]).map(o=>`<div class="op"><span>${esc(o.n)}</span><i></i><b>${real(o.p)}</b></div>`).join('')}</li>`;
 const bloco=l=>{const f=l.filter(i=>i.foto),s=l.filter(i=>!i.foto);return (f.length?`<ul class="grade">${f.map(cartao).join('')}</ul>`:'')+(s.length?`<ul class="linhas">${s.map(linha).join('')}</ul>`:'')};
 const partes=d=>{const k=d.indexOf('. ');return k<0?[d.split(' · '),'']:[d.slice(0,k).split(' · '),d.slice(k+2)]};
 const chips=l=>`<div class="chips">${l.map(x=>`<span>${esc(x[0].toUpperCase()+x.slice(1))}</span>`).join('')}</div>`;
-const vinho=i=>{const [t,d]=partes(i.desc);return `<li><a class="vinho" href="#prato-${i._s}"><div><h4>${esc(i.nome)}</h4><p>${esc(d.split('Combina com')[0])}</p><span class="preco">${real(i.preco)}</span>${chips(t)}</div><div class="garrafa">${garrafa(i.tipo)}</div></a></li>`};
+const vinho=i=>{const [t,d]=partes(i.desc);return `<li><a class="vinho" href="#prato-${i._s}"><div><h4>${esc(i.nome)}</h4><p>${esc(d.split('Combina com')[0])}</p><span class="preco">${real(i.preco)}</span>${chips(t)}</div><div class="garrafa">${vidro(i)}</div></a></li>`};
 
 function secao(c){
   if(c.nome==='Drinks de aniversário')return `<section class="niver" id="aniversario"><div><h2>É seu aniversário?</h2><p>${esc(c.sub)}</p></div>${c.itens.map(i=>`<div><h3>${esc(i.nome)}</h3><ul>${(i.desc||'').split(' · ').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</section>`;
@@ -255,7 +261,7 @@ function secao(c){
   }
   return h+'</section>'}
 
-function menus(){$('menus').innerHTML=MENUS.map(m=>`<a href="#${m.id}"${m===ATUAL?' aria-current="page"':''}><span class="im"${m.vinho?' style="background:var(--wine);display:flex;justify-content:center;gap:9%;padding:9% 0 0"':''}>${m.vinho?['branco','tinto','rose'].map(t=>garrafa(t).replace('<svg','<svg style="height:150%"')).join(''):`<img src="${m.foto}" alt="">`}</span>${esc(m.nome)}</a>`).join('')}
+function menus(){$('menus').innerHTML=MENUS.map(m=>`<a href="#${m.id}"${m===ATUAL?' aria-current="page"':''}><span class="im${m.vinho?' adega':''}">${m.vinho?['prophecia-branco','sin-rodeo','prophecia-rose'].map(n=>`<img src="img/v/${n}.webp" alt="">`).join(''):`<img src="${m.foto}" alt="">`}</span>${esc(m.nome)}</a>`).join('')}
 
 function lista(m){
   ATUAL=m;menus();
@@ -272,7 +278,7 @@ function prato(i){
   let t=[],d=i.desc||'';if(i._c==='Vinhos')[t,d]=partes(d);
   const irmaos=IDX.filter(x=>x._c===i._c&&x!==i&&x.foto).slice(0,7);
   $('tela').innerHTML=`<div class="wrap prato"><a class="volta" href="#${slug(i._c)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>Voltar para ${esc(i._c)}</a>
-  <div class="duas"><div class="foto"${i._c==='Vinhos'?' style="background:var(--wine)"':''}>${i.video?`<video src="${esc(i.video)}" poster="${esc(i.foto)}" muted loop playsinline autoplay></video>`:i.foto?`<img src="${esc(i.foto)}" alt="${esc(i.nome)}">`:garrafa(i.tipo)}</div>
+  <div class="duas"><div class="foto${i._c==='Vinhos'?' garrafao':''}">${i.video?`<video src="${esc(i.video)}" poster="${esc(i.foto)}" muted loop playsinline autoplay></video>`:i.foto?`<img src="${esc(i.foto)}" alt="${esc(i.nome)}">`:vidro(i)}</div>
   <div><p class="de">${esc(i._c)}</p><h1>${esc(i.nome)}</h1>${d?`<p class="desc">${esc(d)}</p>`:''}${t.length?chips(t):''}
   ${i.op?`<ul class="ops">${i.op.map(o=>`<li><span>${esc(o.n)}</span><span class="preco">${real(o.p)}</span></li>`).join('')}</ul>`:i.preco!=null?`<p class="valor">${real(i.preco)}</p>`:''}
   ${i.cod?`<p class="cod">Peça ao garçom pelo nome ou pelo código ${esc(i.cod)}.</p>`:''}</div></div>

@@ -864,7 +864,8 @@
      "nome": "Prophecia Vinho Verde Rosé",
      "preco": 89.0,
      "desc": "Portugal · vinho verde. Leve, fresco e levemente frisante, com notas de frutas vermelhas. Combina com camaralho, camarão maluco, aipim com parmesão, batata e tilápia.",
-     "tipo": "rose"
+     "tipo": "rose",
+     "garrafa": "img/v/prophecia-rose.webp"
     },
     {
      "cod": "",
@@ -878,56 +879,64 @@
      "nome": "Prophecia Vinho Verde Branco",
      "preco": 89.0,
      "desc": "Portugal · vinho verde. Leve e refrescante, de notas cítricas. Ótimo com frutos do mar. Combina com gurjão de peixe, tilápia, camarão elite e camaralho.",
-     "tipo": "branco"
+     "tipo": "branco",
+     "garrafa": "img/v/prophecia-branco.webp"
     },
     {
      "cod": "",
      "nome": "Mayos Pinot Noir",
      "preco": 109.0,
      "desc": "Chile · pinot noir · Valle Central. Leve e delicado, com frutas vermelhas. Bom com aves e carnes leves.",
-     "tipo": "tinto"
+     "tipo": "tinto",
+     "garrafa": "img/v/mayos.webp"
     },
     {
      "cod": "",
      "nome": "La Colina Cabernet Sauvignon",
      "preco": 69.0,
      "desc": "Chile · cabernet sauvignon · Valle Central. Equilibrado, com frutas vermelhas e taninos suaves. Combina com parmegiana de mignon, carne seca especial, quarteto mineiro e chapas.",
-     "tipo": "tinto"
+     "tipo": "tinto",
+     "garrafa": "img/v/la-colina-cabernet.webp"
     },
     {
      "cod": "",
      "nome": "Torre de l'Ile",
      "preco": 119.0,
      "desc": "França · Bordeaux. Clássico de Bordeaux, com frutas vermelhas e taninos macios. Combina com parmegiana de mignon, filé mignon a 3 queijos e carne seca especial.",
-     "tipo": "tinto"
+     "tipo": "tinto",
+     "garrafa": "img/v/torre-de-lile.webp"
     },
     {
      "cod": "",
      "nome": "Sin Rodeo",
      "preco": 139.0,
      "desc": "Argentina · malbec · Mendoza. Frutado, macio e fácil de beber. Parceiro das carnes. Combina com picanha na chapa, carne de sol e Musta Supreme.",
-     "tipo": "tinto"
+     "tipo": "tinto",
+     "garrafa": "img/v/sin-rodeo.webp"
     },
     {
      "cod": "",
      "nome": "Alterra Reserva Especial",
      "preco": 139.0,
      "desc": "Chile · cabernet sauvignon · Aconcágua. Frutas negras e toque de carvalho. Sofisticado e equilibrado. Combina com picanha, filé ao gorgonzola e Trio da Felicidade.",
-     "tipo": "tinto"
+     "tipo": "tinto",
+     "garrafa": "img/v/alterra.webp"
     },
     {
      "cod": "",
      "nome": "Famiglia Ricciadoro Primitivo",
      "preco": 159.0,
      "desc": "Itália · primitivo · Puglia. Encorpado e macio, com notas de ameixa e frutas maduras. Combina com picanha com aligot, carne de sol e Musta Supreme.",
-     "tipo": "tinto"
+     "tipo": "tinto",
+     "garrafa": "img/v/ricciadoro.webp"
     },
     {
      "cod": "",
      "nome": "Chianti Granduca dei Sani",
      "preco": 169.0,
      "desc": "Itália · Chianti DOCG · Toscana. Notas de cereja e acidez viva. Perfeito com massas e molho vermelho. Combina com parmegianas.",
-     "tipo": "tinto"
+     "tipo": "tinto",
+     "garrafa": "img/v/chianti.webp"
     },
     {
      "cod": "",
@@ -941,14 +950,16 @@
      "nome": "La Chapelle Saint-Loup",
      "preco": 209.0,
      "desc": "França · Bordeaux AOC. Blend francês elegante e aveludado, com frutas vermelhas e especiarias. Combina com parmegiana de mignon, filé mignon a 3 queijos e alcatra na chapa.",
-     "tipo": "tinto"
+     "tipo": "tinto",
+     "garrafa": "img/v/la-chapelle.webp"
     },
     {
      "cod": "",
      "nome": "Yoli Reserva",
      "preco": 419.0,
      "desc": "Argentina · blend de malbecs · Mendoza. Intenso e elegante, com frutas negras e final longo. Combina com picanha com aligot, Trio da Felicidade e Musta Supreme.",
-     "tipo": "tinto"
+     "tipo": "tinto",
+     "garrafa": "img/v/yoli.webp"
     },
     {
      "cod": "215",
