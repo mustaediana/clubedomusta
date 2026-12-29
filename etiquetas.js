@@ -37,13 +37,14 @@ window.ETIQUETAS=(()=>{
     try{localStorage.setItem(ESC,JSON.stringify(e))}catch{}}
   const sugerido=r=>{const m=festa(r).msg;return Object.keys(MOD).find(k=>MOD[k][1]===m)};
   function escolha(r){const f=festa(r),e=escolhas()[r.id]||{},k=MOD[e.m]?e.m:sugerido(r);return{k,msg:MOD[k][1],obs:e.obs??f.obs}}
-  function uma(r,nome,m){const u=Math.min(m.w/40,m.h/20),mx=1.8*u,util=m.w-2*mx,f=escolha(r),ob=f.obs?'Obs.: '+f.obs:'';
+  function uma(r,nome,m){const u=Math.min(m.w/40,m.h/20),mx=(m.h/u>=24?2.3:1.8)*u,util=m.w-2*mx,f=escolha(r),ob=f.obs?'Obs.: '+f.obs:'';
     const ot=ob?Math.min(2*u,util*.97/larg(ob)):0,duas=ob&&ot<1.7*u,to=duas?1.7*u:ot; // observação: uma linha, ou duas com letra menor
     const ms=(r.mesas||[]).map(Number).sort((a,b)=>a-b);
     const l1=r.hora.slice(0,5).replace(':','h').replace('h00','h')+' · '+r.pessoas+(r.pessoas>1?' pessoas':' pessoa'),l2=ms.length?(ms.length>1?'Mesas ':'Mesa ')+ms.join('+'):'';
     const lp=Math.min((m.h/u>=24?2.7:2.2)*u,(util-12.6*u)*.97/Math.max(larg(l1),larg(l2)));
     // O nome é o destaque: fica com toda a altura que sobra e vai até a largura da etiqueta, em uma ou duas linhas.
-    const pv=(m.h/u>=24?1:.7)*u,resto=2*pv+.75*u+Math.max(2.6*u,lp*1.08*(l2?2:1))+to*1.1*(duas?2:ob?1:0)+.9*u,topo=f.msg?3.1*u:2.4*u;
+    // A impressora do caixa anda até uns 2 mm para cima ou para baixo entre uma etiqueta e outra: margem de 3 mm no rolo de 60 x 40.
+    const pv=(m.h/u>=24?2:.7)*u,resto=2*pv+.75*u+Math.max(2.6*u,lp*1.08*(l2?2:1))+to*1.1*(duas?2:ob?1:0)+.9*u,topo=f.msg?3.1*u:2.4*u;
     const p=nome.split(' '),desce=/[gjpqyç]/.test(p.at(-1)),cabe=H=>{const um=Math.min(H/(desce?1.3:1.1),util*.98/larg(nome)),dois=p.length>1?Math.min(H/(desce?2.4:2.2),util*.98/Math.max(larg(p[0]),larg(p.slice(1).join(' ')))):0;return dois>um*1.05?[dois,p[0]+'\n'+p.slice(1).join(' ')]:[um,nome]};
     // A segunda frase só entra se não tirar tamanho do nome.
     let[tam,txt]=cabe(m.h-resto-topo);const c2=cabe(m.h-resto-2.4*u-(f.msg?3.3:2.6)*u),duasFrases=c2[0]>=tam*.99;if(duasFrases)[tam,txt]=c2;
