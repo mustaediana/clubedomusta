@@ -17,6 +17,7 @@
 .act h3{font-size:34px;color:var(--y)}.act p{margin:6px 0 0;color:#d9d4c5;font-size:16px}
 .act .tag{position:absolute;top:16px;right:16px;font-size:13px;font-weight:700;border-radius:999px;padding:3px 10px;background:#2c2a25;color:#fff}
 .act .tag.ok{background:var(--ok)}
+.prog{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:12px}.pg{background:#fff;color:var(--k);border-radius:20px;padding:18px 20px;border:2px solid var(--k)}.pg b{font-size:15px}.pg h3{font-size:32px;margin:2px 0 0}.pg p{margin:4px 0 0;font-size:16px}.pg small{display:block;margin-top:8px;font-size:14px;font-weight:600;color:var(--mute)}
 .step{margin:18px 0 6px;font-weight:700;font-size:15px;color:var(--mute);text-transform:none}
 .dark .step{color:#cfcabb}
 .pick{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none}
@@ -77,6 +78,10 @@
     <a class="act" href="#fila"><span class="tag" id="tagfila">fila</span><h3>Entrar na fila</h3><p>Entre na espera pelo celular e acompanhe a sua vez.</p></a>
     <a class="act" href="cardapio.html"><h3>Ver o cardápio</h3><p>Petiscos, chapas que chegam chiando e drinks de foto.</p></a>
     <a class="act" href="#clube"><span class="tag ok">grátis</span><h3>Clube do Musta</h3><p>Cada visita conta. Ganhe prêmios e presente de aniversário.</p></a>
+  </div>
+  <div class="prog" aria-label="Programação da semana">
+    <div class="pg"><b>Toda quinta</b><h3>Karaokê</h3><p>Com rodada dupla de caipirinha.</p><small id="pg_qui"></small></div>
+    <div class="pg"><b>Toda sexta e sábado</b><h3>Música ao vivo</h3><small id="pg_sex"></small></div>
   </div>
 </div></header>
 
@@ -212,6 +217,10 @@ Object.entries(C.DIAS_ESPECIAIS||{}).forEach(([k,v])=>ESP[k]={data:k,aberto:v});
 const aberto=d=>{const e=ESP[ymd(d)];return e?e.aberto:d.getDay()>1};
 function primeiroDia(){const t=new Date();if(t.getHours()>=16)t.setDate(t.getDate()+1);let n=0;while(!aberto(t)&&n++<30)t.setDate(t.getDate()+1);R.d=ymd(t)}
 primeiroDia();
+function proxProg(dows){const t=new Date();t.setHours(12,0,0,0);for(let i=0;i<60;i++){const d=new Date(t);d.setDate(t.getDate()+i);if(dows.includes(d.getDay())&&aberto(d))return d}return null}
+const NDIA=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function pgTxt(d){if(!d)return '';const h=new Date();const hj=ymd(h)===ymd(d);return hj?'É hoje!':`Próxima: ${NDIA[d.getDay()]}, ${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}`}
+$('pg_qui').textContent=pgTxt(proxProg([4]));$('pg_sex').textContent=pgTxt(proxProg([5,6]));
 const hm=t=>t.slice(0,5).replace(':','h').replace('h00','h');
 function stepper(menos,mais,out,get,set){$(menos).onclick=()=>{set(Math.max(1,get()-1));$(out).textContent=get()};$(mais).onclick=()=>{set(Math.min(40,get()+1));$(out).textContent=get()}}
 stepper('pmenos','pmais','pnum',()=>R.p,v=>{R.p=v;ajustaMesas();resumo()});
