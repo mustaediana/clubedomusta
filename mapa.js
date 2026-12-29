@@ -5,7 +5,7 @@
 const T={1:[80,41],2:[154,41],3:[228,40],4:[477,34],5:[591,33],6:[500,214],7:[598,214],8:[348,265],9:[501,262],10:[348,313],11:[502,310]};
 const CX=[191,347,504],RY=[372,437,501,567,633,699];
 for(let r=0;r<6;r++)for(let c=0;c<3;c++)T[12+r*3+c]=[CX[c],RY[r]];
-Object.assign(T,{30:[353,764],31:[516,761],32:[669,758],33:[353,837],34:[518,833],35:[672,830],36:[194,917],37:[355,914],38:[521,910],39:[675,907],40:[194,1043],41:[358,1043],42:[524,1043],43:[679,1043]});
+Object.assign(T,{30:[353,764],31:[516,761],32:[669,758],33:[353,837],34:[518,833],35:[672,830],36:[194,917],37:[355,914],38:[521,910],39:[675,907],40:[215,1043],41:[358,1043],42:[501,1043],43:[644,1043]});
 const NUMS=Object.keys(T).map(Number);
 const lado=y=>y<337?0:y<732?1:2;
 function vizinhas(n){const[x,y]=T[n];return NUMS.filter(k=>{if(k===n)return false;const[a,b]=T[k];if(lado(b)!==lado(y))return false;
@@ -33,7 +33,7 @@ ${cap>=6&&!fora_?`<path class="emenda" d="M${-w/2+24} ${-h/2+3}V${h/2-3}"/>`:''}
 function svg(o){
   const plantas=[[156,124],[204,140],[246,124]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle class="vaso" r="13"/>${[0,51,103,154,206,257,309].map(r=>`<path class="fo2" transform="rotate(${r})" d="M0 0C6-8 6-22 0-30C-6-22-6-8 0 0Z"/>`).join('')}<circle class="fo3" r="4"/></g>`).join('');
 const tabuas=[...Array(11)].map((_,i)=>`<path d="M${405+i*32} 84V186"/>`).join('');
-  const sofa=[...Array(6)].map((_,i)=>`<rect class="almo" x="${170+i*90}" y="1078" width="84" height="62" rx="10"/>`).join('');
+  const sofa=[...Array(6)].map((_,i)=>`<rect class="almo" x="${158+i*93}" y="1078" width="87" height="62" rx="10"/>`).join('');
   const pedras=[...Array(18)].map((_,i)=>`<path d="M${(i*41)%745} 0v76"/>`).join('');
   return `<svg class="mapa-svg" viewBox="-4 -4 753 1178" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Mapa das mesas do Musta">
 <defs><pattern id="piso" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#E6E4DF"/><path d="M40 0H0V40" fill="none" stroke="#DCD9D2" stroke-width="1"/></pattern>
@@ -51,7 +51,7 @@ const tabuas=[...Array(11)].map((_,i)=>`<path d="M${405+i*32} 84V186"/>`).join('
 <rect class="ban" x="3" y="734" width="115" height="140" rx="4"/><g class="ico" transform="translate(62 790)"><circle cx="-14" cy="-14" r="6"/><path d="M-21-4h14l-2 22h-10z"/><circle cx="14" cy="-14" r="6"/><path d="M5-4h18l-5 12h-8z M10 8h8v10h-8z"/></g><text class="al" x="62" y="850">Banheiros</text>
 <path class="corr" d="M62 940V884M52 896l10-12 10 12"/><text class="al sm2" x="62" y="928" dx="0"> </text>
 <rect class="kid" x="3" y="950" width="113" height="217" rx="4" fill="url(#kids)"/><g class="kidb"><circle cx="40" cy="1010" r="11" fill="#E26D5A"/><circle cx="66" cy="1030" r="9" fill="#5C9BD1"/><circle cx="86" cy="1004" r="8" fill="#6BAA5E"/></g><text class="al" x="61" y="1078">Área kids</text>
-<rect class="sofa" x="160" y="1064" width="558" height="103" rx="10"/><rect x="168" y="1144" width="540" height="5" rx="2.5" fill="#FDC51C"/>${sofa}<text class="al sofat" x="438" y="1117">Sofá</text>
+<rect class="sofa" x="150" y="1064" width="568" height="103" rx="10"/><rect x="158" y="1144" width="552" height="5" rx="2.5" fill="#FDC51C"/>${sofa}<text class="al sofat" x="434" y="1117">Sofá</text>
 <g class="ent"><rect x="303" y="-4" width="90" height="84" rx="6"/><path d="M309 6v32M309 6a32 32 0 0 1 32 32M387 6v32M387 6a32 32 0 0 0-32 32"/><text x="348" y="66">Entrada</text></g>
 <path class="cir" d="M124 347V722M268 347V722M424 347V722M590 347V722"/>
 ${NUMS.map(n=>mesa(n,o)).join('')}
