@@ -49,10 +49,6 @@
 .stepper output{font-family:"Barlow Condensed";font-weight:800;font-size:48px;min-width:56px;text-align:center}
 .resumo{background:#fff3c4;border-radius:14px;padding:12px 16px;font-weight:600;margin-top:16px;color:var(--k)}
 .ok-card{text-align:center;padding:26px 10px}.ok-card .big{font-size:64px;color:var(--ok)}
-.fila-status{text-align:center;padding:10px 0}
-.fila-status .pos{font-family:"Barlow Condensed";font-weight:800;font-size:110px;line-height:1;color:var(--k)}
-.chamado{background:var(--y);border-radius:18px;padding:24px;text-align:center}
-.chamado h3{font-size:44px}
 .hidden{display:none!important}
 .mesa-box{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px;color:var(--k);max-width:580px}
 @media(max-width:900px){#reservas .grid2{grid-template-columns:1fr}}
@@ -123,25 +119,13 @@
 <section id="fila"><div class="wrap grid2">
   <div>
     <h2>Fila de espera</h2>
-    <p>Salão cheio? Entre na fila pelo celular, acompanhe quantos grupos estão na sua frente e receba o aviso no WhatsApp quando a sua mesa estiver pronta.</p>
+    <p>Salão cheio? Entre na fila pelo celular, acompanhe quantos grupos estão na sua frente e veja na tela quando a sua mesa estiver pronta.</p>
     <p class="sm" id="filainfo"></p>
     <p><a href="cardapio.html#bar-da-fila" style="font-weight:700;text-decoration:underline">Enquanto espera, peça no Bar da Fila →</a></p>
   </div>
   <div class="card">
     <div id="ffechada"><h3 style="font-size:30px">A fila online está fechada agora</h3><p>Ela abre quando o salão lota. Se tiver mesa livre, é só chegar!</p></div>
-    <div id="fform" class="hidden">
-      <div class="step" style="margin-top:0">Quantas pessoas?</div>
-      <div class="stepper"><button type="button" id="fmenos" aria-label="Menos uma pessoa">−</button><output id="fnum">2</output><button type="button" id="fmais" aria-label="Mais uma pessoa">+</button></div>
-      <label for="f_nome">Nome</label><input id="f_nome" autocomplete="name">
-      <label for="f_zap">WhatsApp com DDD</label><input id="f_zap" inputmode="tel" autocomplete="tel">
-      <button class="y" id="fbtn" type="button" style="width:100%;margin-top:14px">Entrar na fila</button>
-      <div id="fmsg" class="msg" role="status"></div>
-    </div>
-    <div id="fvez" class="hidden">
-      <div id="fesp" class="fila-status"><p style="margin:0;font-weight:600" id="fola"></p><div class="pos" id="fpos">0</div><p style="margin:0;font-weight:600" id="fpostxt"></p><p class="sm">Esta tela se atualiza sozinha. Pode deixar aberta.</p></div>
-      <div id="fcham" class="chamado hidden"><h3>Sua mesa está pronta!</h3><p style="font-weight:600">Vá até a recepção do Musta e fale o seu nome.</p></div>
-      <button type="button" class="ghost" id="fsair" style="width:100%;margin-top:14px">Sair da fila</button>
-    </div>
+    <div id="fform" class="hidden"><h3 style="font-size:30px" id="ftit">A fila está aberta</h3><p id="ftxt">Coloque seu nome e a quantidade de pessoas. A ordem é por chegada e tamanho da mesa.</p><a class="btn y" id="fbtn" href="fila.html?de=site" style="width:100%">Entrar na fila</a></div>
   </div>
 </div></section>
 
@@ -327,29 +311,12 @@ if(sb)sb.from('dias_especiais').select('data,aberto,aviso').gte('data',ymd(new D
   const el=$('aviso');el.textContent=[ab.length?`Abrimos também ${ab.join(' e ')}.`:'',fe.length?`Fechado ${fe.join(', ')}.`:''].join(' ');el.parentElement.classList.remove('hidden')});
 
 // ---------- Fila ----------
-let F={p:2,id:store.get('musta_fila'),timer:null};
-stepper('fmenos','fmais','fnum',()=>F.p,v=>F.p=v);
-async function filaInfo(){if(!sb)return;const{data}=await sb.rpc('fila_tamanho');if(!data)return;
+async function filaInfo(){const{data}=await sb.rpc('fila_tamanho');if(!data)return;const meu=store.get('musta_fila');
   $('tagfila').textContent=data.aberta?`${data.grupos} na fila`:'fechada';$('tagfila').classList.toggle('ok',!!data.aberta);
   $('filainfo').textContent=data.aberta?`Agora: ${data.grupos} grupo${data.grupos==1?'':'s'} esperando.`:'';
-  if(!F.id){$('ffechada').classList.toggle('hidden',!!data.aberta);$('fform').classList.toggle('hidden',!data.aberta)}}
-async function minhaVez(){if(!F.id||!sb)return;const{data}=await sb.rpc('minha_fila',{p_id:F.id});
-  if(!data||data.status==='sentou'||data.status==='desistiu'){F.id=null;store.set('musta_fila',null);$('fvez').classList.add('hidden');filaInfo();return}
-  $('ffechada').classList.add('hidden');$('fform').classList.add('hidden');$('fvez').classList.remove('hidden');
-  const ch=data.status==='chamado';$('fcham').classList.toggle('hidden',!ch);$('fesp').classList.toggle('hidden',ch);
-  $('fola').textContent=`Oi, ${data.nome}! Mesa para ${data.pessoas}.`;
-  $('fpos').textContent=data.frente;$('fpostxt').textContent=data.frente==0?'Você é o próximo!':`grupo${data.frente==1?'':'s'} na sua frente`}
-$('fbtn').onclick=async()=>{const m=$('fmsg');m.className='msg';
-  if($('f_nome').value.trim().length<2)return falha(m,'Escreva seu nome.');
-  if(dig($('f_zap').value).length<10)return falha(m,'Confira o WhatsApp: DDD + número.');
-  const b=$('fbtn');b.disabled=true;const{data,error}=await sb.rpc('entrar_fila',{p_nome:$('f_nome').value,p_zap:$('f_zap').value,p_pessoas:F.p});b.disabled=false;
-  if(error)return falha(m);
-  const t={fechada:'A fila online fechou agora.',nome:'Escreva seu nome.',zap:'Confira o WhatsApp.',pessoas:'Quantidade de pessoas entre 1 e 40.'};
-  if(t[data])return falha(m,t[data]);
-  F.id=data;store.set('musta_fila',data);m.textContent='';minhaVez()};
-$('fsair').onclick=async()=>{if(!F.id)return;$('fsair').disabled=true;await sb.rpc('sair_fila',{p_id:F.id});$('fsair').disabled=false;F.id=null;store.set('musta_fila',null);$('fvez').classList.add('hidden');filaInfo()};
-function tick(){filaInfo();minhaVez()}
-if(sb){tick();setInterval(tick,15000)}
+  if(meu){$('ftit').textContent='Você já está na fila';$('ftxt').textContent='Abra para ver a sua vez.';$('fbtn').textContent='Ver a minha vez'}
+  $('ffechada').classList.toggle('hidden',!!data.aberta||!!meu);$('fform').classList.toggle('hidden',!data.aberta&&!meu)}
+if(sb){filaInfo();setInterval(filaInfo,30000)}
 
 // ---------- Config pública ----------
 if(sb)sb.from('config').select('premio_cada,premio,cortesia_aniv,hora_inicio,hora_limite').eq('id',1).maybeSingle().then(({data})=>{if(!data)return;CFG=data;horas();vagas();

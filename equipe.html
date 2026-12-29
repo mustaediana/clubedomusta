@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 <link rel="stylesheet" href="musica.css">
+<link rel="stylesheet" href="fila.css">
 <style>
 main{padding:22px 0 60px}.v{display:none}.v.on{display:block}
 .list{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
@@ -60,9 +61,29 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 </div>
 
 <div id="v-fila" class="v">
-  <h2>Fila de espera</h2>
-  <div class="row"><button type="button" id="fila_tg" class="y">Abrir a fila online</button><span id="fila_st" class="sm"></span></div>
-  <ul id="fila_l" class="list"></ul>
+  <p id="fq_off" class="msg bad hidden">Para ligar a fila do portão, falta rodar o fila-portao.sql no Supabase.</p>
+  <div id="fq_on">
+    <div class="fq-top">
+      <div class="fq-cont"><b id="fq_n">0</b><div><span id="fq_nt">grupos na fila</span><span id="fq_st" class="fq-st"></span></div></div>
+      <div class="fq-ac"><button type="button" class="y" id="fq_qr">Mostrar QR Code</button><button type="button" class="ghost" id="fq_sem">Cliente sem celular</button><button type="button" class="ghost hidden" id="fq_fecha">Fechar a fila</button></div>
+    </div>
+    <form id="fq_form" class="card hidden" style="margin-top:14px"><div class="vgrid"><label>Nome<input id="fq_fn" autocomplete="off"></label><label>Pessoas<input id="fq_fp" type="number" min="1" max="40" value="2"></label><label>WhatsApp, se tiver<input id="fq_fz" inputmode="tel" autocomplete="off"></label></div><button class="y" style="margin-top:12px">Pôr na fila</button></form>
+    <div id="fq_msg" class="msg" role="status"></div>
+    <div class="fq-grid">
+      <div class="fq-esq">
+        <div class="fq-bloco"><h3>Próximo a sentar</h3><div id="fq_agora"></div></div>
+        <div class="fq-bloco hidden" id="fq_chb"><h3>Chamados, a caminho da mesa</h3><ul id="fq_ch"></ul></div>
+        <div class="fq-bloco fq-lista"><h3>Na fila, por ordem de chegada</h3><ul id="fq_l"></ul></div>
+      </div>
+      <div class="card" id="fq_card">
+        <h3 id="fq_mt">Liberou mesa? Toque nela</h3>
+        <div id="fq_pb" class="row hidden" style="margin-bottom:12px"><button type="button" class="y" id="fq_pc">Chamar agora</button><button type="button" class="ghost" id="fq_pg">Só guardar</button><button type="button" class="ghost" id="fq_px">Cancelar</button></div>
+        <div id="fq_mapa"></div>
+        <div class="mapa-leg"><span><i class="v"></i> Liberada</span><span><i class="k"></i> Separada ou reservada</span><span><i></i> Com cliente</span></div>
+      </div>
+    </div>
+  </div>
+  <div id="fq_tela" class="hidden" role="dialog" aria-modal="true" aria-label="QR Code da fila"><h2>Entre na fila</h2><img src="img/qr-fila.svg" alt="QR Code para entrar na fila do Musta" width="460" height="460"><p>Aponte a câmera do celular</p><button type="button" id="fq_tx">Voltar para a fila</button></div>
 </div>
 
 <div id="v-reservas" class="v">
@@ -143,6 +164,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
 <script src="config.js"></script>
 <script src="mapa.js"></script>
 <script src="musica-equipe.js"></script>
+<script src="fila-equipe.js"></script>
 <script src="vendor/supabase-2.45.4.js"></script>
 <script>
 {
@@ -160,12 +182,13 @@ if(!C.SUPABASE_URL){document.querySelector('main').innerHTML='<p class="msg bad"
 const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);
 let M=[],V=[],CFG={},logado=false;
 const MUS=MustaMusica({sb,esc,fone,dig,hoje,addD});
+const FILA=MustaFila({sb,esc,fone,dig,hoje,cfg:()=>CFG,lug:()=>LUG});
 
 const VIEWS=['mesa','fila','reservas','musica','painel','membros','ajustes'];
 function rota(){document.querySelectorAll('.v').forEach(e=>e.classList.remove('on'));
   if(!logado){$('flogin').classList.add('on');return}
   const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'mesa';$('v-'+v).classList.add('on');
-  document.querySelectorAll('nav.top a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='reservas')carregaReservas();if(v==='fila')carregaFila();if(v==='musica')MUS.carrega()}
+  document.querySelectorAll('nav.top a[data-v]').forEach(a=>a.classList.toggle('on',a.dataset.v===v));if(v==='reservas')carregaReservas();if(v==='fila')FILA.carrega();if(v==='musica')MUS.carrega()}
 addEventListener('hashchange',rota);
 
 $('flogin').addEventListener('submit',async e=>{e.preventDefault();$('lmsg').textContent='';
@@ -302,17 +325,8 @@ async function tocaAM(n){if(!TEM_MESAS)return;const cap=LUG[n]||4,fo=FORA.has(n)
   const{error}=await sb.from('mesas').update(up).eq('numero',n);if(error){$('am_tot').textContent='Não salvou. Tente de novo.';return}
   LUG[n]=up.lugares;up.reserva?FORA.delete(n):FORA.add(n);desenhaAM()}
 
-// Fila
-async function carregaFila(){if(!logado)return;const{data,error}=await sb.from('fila').select('*').eq('data',hoje()).in('status',['aguardando','chamado']).order('criado_em');if(error)return;
-  const ab=!!CFG.fila_aberta;$('fila_tg').textContent=ab?'Fechar a fila online':'Abrir a fila online';$('fila_tg').className=ab?'ghost':'y';
-  const pes=data.reduce((s,f)=>s+f.pessoas,0);$('fila_st').textContent=`${ab?'Fila aberta':'Fila fechada'} · ${data.length} grupo(s) · ${pes} pessoas`;
-  $('fila_l').innerHTML=data.length?data.map((f,i)=>{const min=Math.round((Date.now()-new Date(f.criado_em))/60000);const t=encodeURIComponent(`Oi, ${f.nome.split(' ')[0]}! Sua mesa no Musta está pronta. Pode vir até a recepção.`);
-    return `<li><div><div class="nm"><span class="badge">${i+1}º</span> ${esc(f.nome)} · ${f.pessoas} pessoa${f.pessoas>1?'s':''}</div><div class="sm">${esc(fone(f.zap))} · esperando há ${min} min${f.status==='chamado'?' · <b>CHAMADO</b>':''}</div></div>
-    <div class="row">${f.status==='aguardando'?`<a class="btn y" data-cham="${f.id}" href="https://wa.me/55${esc(f.zap)}?text=${t}" target="_blank" rel="noopener">Chamar</a>`:''}<button class="ghost" data-fst="${f.id}" data-v2="sentou">Sentou</button><button class="ghost" data-fst="${f.id}" data-v2="desistiu">Desistiu</button></div></li>`}).join(''):'<li class="sm">Ninguém na fila.</li>'}
-$('fila_tg').onclick=async()=>{const{error}=await sb.from('config').update({fila_aberta:!CFG.fila_aberta}).eq('id',1);if(!error){CFG.fila_aberta=!CFG.fila_aberta;carregaFila()}};
-document.addEventListener('click',async e=>{const a=e.target.closest('a[data-cham]');if(a){await sb.from('fila').update({status:'chamado',chamado_em:new Date().toISOString()}).eq('id',a.dataset.cham);carregaFila();return}
-  const b=e.target.closest('button[data-fst]');if(b){b.disabled=true;await sb.from('fila').update({status:b.dataset.v2}).eq('id',b.dataset.fst);carregaFila()}});
-setInterval(()=>{if(logado&&location.hash==='#fila')carregaFila()},20000);
+// Fila (fila-equipe.js)
+setInterval(()=>{if(logado&&location.hash==='#fila'&&!document.hidden)FILA.carrega()},8000);
 setInterval(()=>{if(logado)MUS.atualiza()},60000);
 
 // Ajustes

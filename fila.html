@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fila do Musta</title>
+<meta name="description" content="Entre na fila do Musta pelo celular e acompanhe a sua vez.">
+<meta name="theme-color" content="#FDC51C">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+<style>
+body{background:var(--y)}
+main{max-width:480px;margin:0 auto;padding:20px 18px 40px;min-height:100dvh;display:flex;flex-direction:column}
+.logo{height:64px;width:auto;align-self:center;margin:4px 0 16px}
+h1{font-size:clamp(46px,14vw,60px)}.lead{font-size:18px;margin:8px 0 20px}
+.cx{background:#fff;border-radius:22px;padding:22px 20px}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:4px 0 14px}
+.stepper button{width:64px;height:64px;border-radius:50%;font-size:32px;padding:0}
+.stepper output{font:800 72px/1 "Barlow Condensed",sans-serif;text-align:center;flex:1}
+.cx label:first-child{margin-top:0}.go{width:100%;margin-top:18px;min-height:60px;font-size:20px}
+.pos{font:800 128px/1 "Barlow Condensed",sans-serif;margin:8px 0 0}.cen{text-align:center}.cen p{margin:0}
+.prox{font:800 52px/1.02 "Barlow Condensed",sans-serif;margin:18px 0 10px}
+.nota{margin-top:18px!important;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:16px}
+.ch{background:var(--k);color:#fff;border-radius:22px;padding:34px 20px;text-align:center}.ch h1{color:var(--y)}.ch .ms{font:800 104px/1 "Barlow Condensed",sans-serif;color:var(--y);margin:16px 0 4px}.ch p{margin:0;font-size:19px}
+.links{display:grid;gap:10px;margin-top:16px}.links .ghost{background:transparent}
+.hidden{display:none!important}
+.rod{margin:auto 0 0;padding-top:24px;font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<main>
+<img class="logo" src="img/logo-preto.png" alt="Musta">
+<div id="t_carrega" class="cx cen"><p id="cg">Abrindo a fila...</p></div>
+
+<div id="t_fechada" class="hidden"><h1>A fila está fechada agora</h1><p class="lead">Ela abre quando o salão enche. Fale com a nossa equipe no portão: se tiver mesa livre, é só entrar.</p><div class="links"><a class="btn" href="cardapio.html">Ver o cardápio</a></div></div>
+
+<form id="t_form" class="hidden" novalidate>
+  <h1>Entre na fila</h1><p class="lead" id="quantos"></p>
+  <div class="cx">
+    <label id="lp">Quantas pessoas na mesa?</label>
+    <div class="stepper"><button type="button" id="menos" aria-label="Menos uma pessoa">−</button><output id="num" aria-labelledby="lp">2</output><button type="button" id="mais" aria-label="Mais uma pessoa">+</button></div>
+    <label for="nome">Seu nome</label><input id="nome" autocomplete="name" maxlength="80">
+    <label for="zap">WhatsApp com DDD</label><input id="zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="27 99999-9999">
+    <button class="y go" id="go">Entrar na fila</button>
+    <div id="msg" class="msg bad" role="alert"></div>
+  </div>
+</form>
+
+<div id="t_vez" class="hidden">
+  <div class="cx cen" aria-live="polite"><p id="ola" style="font-weight:600"></p><div id="pos"></div>
+    <p class="nota">A ordem é por chegada e pelo tamanho da mesa. Por isso, um grupo menor ou maior que o seu pode entrar antes.</p></div>
+  <p class="cen" style="margin:16px 0 0;font-weight:600">Deixe esta tela aberta e fique por perto. Ela avisa quando a sua mesa estiver pronta.</p>
+  <div class="links"><a class="btn" href="cardapio.html#bar-da-fila">Pedir no Bar da Fila</a><button type="button" class="ghost sai">Sair da fila</button></div>
+</div>
+
+<div id="t_ch" class="hidden"><div class="ch" role="alert"><h1>Sua mesa está pronta!</h1><div class="ms" id="ms"></div><p id="chn"></p></div><div class="links"><button type="button" class="ghost sai">Não vou mais</button></div></div>
+
+<div id="t_fim" class="hidden"><h1 id="fimt"></h1><p class="lead" id="fimp"></p><div class="links"><a class="btn" href="cardapio.html">Ver o cardápio</a><button type="button" class="ghost" id="denovo">Entrar na fila de novo</button></div></div>
+
+<p class="rod">Seu nome e WhatsApp são usados só para a fila de hoje.</p>
+</main>
+<script src="config.js"></script>
+<script src="vendor/supabase-2.45.4.js"></script>
+<script>
+{
+const C=window.MUSTA||{},$=i=>document.getElementById(i),dig=s=>String(s||'').replace(/\D/g,''),pad=n=>String(n).padStart(2,'0');
+const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY,{auth:{persistSession:false}});
+const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const pri=s=>s.trim().split(/\s+/).slice(0,/^(fam[ií]lia|seu|dona|sr\.?|sra\.?|dr\.?|dra\.?)\s/i.test(s.trim())?2:1).join(' ');
+const origem=new URLSearchParams(location.search).get('de')==='site'?'site':'portao';
+let id=ls.get('musta_fila'),p=2,tela='carrega',som=null,trava=null;
+const mostra=t=>{if(t===tela)return;tela=t;['carrega','fechada','form','vez','ch','fim'].forEach(x=>$('t_'+x).classList.toggle('hidden',x!==t));scrollTo(0,0)};
+const conta=()=>{$('num').textContent=p;$('menos').disabled=p<=1;$('mais').disabled=p>=40};
+$('menos').onclick=()=>{p=Math.max(1,p-1);conta()};$('mais').onclick=()=>{p=Math.min(40,p+1);conta()};conta();
+// o toque do cliente libera o som; a tela fica acesa quando o celular deixa
+function prepara(){try{som=som||new (window.AudioContext||window.webkitAudioContext)();som.resume()}catch(e){}acorda()}
+async function acorda(){try{if(id&&!trava&&navigator.wakeLock){trava=await navigator.wakeLock.request('screen');trava.addEventListener('release',()=>trava=null)}}catch(e){}}
+function toca(){try{navigator.vibrate&&navigator.vibrate([400,150,400,150,600])}catch(e){}
+  if(!som)return;[0,.35,.7].forEach((t,i)=>{const o=som.createOscillator(),g=som.createGain(),a=som.currentTime+t;o.frequency.value=[660,880,1100][i];g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.4,a+.03);g.gain.exponentialRampToValueAtTime(.0001,a+.3);o.connect(g).connect(som.destination);o.start(a);o.stop(a+.32)})}
+function fim(t,x){ls.set('musta_fila',null);id=null;document.title='Fila do Musta';$('fimt').textContent=t;$('fimp').textContent=x;mostra('fim');if(trava)trava.release()}
+async function olha(){
+  if(tela==='fim')return;
+  if(!id){const{data,error}=await sb.rpc('fila_tamanho');if(id||tela==='fim')return;
+    if(error||!data){if(tela==='carrega')$('cg').textContent='Sem internet agora. Tentando de novo...';return}
+    $('quantos').textContent=data.grupos?`${data.grupos} grupo${data.grupos===1?'':'s'} esperando agora.`:'Você vai ser o primeiro da fila.';
+    mostra(data.aberta?'form':'fechada');return}
+  const meu=id,{data,error}=await sb.rpc('minha_fila',{p_id:id});if(error||meu!==id)return;
+  if(!data){ls.set('musta_fila',null);id=null;return olha()}
+  if(data.status==='sentou')return fim('Bom apetite!','Que bom ter vocês aqui.');
+  if(data.status==='desistiu')return fim('Você saiu da fila','Se mudar de ideia, é só entrar de novo.');
+  if(data.status==='chamado'){const m=[...(data.mesas||[])].sort((a,b)=>a-b).map(pad);
+    $('ms').textContent=m.length?(m.length>1?'Mesas ':'Mesa ')+m.join(' + '):'';$('ms').style.fontSize=m.length>1?'60px':'';$('chn').textContent=`${pri(data.nome)}, venha até o portão e fale o seu nome.`;
+    if(tela!=='ch'){document.title='Sua mesa está pronta!';mostra('ch');toca()}return}
+  document.title='Fila do Musta';$('ola').textContent=`Oi, ${pri(data.nome)}! Mesa para ${data.pessoas} ${data.pessoas>1?'pessoas':'pessoa'}.`;
+  $('pos').innerHTML=data.frente?`<div class="pos">${+data.frente}</div><p style="font-weight:600;font-size:19px">${data.frente===1?'grupo na sua frente':'grupos na sua frente'}</p>`:'<div class="prox">Você é o próximo!</div><p>Assim que liberar uma mesa do seu tamanho, é a sua vez.</p>';
+  mostra('vez');acorda()}
+$('t_form').addEventListener('submit',async e=>{e.preventDefault();const m=$('msg');m.textContent='';
+  if($('nome').value.trim().length<2){m.textContent='Escreva seu nome.';$('nome').focus();return}
+  const z=dig($('zap').value);if(z.length<10||z.length>11){m.textContent='Confira o WhatsApp: DDD + número.';$('zap').focus();return}
+  prepara();$('go').disabled=true;const{data,error}=await sb.rpc('entrar_fila',{p_nome:$('nome').value,p_zap:z,p_pessoas:p,p_origem:origem});$('go').disabled=false;
+  if(error){m.textContent='Não deu certo agora. Tente de novo.';return}
+  const t={fechada:'A fila acabou de fechar. Fale com a equipe no portão.',nome:'Escreva seu nome.',zap:'Confira o WhatsApp: DDD + número.',pessoas:'Quantidade de 1 a 40 pessoas.'};
+  if(t[data]){m.textContent=t[data];return}
+  id=data;ls.set('musta_fila',id);document.activeElement?.blur();olha()});
+document.querySelectorAll('.sai').forEach(b=>{let c=0;const txt=b.textContent;b.onclick=async()=>{if(!c){c=1;b.textContent='Toque de novo para confirmar';setTimeout(()=>{c=0;b.textContent=txt},4000);return}
+  b.disabled=true;const{error}=await sb.rpc('sair_fila',{p_id:id});b.disabled=false;c=0;b.textContent=txt;if(!error)fim('Você saiu da fila','Se mudar de ideia, é só entrar de novo.')}});
+$('denovo').onclick=()=>{tela='';mostra('carrega');olha()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)olha()});
+olha();setInterval(olha,8000);
+}
+</script>
+</body>
+</html>
