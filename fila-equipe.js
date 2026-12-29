@@ -12,24 +12,24 @@ function opcoes(livres,p,o){
     for(const k of vn){if(!L.has(k))continue;add([n,k]);for(const j of viz(k))if(j!==n&&L.has(j)&&!vn.includes(j))add([n,k,j])}}
   return [...out.values()].sort((a,b)=>a.length-b.length||cap(a,lug)-cap(b,lug)||a[0]-b[0])}
 const maior=(livres,p,lug)=>[...livres].filter(n=>(lug[n]||4)>=p).sort((a,b)=>(lug[a]||4)-(lug[b]||4)||a-b).map(n=>[n]);
-/* Passa a fila na ordem de chegada. 1ª volta: mesa do tamanho certo (ou qualquer uma onde caiba, para quem já
-   esperou demais). 2ª volta: se sobrou mesa e ninguém do tamanho certo, vai o primeiro que couber. */
+/* Passa a fila na ordem de chegada. 1ª volta: mesa do tamanho certo, ou mesa de 4 para casal (o.limite = minutos
+   de espera para isso valer). 2ª volta: se sobrou mesa e ninguém do tamanho certo, vai o primeiro que couber. */
 function sugere(livres,fila,o){
   const sobra=new Set(livres),r=[],feito=new Set();
   const da=(g,ms,jeito)=>{ms.forEach(n=>sobra.delete(n));feito.add(g.id);r.push({g,mesas:ms,jeito})};
   for(const g of fila){if(!sobra.size)break;const op=opcoes(sobra,g.pessoas,o)[0];if(op){da(g,op,'certa');continue}
-    if(o.limite!=null&&g.min>=o.limite){const m=maior(sobra,g.pessoas,o.lugares)[0];if(m)da(g,m,'espera')}}
+    if(o.limite!=null&&g.min>=o.limite){const m=maior(sobra,g.pessoas,o.lugares).find(x=>cap(x,o.lugares)<=4);if(m)da(g,m,'certa')}}
   for(const g of fila){if(!sobra.size)break;if(feito.has(g.id))continue;const m=maior(sobra,g.pessoas,o.lugares)[0];if(m)da(g,m,'sobrou')}
   return{sugestoes:r,semGente:[...sobra].sort((a,b)=>a-b)}}
 window.MustaFilaRegras={opcoes,sugere,cap};
 
-window.MustaFila=function({sb,esc,fone,dig,hoje,cfg,lug}){
+window.MustaFila=function({sb,esc,fone,dig,hoje,cfg,lug,membros}){
 const $=i=>document.getElementById(i),C=window.MUSTA||{},pad=n=>String(n).padStart(2,'0');
 const lista=ms=>{const a=[...ms].sort((x,y)=>x-y).map(pad);return a.length>1?'mesas '+a.slice(0,-1).join(', ')+' e '+a.at(-1):'mesa '+a[0]};
 const Lista=ms=>lista(ms).replace('mesa','Mesa'),pes=n=>`${n} pessoa${n>1?'s':''}`,pri=s=>s.trim().split(/\s+/).slice(0,/^(fam[ií]lia|seu|dona|sr\.?|sra\.?|dr\.?|dra\.?)\s/i.test(s.trim())?2:1).join(' ');
 const espera=m=>m<1?'chegou agora':m<60?`há ${m} min`:`há ${Math.floor(m/60)}h${pad(m%60)}`;
 let F=[],LIV=new Set(),RESV=new Map(),PICK=null,TROCA=null,erroSql=false,ocupado=false,abertaDe=null;
-const LIM=C.FILA_MESA_MAIOR_MIN===undefined?20:C.FILA_MESA_MAIOR_MIN;
+const LIM=C.FILA_MESA_MAIOR_MIN===undefined?0:C.FILA_MESA_MAIOR_MIN;
 const aberta=()=>!!cfg().fila_aberta&&cfg().fila_dia===hoje();
 const esperando=()=>F.filter(f=>f.status==='aguardando'),chamados=()=>F.filter(f=>f.status==='chamado');
 const presas=menos=>{const m=new Map();F.forEach(f=>{if(f.id!==menos)(f.mesas||[]).forEach(n=>m.set(n,f))});return m};
@@ -54,7 +54,7 @@ async function carrega(){
   // mesa de reserva fica guardada até 30 minutos depois do horário
   const ag=new Date(),m=ag.getHours()*60+ag.getMinutes();RESV=new Map();
   (r.data||[]).forEach(x=>{const[a,b]=x.hora.split(':').map(Number);if(m<=a*60+b+30)(x.mesas||[]).forEach(n=>RESV.set(n,x))});
-  if(PICK&&!F.some(x=>x.id===PICK.id))PICK=null;
+  if(PICK&&!PICK.novo&&!F.some(x=>x.id===PICK.id))PICK=null;
   desenha()}
 
 function desenha(){topo();agora();chama();filaL();mapa()}
@@ -67,12 +67,12 @@ function agora(){const e=esperando().filter(f=>!f.mesas.length),s=sugere(livres(
   if(!s.sugestoes.length&&!s.semGente.length){el.innerHTML=`<p class="fq-vazio">Quando uma mesa liberar, toque nela no mapa. Eu mostro aqui quem é o próximo que cabe nela.</p>`;return}
   const pos=new Map(esperando().map((f,i)=>[f.id,i+1]));
   el.innerHTML=s.sugestoes.map(({g,mesas,jeito})=>{const k=mesas.join(),t=cap(mesas,L),frente=e.filter(x=>x.criado_em<g.criado_em&&!s.sugestoes.some(y=>y.g.id===x.id));
-    const pq=jeito==='espera'?`Já esperou ${g.min} min, por isso entra na mesa maior.`:jeito==='sobrou'?'Ninguém na fila é do tamanho exato desta mesa.':frente.length?`Passa na frente de ${frente.length} grupo${frente.length>1?'s que precisam':' que precisa'} de mesa de outro tamanho.`:'É a vez deste grupo.';
+    const pq=jeito==='sobrou'?'Ninguém na fila é do tamanho exato desta mesa.':frente.length?`Passa na frente de ${frente.length} grupo${frente.length>1?'s que precisam':' que precisa'} de mesa de outro tamanho.`:'É a vez deste grupo.';
     const out=TROCA===k?e.filter(x=>x.id!==g.id&&x.pessoas<=t):[];
     return `<div class="fq-sug"><div class="fq-mesa"><b>${mesas.map(pad).join('+')}</b><span>${t} lugares</span></div><div class="fq-quem"><div class="nm">${esc(g.nome)}</div><div>${pes(g.pessoas)}, ${espera(g.min)}, ${pos.get(g.id)}º da fila</div><div class="sm">${pq}</div></div>
     <div class="fq-bt"><button type="button" class="y" data-fq="chama" data-id="${g.id}" data-m="${k}">Chamar ${esc(pri(g.nome))}</button><button type="button" class="ghost" data-fq="troca" data-m="${k}" aria-expanded="${TROCA===k}">Dar para outro</button></div>
     ${TROCA===k?`<div class="fq-outros">${out.length?out.map(x=>`<button type="button" class="ghost" data-fq="chama" data-id="${x.id}" data-m="${k}">${esc(pri(x.nome))}, ${pes(x.pessoas)}, ${espera(x.min)}</button>`).join(''):'<span class="sm">Ninguém mais na fila cabe aqui.</span>'}</div>`:''}</div>`}).join('')
-    +(s.semGente.length?`<p class="fq-vazio">${Lista(s.semGente)} livre${s.semGente.length>1?'s':''}, e ninguém na fila cabe ${s.semGente.length>1?'nelas':'nela'} agora.</p>`:'')}
+    +(s.semGente.length>6||(s.semGente.length&&!e.length)?`<p class="fq-vazio">${s.semGente.length>6?`${s.semGente.length} mesas livres`:`${Lista(s.semGente)} livre${s.semGente.length>1?'s':''}`}${e.length?', e ninguém que falta sentar cabe nelas.':' e ninguém na fila. Quem chegar pode sentar direto.'}</p>`:s.semGente.length?`<p class="fq-vazio">${Lista(s.semGente)} livre${s.semGente.length>1?'s':''}, e ninguém na fila cabe ${s.semGente.length>1?'nelas':'nela'} agora.</p>`:'')}
 
 function chama(){const c=chamados();$('fq_chb').classList.toggle('hidden',!c.length);
   $('fq_ch').innerHTML=c.map(f=>{const m=Math.max(0,Math.floor((Date.now()-new Date(f.chamado_em))/60000)),t=encodeURIComponent(`Oi, ${pri(f.nome)}! Sua mesa no Musta está pronta: ${lista(f.mesas)}. Venha até o portão e fale o seu nome.`);
@@ -80,13 +80,15 @@ function chama(){const c=chamados();$('fq_chb').classList.toggle('hidden',!c.len
     <div class="fq-bt"><button type="button" class="y" data-fq="sentou" data-id="${f.id}">Sentou</button>${f.zap?`<a class="btn ghost" href="https://wa.me/55${esc(f.zap)}?text=${t}" target="_blank" rel="noopener">Avisar no WhatsApp</a>`:''}<button type="button" class="ghost" data-fq="voltar" data-id="${f.id}">Voltar para a fila</button><button type="button" class="ghost" data-fq="desistiu" data-id="${f.id}">Desistiu</button></div></li>`}).join('')}
 
 function filaL(){const e=esperando();
-  $('fq_l').innerHTML=e.length?e.map((f,i)=>{const ab=abertaDe===f.id;return `<li><button type="button" class="fq-linha" data-fq="abre" data-id="${f.id}" aria-expanded="${ab}"><span class="fq-pos">${i+1}</span><span class="fq-quem"><span class="nm">${esc(f.nome)}</span><span class="sm">${espera(f.min)}${f.origem==='site'?', entrou pelo site':f.origem==='equipe'?', sem celular':''}${f.mesas.length?`, <b>${lista(f.mesas)} guardada${f.mesas.length>1?'s':''}</b>`:''}</span></span><span class="fq-pes" aria-label="${pes(f.pessoas)}">${f.pessoas}<small>${f.pessoas>1?'pessoas':'pessoa'}</small></span></button>
+  $('fq_l').innerHTML=e.length?e.map((f,i)=>{const ab=abertaDe===f.id;return `<li><button type="button" class="fq-linha" data-fq="abre" data-id="${f.id}" aria-expanded="${ab}"><span class="fq-pos">${i+1}</span><span class="fq-quem"><span class="nm">${esc(f.nome)}</span><span class="sm">${espera(f.min)}${f.origem==='site'?', entrou pelo site':f.origem==='equipe'?', sem celular':''}${f.zap&&membros().some(m=>m.zap===f.zap)?', do Clube':''}${f.mesas.length?`, <b>${lista(f.mesas)} guardada${f.mesas.length>1?'s':''}</b>`:''}</span></span><span class="fq-pes" aria-label="${pes(f.pessoas)}">${f.pessoas}<small>${f.pessoas>1?'pessoas':'pessoa'}</small></span></button>
     ${ab?`<div class="fq-bt"><span class="fq-pm"><button type="button" data-fq="menos" data-id="${f.id}" aria-label="Menos uma pessoa">−</button><b>${f.pessoas}</b><button type="button" data-fq="mais" data-id="${f.id}" aria-label="Mais uma pessoa">+</button></span><button type="button" class="y" data-fq="pick" data-id="${f.id}">Escolher mesa</button><button type="button" class="ghost" data-fq="desistiu" data-id="${f.id}">Desistiu</button>${f.zap?`<span class="sm">${esc(fone(f.zap))}</span>`:''}</div>`:''}</li>`}).join(''):'<li class="fq-vazio">Ninguém na fila.</li>'}
 
 function mapa(){const p=presas(PICK&&PICK.id),lv=new Set(livres()),L=lug(),oc=new Map([...p].map(([n,f])=>[n,pri(f.nome)]));RESV.forEach((r,n)=>{if(!oc.has(n))oc.set(n,'reserva de '+pri(r.nome))});
   MustaMapa.render($('fq_mapa'),{modo:'equipe',fila:true,lugares:L,fora:new Set(),ocupadas:oc,verdes:lv,sel:PICK?PICK.sel:new Set(),onTap:toca});
-  $('fq_mt').textContent=PICK?`${pri(PICK.nome)}, ${pes(PICK.p)}: toque nas mesas${PICK.sel.size?`. ${Lista(PICK.sel)}, ${cap([...PICK.sel],L)} lugares`:''}`:'Liberou mesa? Toque nela';
-  $('fq_pb').classList.toggle('hidden',!PICK);if(PICK)$('fq_pc').disabled=$('fq_pg').disabled=!PICK.sel.size}
+  const rs=PICK&&[...PICK.sel].find(n=>RESV.has(n));
+  $('fq_mt').textContent=PICK?`${pri(PICK.nome)}, ${pes(PICK.p)}: toque na mesa${PICK.sel.size?`. ${Lista(PICK.sel)}, ${cap([...PICK.sel],L)} lugares`:''}${rs?`. Atenção: a ${pad(rs)} é da reserva de ${pri(RESV.get(rs).nome)}`:''}`:'Liberou mesa? Toque nela';
+  $('fq_pb').classList.toggle('hidden',!PICK);if(PICK){$('fq_pc').disabled=$('fq_pg').disabled=!PICK.sel.size;$('fq_pc').textContent=PICK.novo?'Sentar aqui':'Chamar agora';$('fq_pg').classList.toggle('hidden',!!PICK.novo)}
+  $('fq_tudo').classList.toggle('hidden',!!PICK||MustaMapa.NUMS.every(n=>LIV.has(n)||p.has(n)||RESV.has(n)))}
 async function toca(n){
   const p=presas(PICK&&PICK.id);
   if(p.has(n)){aviso(`A mesa ${pad(n)} está separada para ${p.get(n).nome}.`,true);return}
@@ -113,17 +115,37 @@ $('v-fila').addEventListener('click',async e=>{const b=e.target.closest('[data-f
     else if(a==='mais'||a==='menos'){const n=Math.min(40,Math.max(1,f.pessoas+(a==='mais'?1:-1)));const{error}=await sb.from('fila').update({pessoas:n}).eq('id',id);if(error)aviso('Não salvou. Tente de novo.',true);await carrega()}
   }finally{ocupado=false;b.disabled=false}});
 $('fq_px').onclick=()=>{PICK=null;mapa()};
-$('fq_pc').onclick=async()=>{const p=PICK;if(!p)return;if(cap([...p.sel],lug())<p.p){aviso(`Essas mesas têm ${cap([...p.sel],lug())} lugares e o grupo tem ${pes(p.p)}.`,true);return}PICK=null;await rpc('chamar_fila',{p_id:p.id,p_mesas:[...p.sel]},`${pri(p.nome)} chamado para a ${lista(p.sel)}.`)};
+$('fq_pc').onclick=async()=>{const p=PICK;if(!p)return;if(cap([...p.sel],lug())<p.p){aviso(`Essas mesas têm ${cap([...p.sel],lug())} lugares e o grupo tem ${pes(p.p)}.`,true);return}if(p.novo)return senta(p);PICK=null;await rpc('chamar_fila',{p_id:p.id,p_mesas:[...p.sel]},`${pri(p.nome)} chamado para a ${lista(p.sel)}.`)};
 $('fq_pg').onclick=async()=>{const p=PICK;if(!p)return;PICK=null;const{error}=await sb.from('fila').update({mesas:[...p.sel]}).eq('id',p.id);aviso(error?'Não salvou. Tente de novo.':`${Lista(p.sel)} guardada${p.sel.size>1?'s':''} para ${pri(p.nome)}.`,!!error);await carrega()};
 $('fq_qr').onclick=async()=>{if(!aberta()&&!await abre(true))return;$('fq_tela').classList.remove('hidden');document.body.style.overflow='hidden';$('fq_tx').focus()};
 const fechaQR=()=>{$('fq_tela').classList.add('hidden');document.body.style.overflow='';carrega()};
 $('fq_tx').onclick=fechaQR;addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('fq_tela').classList.contains('hidden'))fechaQR()});
 $('fq_fecha').onclick=()=>abre(false);
 $('fq_sem').onclick=()=>{const f=$('fq_form');f.classList.toggle('hidden');if(!f.classList.contains('hidden'))$('fq_fn').focus()};
-$('fq_form').addEventListener('submit',async e=>{e.preventDefault();const z=dig($('fq_fz').value),n=$('fq_fn').value.trim();
-  if(n.length<2)return aviso('Escreva o nome.',true);if(z&&(z.length<10||z.length>11))return aviso('WhatsApp: DDD + número, ou deixe em branco.',true);
+// Cadastro no portão: põe na fila ou senta direto. O Clube só entra se o cliente disser que quer.
+$('fq_fc').onchange=()=>$('fq_niv').classList.toggle('hidden',!$('fq_fc').checked);
+function lido(){const z=dig($('fq_fz').value),nome=$('fq_fn').value.trim(),clube=$('fq_fc').checked,d=$('fq_fd').value,m=$('fq_fm').value;
+  if(nome.length<2)return aviso('Escreva o nome.',true);
+  if(z&&(z.length<10||z.length>11))return aviso('WhatsApp: DDD + número, ou deixe em branco.',true);
+  if(clube&&!z)return aviso('Para entrar no Clube, precisa do WhatsApp.',true);
   if(z&&F.some(x=>x.zap===z))return aviso('Esse WhatsApp já está na fila.',true);
-  const{error}=await sb.from('fila').insert({nome:n.slice(0,80),zap:z,pessoas:Math.min(40,Math.max(1,+$('fq_fp').value||2)),origem:'equipe'});
-  if(error)return aviso('Não salvou. Tente de novo.',true);e.target.reset();$('fq_form').classList.add('hidden');aviso(`${pri(n)} está na fila.`);carrega()});
+  return{nome:nome.slice(0,80),zap:z,pessoas:Math.min(40,Math.max(1,+$('fq_fp').value||2)),clube,aniv:d&&m?m+'-'+d:null}}
+async function noClube(x){if(!x.clube)return'';const{error}=await sb.from('membros').insert({nome:x.nome,zap:x.zap,aniv:x.aniv,aceita_avisos:true,origem:'portao'});
+  return !error?' Entrou no Clube.':error.code==='23505'?' Já era do Clube.':' O cadastro no Clube não salvou.'}
+const limpa=()=>{$('fq_form').reset();$('fq_niv').classList.add('hidden');$('fq_form').classList.add('hidden')};
+$('fq_form').addEventListener('submit',async e=>{e.preventDefault();const x=lido();if(!x||ocupado)return;ocupado=true;
+  try{const{error}=await sb.from('fila').insert({nome:x.nome,zap:x.zap,pessoas:x.pessoas,origem:'equipe'});
+    if(error)return aviso('Não salvou. Tente de novo.',true);const c=await noClube(x);limpa();aviso(`${pri(x.nome)} está na fila.${c}`);await carrega()}finally{ocupado=false}});
+$('fq_dir').onclick=()=>{const x=lido();if(!x)return;aviso('');PICK={novo:x,nome:x.nome,p:x.pessoas,sel:new Set()};mapa();$('fq_card').scrollIntoView({block:'start',behavior:'smooth'})};
+async function senta(p){if(ocupado)return;ocupado=true;
+  try{await carrega();const ms=[...p.sel],pr=presas(),x=p.novo,pego=ms.find(n=>pr.has(n));
+    if(pego){aviso(`A mesa ${pad(pego)} acabou de ser separada para ${pr.get(pego).nome}.`,true);p.sel.delete(pego);mapa();return}
+    const{error}=await sb.from('fila').insert({nome:x.nome,zap:x.zap,pessoas:x.pessoas,origem:'direto',status:'sentou',sentou_em:new Date().toISOString(),mesas:ms});
+    if(error)return aviso('Não salvou. Tente de novo.',true);
+    const r=await sb.from('mesa_livre').delete().eq('data',hoje()).in('numero',ms),c=await noClube(x);
+    PICK=null;limpa();aviso(`${pri(x.nome)} está na ${lista(ms)}.${c}${r.error?' Toque na mesa para tirar do verde.':''}`,!!r.error);await carrega();$('fq_msg').scrollIntoView({block:'center',behavior:'smooth'})}finally{ocupado=false}}
+let conf=0;$('fq_tudo').onclick=async()=>{const b=$('fq_tudo');if(!conf){conf=setTimeout(()=>{conf=0;b.textContent='Salão vazio: marcar todas livres'},4000);b.textContent='Toque de novo para confirmar';return}
+  clearTimeout(conf);conf=0;b.textContent='Salão vazio: marcar todas livres';const p=presas(),{error}=await sb.from('mesa_livre').upsert(MustaMapa.NUMS.filter(n=>!p.has(n)&&!RESV.has(n)).map(n=>({numero:n,data:hoje()})),{onConflict:'data,numero'});
+  aviso(error?'Não salvou. Tente de novo.':'Salão marcado como vazio. As mesas de reserva seguem guardadas.',!!error);await carrega()};
 return{carrega}}
 })();

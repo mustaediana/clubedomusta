@@ -65,9 +65,12 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
   <div id="fq_on">
     <div class="fq-top">
       <div class="fq-cont"><b id="fq_n">0</b><div><span id="fq_nt">grupos na fila</span><span id="fq_st" class="fq-st"></span></div></div>
-      <div class="fq-ac"><button type="button" class="y" id="fq_qr">Mostrar QR Code</button><button type="button" class="ghost" id="fq_sem">Cliente sem celular</button><button type="button" class="ghost hidden" id="fq_fecha">Fechar a fila</button></div>
+      <div class="fq-ac"><button type="button" class="y" id="fq_qr">Mostrar QR Code</button><button type="button" class="ghost" id="fq_sem">Cadastrar cliente</button><button type="button" class="ghost hidden" id="fq_fecha">Fechar a fila</button></div>
     </div>
-    <form id="fq_form" class="card hidden" style="margin-top:14px"><div class="vgrid"><label>Nome<input id="fq_fn" autocomplete="off"></label><label>Pessoas<input id="fq_fp" type="number" min="1" max="40" value="2"></label><label>WhatsApp, se tiver<input id="fq_fz" inputmode="tel" autocomplete="off"></label></div><button class="y" style="margin-top:12px">Pôr na fila</button></form>
+    <form id="fq_form" class="card hidden" style="margin-top:14px" novalidate><div class="vgrid"><label>Nome<input id="fq_fn" autocomplete="off"></label><label>Pessoas<input id="fq_fp" type="number" inputmode="numeric" min="1" max="40" value="2"></label><label>WhatsApp, se quiser<input id="fq_fz" inputmode="tel" autocomplete="off"></label></div>
+      <label class="ck" style="margin-top:14px"><input type="checkbox" id="fq_fc"> Quer entrar no Clube do Musta e receber avisos no WhatsApp</label>
+      <div id="fq_niv" class="hidden"><label style="margin-top:8px">Aniversário, se quiser</label><div class="two"><select id="fq_fd" aria-label="Dia"><option value="">Dia</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option></select><select id="fq_fm" aria-label="Mês"><option value="">Mês</option><option value="01">jan</option><option value="02">fev</option><option value="03">mar</option><option value="04">abr</option><option value="05">mai</option><option value="06">jun</option><option value="07">jul</option><option value="08">ago</option><option value="09">set</option><option value="10">out</option><option value="11">nov</option><option value="12">dez</option></select></div></div>
+      <div class="fq-bt" style="margin-top:14px"><button type="button" class="y" id="fq_dir">Sentar agora</button><button type="submit">Pôr na fila</button></div></form>
     <div id="fq_msg" class="msg" role="status"></div>
     <div class="fq-grid">
       <div class="fq-esq">
@@ -79,7 +82,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
         <h3 id="fq_mt">Liberou mesa? Toque nela</h3>
         <div id="fq_pb" class="row hidden" style="margin-bottom:12px"><button type="button" class="y" id="fq_pc">Chamar agora</button><button type="button" class="ghost" id="fq_pg">Só guardar</button><button type="button" class="ghost" id="fq_px">Cancelar</button></div>
         <div id="fq_mapa"></div>
-        <div class="mapa-leg"><span><i class="v"></i> Liberada</span><span><i class="k"></i> Separada ou reservada</span><span><i></i> Com cliente</span></div>
+        <div class="mapa-leg"><span><i class="v"></i> Liberada</span><span><i class="k"></i> Separada ou reservada</span><span><i></i> Ocupada</span></div>
+        <button type="button" class="ghost" id="fq_tudo" style="width:100%;margin-top:12px">Salão vazio: marcar todas livres</button>
       </div>
     </div>
   </div>
@@ -182,7 +186,7 @@ if(!C.SUPABASE_URL){document.querySelector('main').innerHTML='<p class="msg bad"
 const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);
 let M=[],V=[],CFG={},logado=false;
 const MUS=MustaMusica({sb,esc,fone,dig,hoje,addD});
-const FILA=MustaFila({sb,esc,fone,dig,hoje,cfg:()=>CFG,lug:()=>LUG});
+const FILA=MustaFila({sb,esc,fone,dig,hoje,cfg:()=>CFG,lug:()=>LUG,membros:()=>M});
 
 const VIEWS=['mesa','fila','reservas','musica','painel','membros','ajustes'];
 function rota(){document.querySelectorAll('.v').forEach(e=>e.classList.remove('on'));

@@ -17,7 +17,7 @@ function mesa(n,o){
   const[x,y]=T[n],cap=lugares(n,o),fora=o.fora&&o.fora.has(n),oc=o.ocupadas&&o.ocupadas.has(n),sel=o.sel&&o.sel.has(n);
   const w=cap<=2?42:cap>=6?98:64;
   let st='livre';if(sel)st='sel';else if(oc)st='oc';else if(o.fila&&o.verdes.has(n))st='verde';else if(fora)st='fora';else if((o.min&&cap<o.min)||(o.bloq&&o.bloq.has(n)))st='pq';
-  const lab=o.fila?`Mesa ${n}, ${cap} lugares, ${st==='sel'?'escolhida':st==='oc'?'separada: '+o.ocupadas.get(n):st==='verde'?'liberada':'com cliente'}`:o.modo==='ajuste'?`Mesa ${n}, ${cap} lugares${fora?', fora da reserva':''}`:
+  const lab=o.fila?`Mesa ${n}, ${cap} lugares, ${st==='sel'?'escolhida':st==='oc'?'separada: '+o.ocupadas.get(n):st==='verde'?'livre':'ocupada'}`:o.modo==='ajuste'?`Mesa ${n}, ${cap} lugares${fora?', fora da reserva':''}`:
     `Mesa ${n}, ${cap} lugares, ${st==='sel'?'escolhida':st==='oc'?(o.modo==='equipe'?'reservada para '+(o.ocupadas.get(n)||''):'já reservada'):st==='fora'?'não reservável':st==='pq'?'não serve para esse grupo':'livre'}`;
   const tap=o.modo!=='cliente'||st==='livre'||st==='sel';
   const fora_=n<=5,h=fora_?36:30;
