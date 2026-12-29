@@ -50,6 +50,8 @@
 .resumo{background:#fff3c4;border-radius:14px;padding:12px 16px;font-weight:600;margin-top:16px;color:var(--k)}
 .ok-card{text-align:center;padding:26px 10px}.ok-card .big{font-size:64px;color:var(--ok)}
 .hidden{display:none!important}
+#rform,#fclube{scroll-margin-top:14px}
+#rform .step{color:#1A1611!important}#rform>p.sm,#rform h3+p.sm,#fclube h3+p.sm{color:#5b5548!important}
 .mesa-box{background:#fff;border:2px solid var(--line);border-radius:18px;padding:12px;color:var(--k);max-width:580px}
 @media(max-width:900px){#reservas .grid2{grid-template-columns:1fr}}
 @media(min-width:901px){#reservas .grid2{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
@@ -89,6 +91,7 @@
   </div>
   <div class="card">
     <div id="rform">
+      <h3 style="font-size:32px;margin:0">Reserve sua mesa</h3><p class="sm" style="margin:4px 0 0">Chegada das 17h às <span id="r_lim2">19h</span>. A mesa fica guardada por 30 minutos.</p>
       <div class="step">1. Qual dia?</div>
       <div class="pick" id="dias"></div>
       <div class="step">2. Quantas pessoas?</div>
@@ -142,6 +145,7 @@
     <div class="regra"><b>Como a visita conta</b><p>Na hora de fechar a conta, fale o seu nome ou WhatsApp para o garçom. A equipe marca a visita com o número da sua comanda. Conta como visita a conta com consumo a partir de <b id="minp">R$ 150</b> por pessoa.</p></div>
   </div>
   <form id="fclube" class="card">
+    <h3 style="font-size:32px;margin:0">Entre no Clube do Musta</h3><p class="sm" style="margin:4px 0 18px">É grátis, e você fica sabendo das novidades em primeira mão.</p>
     <label for="c_nome" style="margin-top:0">Seu nome</label><input id="c_nome" autocomplete="name" required>
     <label for="c_zap">WhatsApp com DDD</label><input id="c_zap" inputmode="tel" autocomplete="tel" placeholder="27 99999-9999" required>
     <label>Seu aniversário</label>
@@ -233,7 +237,7 @@ function horas(){const ini=(CFG.hora_inicio||'17:00').slice(0,5),fim=(CFG.hora_l
   if(R.h&&!o.includes(R.h))R.h='';
   $('horas').innerHTML=o.map(x=>`<button type="button" data-h="${x}" class="${x===R.h?'on':''}" ${hoje&&x<=ag?'disabled':''}>${hm(x)}</button>`).join('');
   [...$('horas').children].forEach(b=>b.onclick=()=>{R.h=b.dataset.h;horas()});
-  $('r_lim').textContent=hm(fim);resumo()}
+  $('r_lim').textContent=$('r_lim2').textContent=hm(fim);resumo()}
 async function vagas(){const el=$('r_vagas');R.livres=null;el.textContent='';if(!sb)return;
   const{data}=await sb.rpc('vagas',{p_data:R.d});
   if(!data||!data.aberto){el.textContent='Reservas pelo site abrem em breve.';return}
@@ -327,7 +331,7 @@ if(sb)sb.from('config').select('premio_cada,premio,cortesia_aniv,hora_inicio,hor
   if(CFG.minimo_pessoa!=null)$('minp').textContent=(+CFG.minimo_pessoa).toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})});
 
 // Quem chega por um botão da página inicial (#reservas, #clube...): acerta a posição depois que o aviso e o mapa carregam.
-if(['#reservas','#fila','#clube','#visitas'].includes(location.hash)){let mexeu=false;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>mexeu=true,{once:true,passive:true}));
+if(['#reservas','#rform','#fila','#clube','#fclube','#visitas'].includes(location.hash)){let mexeu=false;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>mexeu=true,{once:true,passive:true}));
   [400,1200,2500].forEach(t=>setTimeout(()=>{if(!mexeu)$(location.hash.slice(1)).scrollIntoView()},t))}
 
 // ---------- Clube ----------
