@@ -74,7 +74,7 @@ const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 const pri=s=>s.trim().split(/\s+/).slice(0,/^(fam[ií]lia|seu|dona|sr\.?|sra\.?|dr\.?|dra\.?)\s/i.test(s.trim())?2:1).join(' ');
 const origem=new URLSearchParams(location.search).get('de')==='site'?'site':'portao';
 let quem=null;try{quem=JSON.parse(ls.get('musta_fila_eu'))}catch(e){}
-const convite=()=>$('cb').classList.toggle('hidden',!quem||ls.get('musta_clube')===quem.z);
+const convite=()=>$('cb').classList.toggle('hidden',(window.MUSTA||{}).CLUBE_NA_FILA===false||!quem||ls.get('musta_clube')===quem.z);
 let id=ls.get('musta_fila'),p=2,tela='carrega',som=null,trava=null;
 const mostra=t=>{if(t===tela)return;tela=t;['carrega','fechada','form','vez','ch','fim'].forEach(x=>$('t_'+x).classList.toggle('hidden',x!==t));scrollTo(0,0)};
 const conta=()=>{$('num').textContent=p;$('menos').disabled=p<=1;$('mais').disabled=p>=40};
