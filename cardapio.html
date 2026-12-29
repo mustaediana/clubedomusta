@@ -472,10 +472,13 @@ function situacao(){const n=agora(),m=n.getUTCHours()*60+n.getUTCMinutes(),de=mi
   return {aberto:false,volta:'em breve'}}
 
 const soma=()=>SAC.reduce((a,x)=>a+x.p*x.q,0),conta=()=>SAC.reduce((a,x)=>a+x.q,0);
-/* embalagem: por 'prato' (bebida e acompanhamento não contam) ou por 'pedido'; sem POR no config.js, não soma nada */
-const BEB=['Vinhos','Cervejas','Sem álcool','Drinks','Drinks instagramáveis','Doses'],EMB=RT.EMBALAGEM||{};
-const comida=fora=>SAC.filter(x=>!fora.includes((IDX.find(i=>i._s===x.s)||{})._c)).reduce((a,x)=>a+x.q,0);
-const embala=()=>EMB.POR==='prato'?comida([...BEB,'Acompanhamentos'])*EMB.VALOR:EMB.POR==='pedido'&&comida(BEB)?EMB.VALOR:0,total=()=>soma()+embala();
+/* embalagem: valor de cada prato no config.js (ITENS, senão CATEGORIAS) + sacola de papel; bebida não conta */
+const BEB=['Vinhos','Cervejas','Sem álcool','Drinks','Drinks instagramáveis','Doses'],EMB=RT.EMBALAGEM||{},SCL=EMB.SACOLA||{};
+const cat=x=>(IDX.find(i=>i._s===x.s)||{})._c,qtos=fora=>SAC.filter(x=>!fora.includes(cat(x))).reduce((a,x)=>a+x.q,0);
+const embP=x=>(EMB.ITENS||{})[(IDX.find(i=>i._s===x.s)||{}).nome]??(EMB.CATEGORIAS||{})[cat(x)]??0;
+const embala=()=>SAC.reduce((a,x)=>a+embP(x)*x.q,0);
+const sacolas=()=>!SCL.VALOR||!qtos(BEB)?0:SCL.CABEM?Math.max(1,Math.ceil(qtos([...BEB,'Acompanhamentos'])/SCL.CABEM)):1;
+const vsac=()=>sacolas()*(SCL.VALOR||0),total=()=>soma()+embala()+vsac(),nsac=()=>sacolas()>1?`Sacola de papel (${sacolas()})`:'Sacola de papel';
 /* Pix: só aparece com a chave preenchida no config.js */
 const PIX=(RT.PIX||{}).CHAVE||'',pix=()=>!!PIX&&QUEM.pix;
 const blocoPix=()=>`<div class="pix"><p class="pv"><span>Valor do Pix</span><b>${real(total())}</b></p><div class="pc"><div><small>Chave Pix${RT.PIX.NOME?` · ${esc(RT.PIX.NOME)}`:''}</small><b id="pxk">${esc(RT.PIX.MOSTRA||PIX)}</b></div><button type="button" data-copia>Copiar chave</button></div><p>Pague depois que o Musta confirmar o pedido e mande o comprovante na mesma conversa do WhatsApp.</p></div>`;
@@ -510,14 +513,14 @@ $('dgi').addEventListener('submit',e=>{e.preventDefault();const {p,d,falta}=lido
 
 /* sacola */
 function texto(){const s=situacao();
-  return [RT.TESTE?'*TESTE DO SITE, NÃO É PEDIDO*':'','*Pedido para retirar no Musta*','',...SAC.map(x=>`*${x.q}x ${x.nome}*${x.d.length?` (${x.d.join(', ')})`:''}: ${real(x.p*x.q)}${x.obs?`\n   Obs.: ${x.obs}`:''}`),'',...(embala()?[`Embalagem: ${real(embala())}`]:[]),`*Total: ${real(total())}*`,'',`Nome: ${QUEM.nome.trim()}`,`Retirada hoje: ${QUEM.hora?hfala(QUEM.hora):'assim que ficar pronto'}`,...(QUEM.obs.trim()?[`Recado: ${QUEM.obs.trim()}`]:[]),'',...(pix()?[`Pagamento: Pix, chave ${PIX}${RT.PIX.NOME?` (${RT.PIX.NOME})`:''}`,'','O pedido só vale depois que o Musta confirmar aqui. Depois da confirmação, faço o Pix e mando o comprovante nesta conversa.']:['Pagamento: na retirada','','O pedido só vale depois que o Musta confirmar aqui.'])].join('\n').replace(/\u00a0/g,' ').replace(/^\n/,'')}
+  return [RT.TESTE?'*TESTE DO SITE, NÃO É PEDIDO*':'','*Pedido para retirar no Musta*','',...SAC.map(x=>`*${x.q}x ${x.nome}*${x.d.length?` (${x.d.join(', ')})`:''}: ${real(x.p*x.q)}${x.obs?`\n   Obs.: ${x.obs}`:''}`),'',...(embala()?[`Embalagens: ${real(embala())}`]:[]),...(vsac()?[`${nsac()}: ${real(vsac())}`]:[]),`*Total: ${real(total())}*`,'',`Nome: ${QUEM.nome.trim()}`,`Retirada hoje: ${QUEM.hora?hfala(QUEM.hora):'assim que ficar pronto'}`,...(QUEM.obs.trim()?[`Recado: ${QUEM.obs.trim()}`]:[]),'',...(pix()?[`Pagamento: Pix, chave ${PIX}${RT.PIX.NOME?` (${RT.PIX.NOME})`:''}`,'','O pedido só vale depois que o Musta confirmar aqui. Depois da confirmação, faço o Pix e mando o comprovante nesta conversa.']:['Pagamento: na retirada','','O pedido só vale depois que o Musta confirmar aqui.'])].join('\n').replace(/\u00a0/g,' ').replace(/^\n/,'')}
 const link=()=>`https://wa.me/55${ZAP}?text=${encodeURIComponent(texto())}`;
 const alcool=()=>SAC.some(x=>{const i=IDX.find(i=>i._s===x.s);return i&&['Vinhos','Cervejas','Drinks','Drinks instagramáveis','Doses'].includes(i._c)});
 function sacola(){const s=situacao();if(!SAC.length){$('dgs').close();refaz();return}
   if(s.aberto&&QUEM.hora&&!s.horas.includes(QUEM.hora))QUEM.hora='';
   $('dgs').innerHTML=`<div class="dg-topo"><h2 id="dgst">${ENVIADO?'Falta a confirmação':'Seu pedido para retirar'}</h2><button type="button" class="fecha" data-fecha aria-label="Fechar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <div class="dg-meio"><ul class="sac">${SAC.map((x,k)=>`<li><div><h3>${esc(x.nome)}</h3>${x.d.length?`<p>${esc(x.d.join(', '))}</p>`:''}${x.obs?`<p>Obs.: ${esc(x.obs)}</p>`:''}<span class="preco">${real(x.p*x.q)}</span></div><div class="qtd"><button type="button" data-k="${k}" data-d="-1" aria-label="${x.q>1?'Diminuir':'Tirar'} ${esc(x.nome)}">−</button><b>${x.q}</b><button type="button" data-k="${k}" data-d="1" aria-label="Aumentar ${esc(x.nome)}">+</button></div></li>`).join('')}</ul>
-  ${embala()?`<p class="emb"><span>Embalagem</span><span>${real(embala())}</span></p>`:''}<p class="tot"><span>Total</span><span>${real(total())}</span></p>
+  ${embala()?`<p class="emb"><span>Embalagens</span><span>${real(embala())}</span></p>`:''}${vsac()?`<p class="emb"><span>${nsac()}</span><span>${real(vsac())}</span></p>`:''}<p class="tot"><span>Total</span><span>${real(total())}</span></p>
   ${ENVIADO?`<p class="recado"><b>Envie a mensagem no WhatsApp e espere o Musta confirmar.</b> O pedido só vale depois da confirmação.</p>${pix()?blocoPix():''}`:s.aberto?`<label class="rot" for="qn">Seu nome</label><input class="cx" id="qn" autocomplete="name" maxlength="60" value="${esc(QUEM.nome)}">
   <label class="rot" for="qh">Que horas você vem buscar hoje?</label><select class="cx" id="qh"><option value="">Assim que ficar pronto</option>${s.horas.map(h=>`<option value="${h}"${h===QUEM.hora?' selected':''}>${hfala(h)}</option>`).join('')}</select>
   <label class="rot" for="qo">Recado para a equipe (opcional)</label><input class="cx" id="qo" maxlength="140" value="${esc(QUEM.obs)}">
