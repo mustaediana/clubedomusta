@@ -62,10 +62,25 @@
 .mesa-tf{width:100%;margin-top:12px;color:var(--k);border-color:var(--line)}
 .mesa-tf.on{background:var(--y);border-color:var(--y)}
 .regra{margin-top:18px;border:2px solid var(--y);border-radius:16px;padding:14px 16px}.regra b{color:var(--y)}.regra p{margin:6px 0 0;color:#e9e2d2}
+/* cara do Musta: fundo amarelo, cartões brancos (só visual) */
+html,body{background:var(--y)}
+nav.top{background:#fff;box-shadow:0 2px 0 rgba(26,22,17,.1)}nav.top a{color:var(--k)}nav.top img{display:block;height:19px;width:auto}
+@media(min-width:560px){nav.top img{height:24px}}
+#fila .wrap>div:first-child a{color:var(--k)}
+@media(min-width:560px){.act .tag{position:static;display:inline-block;margin-bottom:8px}}
+section,section.dark{background:none;color:var(--k);border-bottom:0;padding:38px 0}
+.dark .sm,.dark .step{color:var(--mute)}section>.wrap>div:first-child>.sm{color:#3f3a2c}
+.card{background:#fff;border-color:transparent;box-shadow:0 2px 0 rgba(26,22,17,.12)}
+.act{box-shadow:none}
+.resumo{background:#fff!important}.card .resumo{background:#fff3c4!important}
+.perks li{background:#fff;border-left-color:var(--k)}
+.regra{border-color:var(--k)}.regra b{color:var(--k)}.regra p{color:var(--k)}
+.card .y,.card .stepper button{box-shadow:none}
+button:focus-visible,a:focus-visible{outline-color:var(--k)}
 </style>
 </head>
 <body>
-<nav class="top"><div class="wrap"><a href="index.html" style="margin-right:auto;color:var(--y)"><b>MUSTA</b></a><a href="#reservas">Reservar</a><a href="#fila">Fila</a><a href="cardapio.html">Cardápio</a><a href="#clube">Clube</a><a href="#visitas">Minhas visitas</a></div></nav>
+<nav class="top"><div class="wrap"><a href="index.html" style="margin-right:auto;flex:none"><img src="img/logo-preto.png" alt="Musta"></a><a href="#reservas">Reservar</a><a href="#fila">Fila</a><a href="cardapio.html">Cardápio</a><a href="#clube">Clube</a><a href="#visitas">Minhas visitas</a></div></nav>
 
 <div class="hidden" style="background:var(--k);color:var(--y);font-weight:700;text-align:center;padding:10px 16px"><span>Fim de ano no Musta: </span><span id="aviso"></span></div>
 <header class="hero"><div class="wrap">
@@ -134,7 +149,7 @@
 
 <section id="clube" class="dark"><div class="wrap grid2">
   <div>
-    <h2 style="color:var(--y)">Clube do Musta</h2>
+    <h2>Clube do Musta</h2>
     <p>É grátis e leva 30 segundos. Na próxima visita, é só falar o seu nome para o garçom.</p>
     <ul class="perks" id="perks">
       <li>Prêmio a cada visitas no Musta</li>

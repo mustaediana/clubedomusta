@@ -12,37 +12,41 @@ if(['#reservas','#rform','#fila','#clube','#fclube','#visitas'].includes(locatio
 <meta property="og:title" content="Musta Petiscaria e Restaurante">
 <meta property="og:description" content="Comida não, felicidade! Reserve, veja o cardápio e fale com a gente.">
 <meta property="og:image" content="https://clubedomusta.com.br/img/croquete.jpg">
-<meta name="theme-color" content="#1A120A">
+<meta name="theme-color" content="#FDC51C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--y:#FDC51C;--k:#1A1611}
 *{box-sizing:border-box}
-html{background:#1A120A}
-body{margin:0;color:#fff;font:500 16px/1.4 Poppins,system-ui,sans-serif;min-height:100vh;min-height:100dvh}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(20,12,5,.5),rgba(20,12,5,.22) 45%,rgba(20,12,5,.5)),url(img/fundo-links.jpg) center/cover}
+html{background:var(--y)}
+body{margin:0;color:var(--k);font:500 16px/1.4 Poppins,system-ui,sans-serif;min-height:100vh;min-height:100dvh}
+.desenho{position:fixed;inset:0;z-index:-1;overflow:hidden;color:#F6B400}
+.desenho svg{position:absolute;width:max(560px,62vw);aspect-ratio:980/368;height:auto;fill:currentColor;stroke:none}
+.desenho svg:nth-child(1){top:-3%;left:-190px;rotate:-14deg}
+.desenho svg:nth-child(2){top:38%;right:-260px;rotate:12deg}
+.desenho svg:nth-child(3){bottom:-4%;left:-150px;rotate:-8deg}
 .pg{max-width:580px;margin:0 auto;padding:16px 14px 40px;position:relative}
-.comp{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.45);color:#fff;display:grid;place-items:center;cursor:pointer}
+.comp{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--k);display:grid;place-items:center;cursor:pointer}
 .topo{text-align:center;padding-top:44px}
-.selo{width:104px;height:104px;border-radius:50%;background:var(--y);display:grid;place-items:center;margin:0 auto 14px}
-.selo img{width:76px;height:auto;display:block}
+.selo{margin:0 auto 20px}
+.selo img{width:min(230px,62vw);height:auto;display:block;margin:0 auto}
 h1{font-size:23px;font-weight:600;margin:0;line-height:1.25}
 .lema{margin:4px 0 0;font-size:16px}
 .redes{display:flex;justify-content:center;gap:10px;margin:14px 0 26px}
-.redes a{width:48px;height:48px;display:grid;place-items:center;color:#fff}
+.redes a{width:48px;height:48px;display:grid;place-items:center;color:var(--k)}
 .redes svg{width:29px;height:29px}
 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
 li{position:relative}
-.lk{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:6px;min-height:64px;padding:8px;background:#fff;color:var(--k);border-radius:32px;text-decoration:none;text-align:center;line-height:1.3;transition:transform .15s}
+.lk{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:6px;min-height:64px;padding:8px;background:#fff;color:var(--k);border-radius:32px;text-decoration:none;text-align:center;line-height:1.3;box-shadow:0 2px 0 rgba(26,22,17,.12);transition:transform .15s}
 .lk span{text-wrap:balance}
 .lk:hover{transform:scale(1.015)}
 .ic{width:48px;height:48px;border-radius:50%;background:var(--y);display:grid;place-items:center;color:var(--k)}
 .ic svg{width:26px;height:26px}
 .mais{position:absolute;right:8px;top:50%;width:44px;height:44px;margin-top:-22px;border:0;background:none;color:#8b8577;border-radius:50%;cursor:pointer;display:grid;place-items:center}
 .mais svg{width:18px;height:18px;fill:currentColor;stroke:none}
-a:focus-visible,button:focus-visible{outline:3px solid var(--y);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--k);outline-offset:3px}
 footer{text-align:center;font-weight:400;font-size:14px;margin-top:44px;line-height:1.7}
 .aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--k);color:#fff;padding:10px 18px;border-radius:24px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
 .aviso.on{opacity:1}
@@ -51,12 +55,14 @@ footer{text-align:center;font-weight:400;font-size:14px;margin-top:44px;line-hei
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bg" viewBox="0 0 64 24"><path fill="currentColor" d="M32 9c-3-6-10-8-15-5-4 2-6 6-11 6-3 0-5-2-6-3 0 6 5 12 13 12 9 0 14-5 19-8 5 3 10 8 19 8 8 0 13-6 13-12-1 1-3 3-6 3-5 0-7-4-11-6-5-3-12-1-15 5z"/></symbol></svg>
+<div class="desenho" aria-hidden="true"><svg><use href="#bg"/></svg><svg><use href="#bg"/></svg><svg><use href="#bg"/></svg></div>
 <main class="pg">
   <button class="comp" id="comp" aria-label="Compartilhar esta página"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M12 15V3.5M8 7l4-3.5L16 7M6 11H5v9.5h14V11h-1"/></svg></button>
   <header class="topo">
     <div class="selo"><img src="img/logo-preto.png" alt="Musta"></div>
     <h1>@musta_ofiicial</h1>
-    <p class="lema">Comida não, felicidade! 💛</p>
+    <p class="lema">Comida não, felicidade!</p>
     <nav class="redes" aria-label="Redes do Musta">
       <a href="https://www.instagram.com/musta_ofiicial/" aria-label="Instagram do Musta"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r=".6" fill="currentColor"/></svg></a>
       <a data-zap="Oi! Vim pela página do Musta." aria-label="WhatsApp do Musta"><svg viewBox="0 0 24 24"><path d="M3.5 20.5l1.3-4.4A8.6 8.6 0 1 1 8 19.3z"/><path d="M9 8.2c-.6.5-.9 1.3-.5 2.3a8.6 8.6 0 0 0 5 5c1 .4 1.800.1 2.300-.500l-2-1.700-1 .700a6 6 0 0 1-2.600-2.600l.700-1z" fill="currentColor" stroke-width=".6"/></svg></a>
@@ -89,7 +95,7 @@ function aberta(){const{dia,min}=agora(),s=new Date(dia+'T12:00:00Z').getUTCDay(
   return(ESP[dia]??s>1)&&min>=17*60&&min<(s>4?23*60+30:23*60)}
 let L=[];
 const botoes=()=>[
- ['mala','💼 Faça parte da nossa equipe','trabalhe.html'],
+ ['mala','💼 Faça parte do time','trabalhe.html'],
  ['cal','📅 Reserve sua mesa','reservas.html#rform'],
  ...(aberta()?[['relogio','⏳ Entre na lista de espera','fila.html?de=site']]:[]),
  ['cor','💛 Clube do Musta: novidades em primeira mão','reservas.html#fclube'],
