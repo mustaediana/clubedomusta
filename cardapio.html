@@ -478,7 +478,7 @@ const pratos=()=>SAC.filter(x=>!BEB.includes((IDX.find(i=>i._s===x.s)||{})._c)).
 const embala=()=>EMB.POR==='prato'?pratos()*EMB.VALOR:EMB.POR==='pedido'&&pratos()?EMB.VALOR:0,total=()=>soma()+embala();
 /* Pix: só aparece com a chave preenchida no config.js */
 const PIX=(RT.PIX||{}).CHAVE||'',pix=()=>!!PIX&&QUEM.pix;
-const blocoPix=()=>`<div class="pix"><p class="pv"><span>Valor do Pix</span><b>${real(total())}</b></p><div class="pc"><div><small>Chave Pix${RT.PIX.NOME?` · ${esc(RT.PIX.NOME)}`:''}</small><b id="pxk">${esc(PIX)}</b></div><button type="button" data-copia>Copiar chave</button></div><p>Pague depois que o Musta confirmar o pedido e mande o comprovante na mesma conversa do WhatsApp.</p></div>`;
+const blocoPix=()=>`<div class="pix"><p class="pv"><span>Valor do Pix</span><b>${real(total())}</b></p><div class="pc"><div><small>Chave Pix${RT.PIX.NOME?` · ${esc(RT.PIX.NOME)}`:''}</small><b id="pxk">${esc(RT.PIX.MOSTRA||PIX)}</b></div><button type="button" data-copia>Copiar chave</button></div><p>Pague depois que o Musta confirmar o pedido e mande o comprovante na mesma conversa do WhatsApp.</p></div>`;
 function barra(){const n=conta(),s=situacao();
   $('btx').innerHTML=n?`${n} ${n>1?'itens':'item'} na sacola<small>${real(soma())}</small>`:s.aberto?'Toque no + para escolher<small>Você retira no Musta</small>':`Pedidos voltam ${s.volta}<small>Já pode escolher e deixar na sacola</small>`;
   $('bver').hidden=!n;$('bsai').hidden=!!n}
@@ -510,7 +510,7 @@ $('dgi').addEventListener('submit',e=>{e.preventDefault();const {p,d,falta}=lido
 
 /* sacola */
 function texto(){const s=situacao();
-  return [RT.TESTE?'*TESTE DO SITE, NÃO É PEDIDO*':'','*Pedido para retirar no Musta*','',...SAC.map(x=>`*${x.q}x ${x.nome}*${x.d.length?` (${x.d.join(', ')})`:''}: ${real(x.p*x.q)}${x.obs?`\n   Obs.: ${x.obs}`:''}`),'',...(embala()?[`Embalagem: ${real(embala())}`]:[]),`*Total: ${real(total())}*`,'',`Nome: ${QUEM.nome.trim()}`,`Retirada hoje: ${QUEM.hora?hfala(QUEM.hora):'assim que ficar pronto'}`,...(QUEM.obs.trim()?[`Recado: ${QUEM.obs.trim()}`]:[]),'',...(pix()?[`Pagamento: Pix, chave ${PIX}`,'','O pedido só vale depois que o Musta confirmar aqui. Depois da confirmação, faço o Pix e mando o comprovante nesta conversa.']:['Pagamento: na retirada','','O pedido só vale depois que o Musta confirmar aqui.'])].join('\n').replace(/\u00a0/g,' ').replace(/^\n/,'')}
+  return [RT.TESTE?'*TESTE DO SITE, NÃO É PEDIDO*':'','*Pedido para retirar no Musta*','',...SAC.map(x=>`*${x.q}x ${x.nome}*${x.d.length?` (${x.d.join(', ')})`:''}: ${real(x.p*x.q)}${x.obs?`\n   Obs.: ${x.obs}`:''}`),'',...(embala()?[`Embalagem: ${real(embala())}`]:[]),`*Total: ${real(total())}*`,'',`Nome: ${QUEM.nome.trim()}`,`Retirada hoje: ${QUEM.hora?hfala(QUEM.hora):'assim que ficar pronto'}`,...(QUEM.obs.trim()?[`Recado: ${QUEM.obs.trim()}`]:[]),'',...(pix()?[`Pagamento: Pix, chave ${PIX}${RT.PIX.NOME?` (${RT.PIX.NOME})`:''}`,'','O pedido só vale depois que o Musta confirmar aqui. Depois da confirmação, faço o Pix e mando o comprovante nesta conversa.']:['Pagamento: na retirada','','O pedido só vale depois que o Musta confirmar aqui.'])].join('\n').replace(/\u00a0/g,' ').replace(/^\n/,'')}
 const link=()=>`https://wa.me/55${ZAP}?text=${encodeURIComponent(texto())}`;
 const alcool=()=>SAC.some(x=>{const i=IDX.find(i=>i._s===x.s);return i&&['Vinhos','Cervejas','Drinks','Drinks instagramáveis','Doses'].includes(i._c)});
 function sacola(){const s=situacao();if(!SAC.length){$('dgs').close();refaz();return}
