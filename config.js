@@ -9,9 +9,12 @@ window.MUSTA = {
   // O banco (tabela dias_especiais) também tem esses dias; isto garante o calendário mesmo se o banco demorar.
   // Mesas de 2 lugares (as outras têm 4). Quando o banco tiver a tabela "mesas", vale o que estiver lá (painel > Ajustes).
   MESAS_2: [13,16,19,22,25,28],
+  MESAS_6: [30,33,37,41],
   // Mesas que não entram na reserva pelo site.
   MESAS_FORA: [],
   // Grupo de 5 a 12 pessoas: só deixa juntar mesas vizinhas (calçada e fundo: lado a lado; meio e frente: uma atrás da outra).
   JUNTAR_LADO: true,
+  PEQUENAS_EM_COLUNA: false,
+  PEQUENA_COM_4: true,
   DIAS_ESPECIAIS: {"2026-12-24":false,"2026-12-25":false,"2026-12-27":true,"2026-12-28":true,"2026-12-31":false,"2027-01-01":false,"2027-01-02":false}
 };
