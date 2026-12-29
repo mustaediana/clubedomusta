@@ -23,13 +23,13 @@ function mesa(n,o){
   const fora_=n<=5,h=fora_?36:30;
   const ch=fora_?(cap<=2?`<rect x="${-w/2-9}" y="-11" width="6" height="22" rx="3"/><rect x="${w/2+3}" y="-11" width="6" height="22" rx="3"/>`
     :`<rect x="${-w/2-9}" y="-15" width="6" height="12" rx="3"/><rect x="${-w/2-9}" y="3" width="6" height="12" rx="3"/><rect x="${w/2+3}" y="-15" width="6" height="12" rx="3"/><rect x="${w/2+3}" y="3" width="6" height="12" rx="3"/>`)
-    :cap>=6?[-42,-12,20].map(x=>`<rect x="${x}" y="${-h/2-7}" width="22" height="5" rx="2.5"/><rect x="${x}" y="${h/2+2}" width="22" height="5" rx="2.5"/>`).join(''):(cap<=2?`<rect x="-10" y="${-h/2-7}" width="20" height="5" rx="2.5"/><rect x="-10" y="${h/2+2}" width="20" height="5" rx="2.5"/>`
+    :cap>=6?[-42,-10,22].map(x=>`<rect x="${x}" y="${-h/2-7}" width="22" height="5" rx="2.5"/><rect x="${x}" y="${h/2+2}" width="22" height="5" rx="2.5"/>`).join(''):(cap<=2?`<rect x="-10" y="${-h/2-7}" width="20" height="5" rx="2.5"/><rect x="-10" y="${h/2+2}" width="20" height="5" rx="2.5"/>`
     :`<rect x="-25" y="${-h/2-7}" width="20" height="5" rx="2.5"/><rect x="5" y="${-h/2-7}" width="20" height="5" rx="2.5"/><rect x="-25" y="${h/2+2}" width="20" height="5" rx="2.5"/><rect x="5" y="${h/2+2}" width="20" height="5" rx="2.5"/>`);
   const ex=st==='livre'&&o.viz?(o.viz.has(n)?' m-viz':' m-longe'):'';
   return `<g class="m m-${st}${ex}" data-n="${n}" transform="translate(${x} ${y})" ${tap?'role="button" tabindex="0"':'aria-disabled="true"'} aria-label="${esc(lab)}">
 <rect class="hit" x="-70" y="-30" width="140" height="60" fill="transparent"/>
 <g class="ch">${ch}</g><rect class="tb" x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="9"/>
-${cap>=6&&!fora_?`<path class="emenda" d="M${w/2-24} ${-h/2+3}V${h/2-3}"/>`:''}<text class="nu" y="${fora_?10:9}">${String(n).padStart(2,'0')}</text>${st==='oc'&&o.modo==='cliente'?'<text class="rs" y="33">Reservada</text>':''}${st==='sel'?`<circle class="ok" cx="${w/2}" cy="${-h/2}" r="11"/><path class="okv" d="M${w/2-5} ${-h/2}l3.5 3.5 6-7"/>`:''}</g>`}
+${cap>=6&&!fora_?`<path class="emenda" d="M${-w/2+24} ${-h/2+3}V${h/2-3}"/>`:''}<text class="nu" y="${fora_?10:9}">${String(n).padStart(2,'0')}</text>${st==='oc'&&o.modo==='cliente'?'<text class="rs" y="33">Reservada</text>':''}${st==='sel'?`<circle class="ok" cx="${w/2}" cy="${-h/2}" r="11"/><path class="okv" d="M${w/2-5} ${-h/2}l3.5 3.5 6-7"/>`:''}</g>`}
 function svg(o){
   const plantas=[[40,124],[104,138],[170,124],[234,138]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle class="vaso" r="13"/>${[0,51,103,154,206,257,309].map(r=>`<path class="fo2" transform="rotate(${r})" d="M0 0C6-8 6-22 0-30C-6-22-6-8 0 0Z"/>`).join('')}<circle class="fo3" r="4"/></g>`).join('');
 const tabuas=[...Array(9)].map((_,i)=>`<path d="M${405+i*32} 84V186"/>`).join('');
