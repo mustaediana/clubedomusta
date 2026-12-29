@@ -279,8 +279,8 @@ textarea.cx{resize:vertical;min-height:74px}
 <header class="topo" id="topo"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Musta, página inicial"><img src="img/logo-preto.png" alt="musta"></a>
   <label class="campo"><span class="sr">Pesquisar</span><input type="search" class="busca" placeholder="Pesquisar" autocomplete="off"><svg width="20" height="20"><use href="#lupa"/></svg></label>
-  <nav id="nav"><a href="#principal" class="aqui">Cardápio</a><a href="index.html#reservas">Reservas</a><a href="index.html#fila">Fila de espera</a><a href="index.html#fclube">Clube do Musta</a><a href="#retirar" id="nret" class="menor" hidden>Pedir para retirar</a></nav>
-  <a class="reserva" href="index.html#reservas">Reservar</a>
+  <nav id="nav"><a href="#principal" class="aqui">Cardápio</a><a href="reservas.html#rform">Reservas</a><a href="reservas.html#fila">Fila de espera</a><a href="reservas.html#fclube">Clube do Musta</a><a href="#retirar" id="nret" class="menor" hidden>Pedir para retirar</a></nav>
+  <a class="reserva" href="reservas.html#rform">Reservar</a>
   <button class="abre-menu" id="abre" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
 
@@ -304,7 +304,7 @@ textarea.cx{resize:vertical;min-height:74px}
   <div><img src="img/logo-amarelo.png" alt="musta"><p>Petiscaria e Restaurante</p></div>
   <div><b>Horário da casa</b>Terça a quinta, 17h às 23h<br>Sexta e sábado, 17h às 23h30</div>
   <div><b>Onde estamos</b><span id="end"></span><br><a id="ig" href="https://instagram.com/musta_ofiicial">@musta_ofiicial</a></div>
-  <div><b>Venha para o Musta</b><a href="index.html#reservas">Reservar mesa</a><br><a href="index.html#fila">Entrar na fila de espera</a><br><a href="index.html#clube">Clube do Musta</a></div>
+  <div><b>Venha para o Musta</b><a href="reservas.html#rform">Reservar mesa</a><br><a href="reservas.html#fila">Entrar na fila de espera</a><br><a href="reservas.html#clube">Clube do Musta</a></div>
   <p class="aviso">Preços em reais. Couvert artístico de R$ 10,00 por pessoa em dias de música ao vivo. Beba com moderação. Proibida a venda de bebidas alcoólicas para menores de 18 anos.</p>
 </div></footer>
 
@@ -379,7 +379,7 @@ function ligaCarnes(){const s=$('carnes');if(!s)return;
 
 function menus(){$('menus').innerHTML=MENUS.map(m=>`<a href="#${m.id}"${m===ATUAL?' aria-current="page"':''}><span class="im"><img src="${m.foto}" alt="" width="640" height="560"></span>${esc(m.nome)}</a>`).join('')}
 
-const CLUBE='<div class="wrap"><aside class="convite"><div><b>Clube do Musta</b><p>A cada 5 visitas, um petisco lançamento por conta da casa. É grátis.</p></div><a href="index.html#fclube">Entrar no Clube</a></aside></div>';
+const CLUBE='<div class="wrap"><aside class="convite"><div><b>Clube do Musta</b><p>A cada 5 visitas, um petisco lançamento por conta da casa. É grátis.</p></div><a href="reservas.html#fclube">Entrar no Clube</a></aside></div>';
 function lista(m){
   ATUAL=m;menus();
   const cs=m.cats.map(n=>D.cats.find(c=>c.nome===n)).filter(Boolean);
