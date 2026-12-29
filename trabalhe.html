@@ -59,13 +59,13 @@ a:focus-visible{outline:3px solid var(--k);outline-offset:3px}
 .val h3{font-size:15px;font-weight:600;line-height:1.25;margin-bottom:6px}
 .dev{background:var(--k);color:#fff}
 .dev h2{text-align:center}
-.aneis{display:grid;justify-content:center;margin:30px 0 56px}
-.anel{text-align:center;width:250px}
-.anel+.anel{margin-top:26px}
-.anel>div{width:204px;height:204px;border-radius:50%;border:15px solid var(--y);margin:0 auto 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:600;line-height:1.2;padding:10px}
+.aneis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:26px auto 48px;max-width:860px}
+.anel{text-align:center}
+.anel>div{width:78px;height:78px;border-radius:50%;border:6px solid var(--y);margin:0 auto 12px;display:grid;place-items:center}
 .anel:nth-child(2)>div{border-color:#FFE59A}
-.anel svg{width:44px;height:44px}
-.anel p{font-size:15px;line-height:1.5}
+.anel svg{width:32px;height:32px}
+.anel h3{font-size:clamp(13px,3.8vw,18px);font-weight:600;line-height:1.25;min-height:2.5em}
+.anel p{font-size:14px;line-height:1.45;margin-top:4px}
 .ben{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
 .ben div{background:#fff;color:var(--k);border-radius:18px;padding:20px 12px;text-align:center;font-size:15px;line-height:1.35;font-weight:500}
 .ben .bola{background:var(--y)}
@@ -86,10 +86,11 @@ footer a{color:inherit}
  .vagas{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;padding:12px 32px}
  .vagas li:nth-last-child(2){border:0}
  .val{grid-template-columns:repeat(3,1fr)}
- .aneis{grid-template-columns:repeat(3,232px)}
- .anel{width:auto}.anel+.anel{margin-top:0}
- .anel>div{width:236px;height:236px}
- .anel+.anel>div{margin-left:-2px}
+ .aneis{gap:36px}
+ .anel>div{width:116px;height:116px;border-width:8px}
+ .anel svg{width:44px;height:44px}
+ .anel h3{min-height:0}
+ .anel p{font-size:15px}
  .ben{grid-template-columns:repeat(3,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -98,7 +99,7 @@ footer a{color:inherit}
 <body>
 <div class="barra"><div class="w"><a href="index.html"><img src="img/logo-preto.png" alt="Musta"></a></div></div>
 <main>
-<section class="hero"><div class="w"><h1>Ser do Musta é servir felicidade</h1><a class="bt" href="#vagas">Ver vagas abertas</a></div></section>
+<section class="hero"><div class="w"><h1>Ser do Musta é servir felicidade</h1></div></section>
 
 <section><div class="w"><div class="t">
   <h2>Comida não, felicidade!</h2>
@@ -179,7 +180,7 @@ const P={
  casa:'<path d="M4 11l8-7 8 7v9H4zM9.500 20v-5.500h5V20"/>'};
 $('lv').innerHTML=VAGAS.map(v=>`<li><a href="https://api.stimilus.com/empresa/musta/#vagas"><h3>${v[0]}</h3><p>${v[1]}</p></a></li>`).join('');
 $('val').innerHTML=[['maos','Lealdade','Ser leal é estar junto. É defender com verdade aquilo de que você faz parte.'],['estrela','Qualidade','É entregar o seu melhor, com capricho, cuidado e excelência.'],['balanca','Honestidade','Agimos com integridade, mesmo quando ninguém está olhando.'],['gente','Conexão','É sair do automático e enxergar o outro de verdade.'],['alvo','Comprometimento','É entender que o sucesso da empresa passa pelas suas mãos.'],['sobe','Crescimento contínuo','Não é ser perfeito. É ser melhor do que ontem.']].map(v=>`<div><i class="bola">${S(P[v[0]])}</i><h3>${v[1]}</h3>${v[2]}</div>`).join('');
-$('an').innerHTML=[['sobe','Plano de crescimento','Para sair da zona de conforto e evoluir.'],['livro','Treinamento constante','Para aprender algo novo sempre.'],['fala','Cultura forte','Valores vividos todos os dias, com toda a equipe.']].map(v=>`<div class="anel"><div>${S(P[v[0]])}${v[1]}</div><p>${v[2]}</p></div>`).join('');
+$('an').innerHTML=[['sobe','Plano de crescimento','Para sair da zona de conforto e evoluir.'],['livro','Treinamento constante','Para aprender algo novo sempre.'],['fala','Cultura forte','Valores vividos todos os dias, com toda a equipe.']].map(v=>`<div class="anel"><div>${S(P[v[0]])}</div><h3>${v[1]}</h3><p>${v[2]}</p></div>`).join('');
 $('ben').innerHTML=[['dente','Plano odontológico'],['bus','Vale-transporte'],['ticket','Ticket alimentação'],['camisa','Uniforme completo por nossa conta'],['casa','Ambiente organizado'],['bolo','Festa dos aniversariantes do mês']].map(v=>`<div><i class="bola">${S(P[v[0]])}</i>${v[1]}</div>`).join('');
 </script>
 </body>
