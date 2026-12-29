@@ -70,6 +70,7 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px 10px
       <div class="fq-ac"><button type="button" class="y" id="fq_qr">Mostrar QR Code</button><button type="button" class="ghost" id="fq_sem">Cadastrar cliente</button><button type="button" class="ghost hidden" id="fq_fecha">Fechar a fila</button></div>
     </div>
     <form id="fq_form" class="card hidden" style="margin-top:14px" novalidate><div class="vgrid"><label>Nome<input id="fq_fn" autocomplete="off"></label><label>Pessoas<input id="fq_fp" type="number" inputmode="numeric" min="1" max="40" value="2"></label><label>WhatsApp, se quiser<input id="fq_fz" inputmode="tel" autocomplete="off"></label></div>
+      <p id="fq_cli" role="status" style="margin:10px 0 0;font-weight:600"></p>
       <label class="ck" style="margin-top:14px"><input type="checkbox" id="fq_fc"> Quer entrar no Clube do Musta e receber avisos no WhatsApp</label>
       <div id="fq_niv" class="hidden"><label style="margin-top:8px">Aniversário, se quiser</label><div class="two"><select id="fq_fd" aria-label="Dia"><option value="">Dia</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option></select><select id="fq_fm" aria-label="Mês"><option value="">Mês</option><option value="01">jan</option><option value="02">fev</option><option value="03">mar</option><option value="04">abr</option><option value="05">mai</option><option value="06">jun</option><option value="07">jul</option><option value="08">ago</option><option value="09">set</option><option value="10">out</option><option value="11">nov</option><option value="12">dez</option></select></div></div>
       <div class="fq-bt" style="margin-top:14px"><button type="button" class="y" id="fq_dir">Sentar agora</button><button type="submit">Pôr na fila</button></div></form>
@@ -198,7 +199,7 @@ if(!C.SUPABASE_URL){document.querySelector('main').innerHTML='<p class="msg bad"
 const sb=window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY);
 let M=[],V=[],CFG={},logado=false;
 const MUS=MustaMusica({sb,esc,fone,dig,hoje,addD});
-const FILA=MustaFila({sb,esc,fone,dig,hoje,cfg:()=>CFG,lug:()=>LUG,membros:()=>M});
+const FILA=MustaFila({sb,esc,fone,dig,hoje,cfg:()=>CFG,lug:()=>LUG,membros:()=>M,temPremio:z=>temPremio(z),premioTxt:()=>CFG.premio||'o prêmio'});
 
 const VIEWS=['mesa','fila','reservas','musica','painel','membros','ajustes'];
 function rota(){document.querySelectorAll('.v').forEach(e=>e.classList.remove('on'));
@@ -214,9 +215,10 @@ $('sair').addEventListener('click',async e=>{e.preventDefault();await sb.auth.si
 sb.auth.onAuthStateChange((_,s)=>{logado=!!s;rota();if(logado){carregar();carregaMesas();MUS.carrega()}});
 
 async function carregar(){
-  const[m,v,c]=await Promise.all([sb.from('membros').select('*'),sb.from('visitas').select('*'),sb.from('config').select('*').eq('id',1).maybeSingle()]);
+  const[m,v,c,pr]=await Promise.all([sb.from('membros').select('*'),sb.from('visitas').select('*'),sb.from('config').select('*').eq('id',1).maybeSingle(),sb.from('premios').select('*')]);
   if(m.error){$('lmsg').textContent='Não consegui ler os dados: '+m.error.message;await sb.auth.signOut();return}
-  M=m.data||[];V=v.data||[];CFG=c.data||{};preencheCfg();tudo()}
+  M=m.data||[];V=v.data||[];if(!pr.error)PR=pr.data;else if(/premios|schema cache|does not exist/i.test(pr.error.message||''))PR=null; // null = falta rodar o premios.sql
+  CFG=c.data||{};preencheCfg();tudo()}
 // atualiza sozinho a cada minuto
 setInterval(()=>{if(logado&&!document.activeElement?.closest('form'))carregar()},60000);
 
@@ -224,27 +226,37 @@ const perto=(d,aniv)=>{if(!aniv||!d)return false;const[a]=d.split('-');for(const
 const resumo=m=>{const vv=V.filter(v=>v.membro===m.id),vs=vv.map(v=>v.data).sort(),g=vv.reduce((s,v)=>s+(+v.valor||0),0),cv=vv.filter(v=>v.valor!=null).length;
   return{n:vs.length,ult:vs.at(-1)||'',hojeJa:vs.includes(hoje()),gasto:g,ticket:cv?g/cv:0,aniv:vv.filter(v=>perto(v.data,m.aniv)).length}};
 const R$=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const premio=n=>{const k=+CFG.premio_cada;return k>0&&n>0&&n%k===0};
+let PR=null;
+// quantos prêmios o cliente ganhou e ainda não recebeu
+const aReceber=(m,n=resumo(m).n)=>{const k=+CFG.premio_cada;if(!(k>0)||!n)return 0;return PR?Math.max(0,Math.floor(n/k)-PR.filter(x=>x.membro===m.id).length):n%k===0?1:0};
+const temPremio=z=>{const m=M.find(x=>x.zap===dig(z));return !!m&&aReceber(m)>0};
+const semAc=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 
-function linha(m){const r=resumo(m),k=+CFG.premio_cada;
-  return `<li><div><div class="nm">${esc(m.nome)} ${premio(r.n)?`<span class="badge">Ganhou ${esc(CFG.premio||'o prêmio')}</span>`:''}</div>
-  <div class="sm">${esc(fone(m.zap))} · ${r.n} visita${r.n===1?'':'s'}${r.ult?' · última '+br(r.ult):''}${r.gasto?' · gastou '+R$(r.gasto):''}${k>0?` · faltam ${k-(r.n%k)} p/ prêmio`:''}</div></div>
+function linha(m){const r=resumo(m),k=+CFG.premio_cada,g=aReceber(m,r.n),dado=PR&&PR.filter(x=>x.membro===m.id).sort((a,b)=>b.id-a.id)[0];
+  return `<li><div><div class="nm">${esc(m.nome)} ${g?`<span class="badge">Ganhou ${esc(CFG.premio||'o prêmio')}${g>1?` (${g} vezes)`:''}</span>`:''}</div>
+  <div class="sm">${esc(fone(m.zap))} · ${r.n} visita${r.n===1?'':'s'}${r.ult?' · última '+br(r.ult):''}${r.gasto?' · gastou '+R$(r.gasto):''}${k>0?` · faltam ${k-(r.n%k)} p/ prêmio`:''}</div>${dado?`<div class="sm">Prêmio entregue em ${br(dado.data)}${dado.data===hoje()?` <button type="button" class="ghost" data-pdesf="${dado.id}">Desfazer entrega</button>`:''}</div>`:''}</div>
+  ${g&&PR?`<button type="button" data-pent="${esc(m.id)}">Prêmio entregue</button>`:''}
   ${r.hojeJa?`<div class="row"><span class="badge" style="background:var(--ok);color:#fff">Visita de hoje marcada</span><button class="ghost" data-desf="${esc(m.id)}">Desfazer</button></div>`:`<button class="y" data-abre="${esc(m.id)}">+ Visita hoje</button>`}
   <form class="vform hidden" id="vf_${esc(m.id)}" data-m="${esc(m.id)}"><div class="vgrid"><label>Nº da comanda<input name="comanda" inputmode="numeric" required></label><label>Valor da conta (R$)<input name="valor" inputmode="decimal" placeholder="0,00" required></label><label>Pessoas na mesa<input name="pessoas" type="number" min="1" max="40" value="2" required></label></div><p class="sm vcalc">Mínimo de ${real(MIN())} por pessoa.</p><button class="y" type="submit">Confirmar visita</button></form></li>`}
 const MIN=()=>+(CFG.minimo_pessoa||150);
 const real=v=>(+v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-const num=v=>+String(v||'').replace(/\./g,'').replace(',','.')||0;
+// Lê 350,50 e 350.50 como o mesmo valor; 1.250 e 1.250,00 são mil duzentos e cinquenta. Não entendeu = 0.
+const num=v=>{let t=String(v||'').replace(/R\$|\s/g,'');const c=t.lastIndexOf(','),p=t.lastIndexOf('.');
+  if(c>=0&&p>=0)t=c>p?t.replace(/\./g,'').replace(',','.'):t.replace(/,/g,'');
+  else if(c>=0)t=t.replace(',','.');
+  else if(/^\d{1,3}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');
+  return/^\d+(\.\d{0,2})?$/.test(t)?+t:0};
 function vcalc(f){const v=num(f.valor.value),p=+f.pessoas.value||0,el=f.querySelector('.vcalc'),b=f.querySelector('button');
-  if(!v||!p){el.className='sm vcalc';el.textContent=`Mínimo de ${real(MIN())} por pessoa.`;b.disabled=true;return}
-  const pp=v/p,ok=pp>=MIN();el.className='vcalc msg '+(ok?'ok':'bad');el.textContent=ok?`${real(pp)} por pessoa. Pode marcar a visita.`:`${real(pp)} por pessoa. Abaixo do mínimo de ${real(MIN())}: não conta como visita.`;b.disabled=!ok||!f.comanda.value.trim()}
+  if(!v||!p){const ruim=!v&&f.valor.value.trim();el.className=ruim?'vcalc msg bad':'sm vcalc';el.textContent=ruim?'Não entendi o valor. Escreva assim: 350,50':`Mínimo de ${real(MIN())} por pessoa.`;b.disabled=true;return}
+  const pp=v/p,ok=pp>=MIN();el.className='vcalc msg '+(ok?'ok':'bad');const conta=`Conta de ${real(v)}, ${p} pessoa${p>1?'s':''}: ${real(pp)} por pessoa.`;el.textContent=ok?`${conta} Pode marcar a visita.`:`${conta} Abaixo do mínimo de ${real(MIN())}: não conta como visita.`;b.disabled=!ok||!f.comanda.value.trim()}
 document.addEventListener('input',e=>{const f=e.target.closest('.vform');if(f)vcalc(f)});
 document.addEventListener('submit',async e=>{const f=e.target.closest('.vform');if(!f)return;e.preventDefault();vcalc(f);const b=f.querySelector('button');if(b.disabled)return;b.disabled=true;
   const{error}=await sb.from('visitas').insert({membro:f.dataset.m,data:hoje(),comanda:f.comanda.value.trim(),valor:num(f.valor.value),pessoas:+f.pessoas.value});
   if(error){const el=f.querySelector('.vcalc');el.className='vcalc msg bad';el.textContent=/minimo/.test(error.message)?`Abaixo do mínimo de ${real(MIN())} por pessoa.`:/duplicate|unique/.test(error.message)?'A visita de hoje já foi marcada.':'Não salvou. Tente de novo.';b.disabled=false;return}
   await carregar()});
-function mesa(){const q=$('busca').value.trim().toLowerCase(),qd=dig(q);
+function mesa(){const q=semAc($('busca').value.trim()),qd=dig(q);
   if(!q){$('achados').innerHTML='';return}
-  const r=M.filter(m=>m.nome.toLowerCase().includes(q)||(qd.length>=3&&m.zap.includes(qd))).slice(0,12);
+  const r=M.filter(m=>semAc(m.nome).includes(q)||(qd.length>=3&&m.zap.includes(qd))).slice(0,12);
   $('achados').innerHTML=r.length?r.map(linha).join(''):'<li class="sm">Não achei. Cadastre abaixo.</li>'}
 $('busca').addEventListener('input',mesa);
 
@@ -267,8 +279,8 @@ function painel(){const h=hoje(),s7=addD(h,-6),s30=addD(h,-29),tot=M.length,volt
   const dias=Array.from({length:14},(_,i)=>addD(h,i-13)),c=dias.map(d=>V.filter(v=>v.data===d).length),mx=Math.max(1,...c);
   $('barras').innerHTML=dias.map((d,i)=>`<div class="row" style="gap:8px;flex-wrap:nowrap;margin:3px 0"><span class="sm" style="width:46px;flex:none">${br(d).slice(0,5)}</span><div style="flex:1;background:var(--line);border-radius:6px;height:20px"><div style="width:${c[i]/mx*100}%;background:var(--y);height:100%;border-radius:6px"></div></div><b style="width:28px;text-align:right">${c[i]}</b></div>`).join('')}
 
-function membros(){const q=$('fbusca').value.trim().toLowerCase(),o=$('ford').value,s30=addD(hoje(),-30);
-  let r=M.map(m=>({m,...resumo(m)})).filter(x=>!q||x.m.nome.toLowerCase().includes(q)||(dig(q)&&x.m.zap.includes(dig(q))));
+function membros(){const q=semAc($('fbusca').value.trim()),o=$('ford').value,s30=addD(hoje(),-30);
+  let r=M.map(m=>({m,...resumo(m)})).filter(x=>!q||semAc(x.m.nome).includes(q)||(dig(q)&&x.m.zap.includes(dig(q))));
   if(o==='s')r=r.filter(x=>x.ult&&x.ult<s30);
   r.sort(o==='g'?(a,b)=>b.gasto-a.gasto:o==='v'?(a,b)=>b.n-a.n:o==='r'?(a,b)=>(b.m.criado_em||'').localeCompare(a.m.criado_em||''):o==='s'?(a,b)=>a.ult.localeCompare(b.ult):(a,b)=>a.m.nome.localeCompare(b.m.nome));
   $('tb').innerHTML=r.map(x=>`<tr><td>${esc(x.m.nome)}</td><td>${esc(fone(x.m.zap))}</td><td>${x.m.aniv?x.m.aniv.slice(3)+'/'+x.m.aniv.slice(0,2):''}</td><td>${x.n}</td><td>${R$(x.gasto)}</td><td>${x.ticket?R$(x.ticket):''}</td><td>${x.aniv||''}</td><td>${br(x.ult)}</td><td>${br((x.m.criado_em||'').slice(0,10))}</td><td>${esc(x.m.endereco||'')}</td></tr>`).join('')||'<tr><td colspan="10" class="sm">Nenhum membro.</td></tr>'}
@@ -276,6 +288,9 @@ $('fbusca').addEventListener('input',membros);$('ford').addEventListener('change
 function tudo(){mesa();painel();membros()}
 
 let ocup=false;
+document.addEventListener('click',async e=>{const b=e.target.closest('button[data-pent],button[data-pdesf]');if(!b||ocup)return;ocup=true;b.disabled=true;
+  const r=b.dataset.pent?await sb.rpc('entregar_premio',{p_membro:b.dataset.pent}):await sb.from('premios').delete().eq('id',b.dataset.pdesf);
+  ocup=false;if(r.error||(b.dataset.pent&&!['ok','sem_premio'].includes(r.data))){b.disabled=false;b.textContent='Não salvou. Toque de novo';return}await carregar()});
 document.addEventListener('click',async e=>{const ab=e.target.closest('button[data-abre]');if(ab){const f=$('vf_'+ab.dataset.abre);f.classList.toggle('hidden');if(!f.classList.contains('hidden')){vcalc(f);f.comanda.focus()}return}
   const b=e.target.closest('button[data-vis],button[data-desf],button[data-end],button[data-rst]');if(!b||ocup)return;e.preventDefault();ocup=true;b.disabled=true;let r;
   if(b.dataset.vis)r=await sb.from('visitas').insert({membro:b.dataset.vis,data:hoje()});
@@ -301,7 +316,7 @@ async function carregaReservas(){const{data,error}=await sb.from('reservas').sel
   $('rres').textContent=`${ativas.length} reserva(s) · ${pes} pessoas${lim!=null?` de ${lim} lugares`:''} · ${conf} confirmada(s) pelo cliente`;
   const[a,m,d]=$('rd').value.split('-');
   $('rlista').innerHTML=data.length?data.map(r=>{const t=encodeURIComponent(`Oi, ${r.nome.split(' ')[0]}! Aqui é do Musta. Confirmando sua reserva para ${d}/${m} às ${r.hora.slice(0,5).replace(':','h')}, ${(r.mesas||[]).length?listaM(r.mesas)+', ':''}mesa para ${r.pessoas} pessoa${r.pessoas>1?'s':''}. A mesa fica guardada até 30 minutos depois do horário. Você confirma? Responda SIM, ou avise se não puder vir.`);
-    return `<li id="res_${r.id}"><div><div class="nm">${esc(r.hora.slice(0,5))} · ${esc(r.nome)} · ${r.pessoas} pessoa${r.pessoas>1?'s':''}${(r.mesas||[]).length?`<span class="mesas-tag">${esc(listaM(r.mesas))}</span>`:''} ${r.cliente_confirmou?'<span class="badge" style="background:var(--ok);color:#fff">Cliente confirmou</span>':r.avisado?'<span class="badge">Aguardando resposta</span>':''}</div><div class="sm">${esc(fone(r.zap))}${r.obs?' · '+esc(r.obs):''} · <b>${esc(ST[r.status]||r.status)}</b></div></div>
+    return `<li id="res_${r.id}"><div><div class="nm">${esc(r.hora.slice(0,5))} · ${esc(r.nome)} · ${r.pessoas} pessoa${r.pessoas>1?'s':''}${(r.mesas||[]).length?`<span class="mesas-tag">${esc(listaM(r.mesas))}</span>`:''} ${r.cliente_confirmou?'<span class="badge" style="background:var(--ok);color:#fff">Cliente confirmou</span>':r.avisado?'<span class="badge">Aguardando resposta</span>':''}${temPremio(r.zap)?` <span class="badge">Tem prêmio: ${esc(CFG.premio||'o prêmio')}</span>`:''}</div><div class="sm">${esc(fone(r.zap))}${r.obs?' · '+esc(r.obs):''} · <b>${esc(ST[r.status]||r.status)}</b></div></div>
     <div class="row">${TEM_MESAS&&r.status!=='cancelada'?`<button class="y" data-pmesa="${r.id}">${(r.mesas||[]).length?'Trocar mesa':'Pôr na mesa'}</button>`:''}${r.status==='confirmada'&&!r.cliente_confirmou?`<a class="btn y" data-avis="${r.id}" href="https://wa.me/55${esc(r.zap)}?text=${t}" target="_blank" rel="noopener">${r.avisado?'Mandar de novo':'Mandar confirmação'}</a><button class="ghost" data-conf="${r.id}">Cliente confirmou</button>`:''}${r.status==='confirmada'?`<button class="ghost" data-etq="${r.id}">Etiqueta</button>`:''}${['chegou','nao_veio','cancelada'].filter(s=>s!==r.status).map(s=>`<button class="ghost" data-rst="${r.id}" data-st="${s}">${ST[s]}</button>`).join('')}</div></li>`}).join(''):'<li class="sm">Nenhuma reserva neste dia.</li>';desenhaRM();ETIQUETAS.previa()}
 ETIQUETAS.ligar(()=>RES,r=>M.some(m=>m.zap===dig(r.zap)&&m.aniv===r.data.slice(5)));
 document.addEventListener('click',async e=>{const a=e.target.closest('a[data-avis]');if(a){await sb.from('reservas').update({avisado:true}).eq('id',a.dataset.avis);carregaReservas();return}

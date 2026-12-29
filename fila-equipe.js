@@ -23,8 +23,9 @@ function sugere(livres,fila,o){
   return{sugestoes:r,semGente:[...sobra].sort((a,b)=>a-b)}}
 window.MustaFilaRegras={opcoes,sugere,cap};
 
-window.MustaFila=function({sb,esc,fone,dig,hoje,cfg,lug,membros}){
+window.MustaFila=function({sb,esc,fone,dig,hoje,cfg,lug,membros,temPremio=()=>false,premioTxt=()=>''}){
 const $=i=>document.getElementById(i),C=window.MUSTA||{},pad=n=>String(n).padStart(2,'0');
+const selo=z=>z&&temPremio(z)?`<span class="badge">Tem prêmio: ${esc(premioTxt())}</span>`:'';
 const lista=ms=>{const a=[...ms].sort((x,y)=>x-y).map(pad);return a.length>1?'mesas '+a.slice(0,-1).join(', ')+' e '+a.at(-1):'mesa '+a[0]};
 const Lista=ms=>lista(ms).replace('mesa','Mesa'),pes=n=>`${n} pessoa${n>1?'s':''}`,pri=s=>s.trim().split(/\s+/).slice(0,/^(fam[ií]lia|seu|dona|sr\.?|sra\.?|dr\.?|dra\.?)\s/i.test(s.trim())?2:1).join(' ');
 const espera=m=>m<1?'chegou agora':m<60?`há ${m} min`:`há ${Math.floor(m/60)}h${pad(m%60)}`;
@@ -69,18 +70,18 @@ function agora(){const e=esperando().filter(f=>!f.mesas.length),s=sugere(livres(
   el.innerHTML=s.sugestoes.map(({g,mesas,jeito})=>{const k=mesas.join(),t=cap(mesas,L),frente=e.filter(x=>x.criado_em<g.criado_em&&!s.sugestoes.some(y=>y.g.id===x.id));
     const pq=jeito==='sobrou'?'Ninguém na fila é do tamanho exato desta mesa.':frente.length?`Passa na frente de ${frente.length} grupo${frente.length>1?'s que precisam':' que precisa'} de mesa de outro tamanho.`:'É a vez deste grupo.';
     const out=TROCA===k?e.filter(x=>x.id!==g.id&&x.pessoas<=t):[];
-    return `<div class="fq-sug"><div class="fq-mesa"><b>${mesas.map(pad).join('+')}</b><span>${t} lugares</span></div><div class="fq-quem"><div class="nm">${esc(g.nome)}</div><div>${pes(g.pessoas)}, ${espera(g.min)}, ${pos.get(g.id)}º da fila</div><div class="sm">${pq}</div></div>
+    return `<div class="fq-sug"><div class="fq-mesa"><b>${mesas.map(pad).join('+')}</b><span>${t} lugares</span></div><div class="fq-quem"><div class="nm">${esc(g.nome)}</div>${selo(g.zap)}<div>${pes(g.pessoas)}, ${espera(g.min)}, ${pos.get(g.id)}º da fila</div><div class="sm">${pq}</div></div>
     <div class="fq-bt"><button type="button" class="y" data-fq="chama" data-id="${g.id}" data-m="${k}">Chamar ${esc(pri(g.nome))}</button><button type="button" class="ghost" data-fq="troca" data-m="${k}" aria-expanded="${TROCA===k}">Dar para outro</button></div>
     ${TROCA===k?`<div class="fq-outros">${out.length?out.map(x=>`<button type="button" class="ghost" data-fq="chama" data-id="${x.id}" data-m="${k}">${esc(pri(x.nome))}, ${pes(x.pessoas)}, ${espera(x.min)}</button>`).join(''):'<span class="sm">Ninguém mais na fila cabe aqui.</span>'}</div>`:''}</div>`}).join('')
     +(s.semGente.length>6||(s.semGente.length&&!e.length)?`<p class="fq-vazio">${s.semGente.length>6?`${s.semGente.length} mesas livres`:`${Lista(s.semGente)} livre${s.semGente.length>1?'s':''}`}${e.length?', e ninguém que falta sentar cabe nelas.':' e ninguém na fila. Quem chegar pode sentar direto.'}</p>`:s.semGente.length?`<p class="fq-vazio">${Lista(s.semGente)} livre${s.semGente.length>1?'s':''}, e ninguém na fila cabe ${s.semGente.length>1?'nelas':'nela'} agora.</p>`:'')}
 
 function chama(){const c=chamados();$('fq_chb').classList.toggle('hidden',!c.length);
   $('fq_ch').innerHTML=c.map(f=>{const m=Math.max(0,Math.floor((Date.now()-new Date(f.chamado_em))/60000)),t=encodeURIComponent(`Oi, ${pri(f.nome)}! Sua mesa no Musta está pronta: ${lista(f.mesas)}. Venha até o portão e fale o seu nome.`);
-    return `<li><div class="fq-mesa k"><b>${f.mesas.map(pad).join('+')}</b></div><div class="fq-quem"><div class="nm">${esc(f.nome)}</div><div>${pes(f.pessoas)}, chamado ${espera(m).replace('chegou agora','agora')}</div></div>
+    return `<li><div class="fq-mesa k"><b>${f.mesas.map(pad).join('+')}</b></div><div class="fq-quem"><div class="nm">${esc(f.nome)}</div>${selo(f.zap)}<div>${pes(f.pessoas)}, chamado ${espera(m).replace('chegou agora','agora')}</div></div>
     <div class="fq-bt"><button type="button" class="y" data-fq="sentou" data-id="${f.id}">Sentou</button>${f.zap?`<a class="btn ghost" href="https://wa.me/55${esc(f.zap)}?text=${t}" target="_blank" rel="noopener">Avisar no WhatsApp</a>`:''}<button type="button" class="ghost" data-fq="voltar" data-id="${f.id}">Voltar para a fila</button><button type="button" class="ghost" data-fq="desistiu" data-id="${f.id}">Desistiu</button></div></li>`}).join('')}
 
 function filaL(){const e=esperando();
-  $('fq_l').innerHTML=e.length?e.map((f,i)=>{const ab=abertaDe===f.id;return `<li><button type="button" class="fq-linha" data-fq="abre" data-id="${f.id}" aria-expanded="${ab}"><span class="fq-pos">${i+1}</span><span class="fq-quem"><span class="nm">${esc(f.nome)}</span><span class="sm">${espera(f.min)}${f.origem==='site'?', entrou pelo site':f.origem==='equipe'?', sem celular':''}${f.zap&&membros().some(m=>m.zap===f.zap)?', do Clube':''}${f.mesas.length?`, <b>${lista(f.mesas)} guardada${f.mesas.length>1?'s':''}</b>`:''}</span></span><span class="fq-pes" aria-label="${pes(f.pessoas)}">${f.pessoas}<small>${f.pessoas>1?'pessoas':'pessoa'}</small></span></button>
+  $('fq_l').innerHTML=e.length?e.map((f,i)=>{const ab=abertaDe===f.id;return `<li><button type="button" class="fq-linha" data-fq="abre" data-id="${f.id}" aria-expanded="${ab}"><span class="fq-pos">${i+1}</span><span class="fq-quem"><span class="nm">${esc(f.nome)}</span>${selo(f.zap)}<span class="sm">${espera(f.min)}${f.origem==='site'?', entrou pelo site':f.origem==='equipe'?', sem celular':''}${f.zap&&membros().some(m=>m.zap===f.zap)?', do Clube':''}${f.mesas.length?`, <b>${lista(f.mesas)} guardada${f.mesas.length>1?'s':''}</b>`:''}</span></span><span class="fq-pes" aria-label="${pes(f.pessoas)}">${f.pessoas}<small>${f.pessoas>1?'pessoas':'pessoa'}</small></span></button>
     ${ab?`<div class="fq-bt"><span class="fq-pm"><button type="button" data-fq="menos" data-id="${f.id}" aria-label="Menos uma pessoa">−</button><b>${f.pessoas}</b><button type="button" data-fq="mais" data-id="${f.id}" aria-label="Mais uma pessoa">+</button></span><button type="button" class="y" data-fq="pick" data-id="${f.id}">Escolher mesa</button><button type="button" class="ghost" data-fq="desistiu" data-id="${f.id}">Desistiu</button>${f.zap?`<span class="sm">${esc(fone(f.zap))}</span>`:''}</div>`:''}</li>`}).join(''):'<li class="fq-vazio">Ninguém na fila.</li>'}
 
 function mapa(){const p=presas(PICK&&PICK.id),lv=new Set(livres()),L=lug(),oc=new Map([...p].map(([n,f])=>[n,pri(f.nome)]));RESV.forEach((r,n)=>{if(!oc.has(n))oc.set(n,'reserva de '+pri(r.nome))});
@@ -123,6 +124,8 @@ $('fq_tx').onclick=fechaQR;addEventListener('keydown',e=>{if(e.key==='Escape'&&!
 $('fq_fecha').onclick=()=>abre(false);
 $('fq_sem').onclick=()=>{const f=$('fq_form');f.classList.toggle('hidden');if(!f.classList.contains('hidden'))$('fq_fn').focus()};
 // Cadastro no portão: põe na fila ou senta direto. O Clube só entra se o cliente disser que quer.
+// Digitou o WhatsApp de quem já é do Clube: avisa a recepção, com o prêmio se houver.
+$('fq_fz').oninput=()=>{const z=dig($('fq_fz').value),m=z.length>=10&&membros().find(x=>x.zap===z);$('fq_cli').innerHTML=m?`${esc(pri(m.nome))} já é do Clube. ${selo(z)}`:''};
 $('fq_fc').onchange=()=>$('fq_niv').classList.toggle('hidden',!$('fq_fc').checked);
 function lido(){const z=dig($('fq_fz').value),nome=$('fq_fn').value.trim(),clube=$('fq_fc').checked,d=$('fq_fd').value,m=$('fq_fm').value;
   if(nome.length<2)return aviso('Escreva o nome.',true);
@@ -132,7 +135,7 @@ function lido(){const z=dig($('fq_fz').value),nome=$('fq_fn').value.trim(),clube
   return{nome:nome.slice(0,80),zap:z,pessoas:Math.min(40,Math.max(1,+$('fq_fp').value||2)),clube,aniv:d&&m?m+'-'+d:null}}
 async function noClube(x){if(!x.clube)return'';const{error}=await sb.from('membros').insert({nome:x.nome,zap:x.zap,aniv:x.aniv,aceita_avisos:true,origem:'portao'});
   return !error?' Entrou no Clube.':error.code==='23505'?' Já era do Clube.':' O cadastro no Clube não salvou.'}
-const limpa=()=>{$('fq_form').reset();$('fq_niv').classList.add('hidden');$('fq_form').classList.add('hidden')};
+const limpa=()=>{$('fq_form').reset();$('fq_cli').innerHTML='';$('fq_niv').classList.add('hidden');$('fq_form').classList.add('hidden')};
 $('fq_form').addEventListener('submit',async e=>{e.preventDefault();const x=lido();if(!x||ocupado)return;ocupado=true;
   try{const{error}=await sb.from('fila').insert({nome:x.nome,zap:x.zap,pessoas:x.pessoas,origem:'equipe'});
     if(error)return aviso('Não salvou. Tente de novo.',true);const c=await noClube(x);limpa();aviso(`${pri(x.nome)} está na fila.${c}`);await carrega()}finally{ocupado=false}});
