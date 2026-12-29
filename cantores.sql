@@ -11,6 +11,7 @@ create table if not exists cantores (
   video text,
   recado text,
   nota text,
+  nao_chamar boolean not null default false,
   pix text,
   pix_nome text,
   origem text not null default 'site',
