@@ -108,6 +108,7 @@ begin
     if d <= hoje or d > hoje + 120 or not musica_dia_livre(d) then fora := fora || d; end if;
   end loop;
   if cardinality(fora) > 0 then return json_build_object('r','ocupada','datas',fora); end if;
+  if exists (select 1 from cantores where zap = z and nao_chamar) then return json_build_object('r','indisponivel'); end if;
   insert into cantores as k (nome, zap, instagram, formacao, estilo, video, recado, pix, pix_nome)
   values (left(trim(p_nome),80), z, nullif(left(trim(coalesce(p_instagram,'')),60),''), p_formacao,
     nullif(left(trim(coalesce(p_estilo,'')),80),''), nullif(left(trim(coalesce(p_video,'')),300),''), nullif(left(trim(coalesce(p_recado,'')),300),''), left(trim(p_pix),100), left(trim(p_pix_nome),80))

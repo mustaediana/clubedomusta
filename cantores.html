@@ -131,7 +131,7 @@ $('bt').onclick=async()=>{const v=i=>$(i).value.trim(),ds=[...SEL].sort(),b=$('b
   if(error||!data){$('cmsg').className='msg bad';$('cmsg').textContent='Não deu certo agora. Tente de novo.';return}
   if(data.r==='cardapio'){await agenda();mostraCard();$('cmsg').className='msg bad';$('cmsg').textContent='O cardápio acabou de mudar. Confira e dê o seu ok de novo.';return}
   if(data.r==='ocupada'){await agenda();tela('f');return erro(`${junta(data.datas.map(curta))} acabou de sair da agenda. Confira as datas e envie de novo.`)}
-  const T={nome:'Escreva seu nome artístico.',zap:'Confira o WhatsApp: DDD + número.',aceite:'Marque que aceita o contato pelo WhatsApp.',pix:'Confira a chave Pix e o nome de quem recebe.',formacao:'Diga se é solo, dupla, trio ou quarteto.',datas:'Escolha de 1 a 10 datas.',limite:'Você já tem muitas datas em análise. Espere a resposta do Musta para pedir mais.',cheio:'Recebemos muitos pedidos hoje. Tente amanhã.'};
+  const T={indisponivel:'Essas datas não estão disponíveis no momento.',nome:'Escreva seu nome artístico.',zap:'Confira o WhatsApp: DDD + número.',aceite:'Marque que aceita o contato pelo WhatsApp.',pix:'Confira a chave Pix e o nome de quem recebe.',formacao:'Diga se é solo, dupla, trio ou quarteto.',datas:'Escolha de 1 a 10 datas.',limite:'Você já tem muitas datas em análise. Espere a resposta do Musta para pedir mais.',cheio:'Recebemos muitos pedidos hoje. Tente amanhã.'};
   if(data.r!=='ok'){tela('f');return erro(T[data.r]||'Não deu certo agora. Tente de novo.')}
   guarda(data.lote);const t=junta(ds.map(curta));$('ptxt').textContent=t;
   $('pzap').href=zapCasa(`Oi! Aqui é ${v('nome')}. Li o cardápio de cantor, estou de acordo e pedi pelo site para tocar no Musta: ${t}.`);

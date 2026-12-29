@@ -109,7 +109,7 @@ $('v-musica').addEventListener('click',async e=>{const b=e.target.closest('[data
   else if(a==='veio')await grava(T('musica_pedidos').update({veio:true}).eq('id',id),'Marcado que veio. Agora é só pagar.');
   else if(a==='paga')await grava(T('musica_pedidos').update({pago_em:new Date().toISOString()}).eq('id',id),'Marcado como pago.');
   else if(a==='despaga')await grava(T('musica_pedidos').update({pago_em:null}).eq('id',id),'Voltou para a pagar.');
-  else if(a==='nao')await grava(T('cantores').update({nao_chamar:true}).eq('id',id),'Pronto. Os pedidos desse cantor não aparecem mais para a equipe. Para desfazer, use "Voltar a chamar" no cadastro.');
+  else if(a==='nao')await grava(T('cantores').update({nao_chamar:true}).eq('id',id),'Pronto. Esse cantor não consegue mais pedir data, e os pedidos dele saíram da lista. Para desfazer, use "Voltar a chamar" no cadastro.');
   else if(a==='sim')await grava(T('cantores').update({nao_chamar:false}).eq('id',id),'Esse cantor voltou para a lista.');
   else if(a==='abrefecha')await grava(T('musica_dias').upsert({data:SEL,aberto:!noite(SEL)}),'Salvo.');
   else if(a==='sem'){const i=+b.dataset.i,s=new Set(CFG.musica_semana||[]);s.has(i)?s.delete(i):s.add(i);await grava(T('config').update({musica_semana:[...s].sort()}).eq('id',1),'Dias salvos.')}
