@@ -19,10 +19,10 @@ create table if not exists cantores (
 );
 create table if not exists musica_cardapio (versao serial primary key, conteudo jsonb not null, criado_em timestamptz not null default now());
 insert into musica_cardapio (conteudo) select '{
-"solo":["Frango crocante","Aipim com parmesão","Bife de fígado acebolado","Jiló recheado","Jiló fatiado","Salada (monte a sua, com frango grelhado)","Batata cheddar e bacon","Kids de frango grelhado","Queijo coalho","Caldo de mocotó"],
-"grupo":["Camarão maluco","Quarteto mineiro","Carne de sol (fritas ou aipim)","Kieber + batata frita","Torresmo rolo + queijo coalho","Bife de fígado acebolado"],
-"bebidas":["Suco jarra: manga, acerola ou maracujá","Suco copo: manga, acerola ou maracujá","Refrigerante 600 ml: Coca-Cola ou Guaraná","Lata: Coca-Cola ou Guaraná","Água sem gás","H2O","Red Bull"],
-"regras":["Por conta da casa é só o que está neste cardápio.","Tudo que você pegar por fora é cobrado à parte.","Disponibilizamos uma comida e uma bebida para o cantor.","O couvert de acompanhantes é cobrado.","A água sem gás não é cobrada, só não pode ser desperdiçada."]}'::jsonb
+"solo":["Isca","Batata com cheddar e bacon","Gurjão","Barriguinha","Prato kids","Saladas"],
+"grupo":["Carne de sol","Isca com fritas","Gurjão com fritas","Quarteto mineiro","Pratos individuais"],
+"bebidas":["Água à vontade","1 refrigerante ou suco para acompanhar a refeição"],
+"regras":["Por conta da casa é só o que está neste cardápio.","O que for pedido e não estiver no cardápio será cobrado à parte."]}'::jsonb
 where not exists (select 1 from musica_cardapio);
 create table if not exists musica_pedidos (
   id bigserial primary key,
