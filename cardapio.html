@@ -240,6 +240,13 @@ textarea.cx{resize:vertical;min-height:74px}
 .sac p{color:var(--txt);font-size:15px;line-height:1.35}
 .sac .qtd{justify-self:end}
 .tot{display:flex;justify-content:space-between;font-size:22px;font-weight:700;padding-top:16px}
+.emb{display:flex;justify-content:space-between;font-size:17px;color:var(--txt);padding-top:14px}.emb+.tot{padding-top:6px}
+.dg-meio .pg{margin-top:18px}
+.pix{border:2px solid var(--y,#FDC51C);border-radius:12px;padding:14px;margin-top:14px;font-size:16px}
+.pix .pv{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:10px}.pix .pv b{font-size:21px}
+.pix .pc{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:var(--soft);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.pix .pc div{flex:1;min-width:150px}.pix small{display:block;font-size:14px;color:var(--txt)}.pix #pxk{font-size:18px;font-weight:600;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
+.pix button{background:var(--ink);color:#fff;border-radius:99px;font-size:16px;font-weight:600;min-height:46px;padding:10px 18px}
 .recado{background:#FFF3CC;border-radius:12px;padding:12px 14px;margin-top:16px;font-size:16px}
 .erro{color:#A3180F;font-weight:600;margin-top:8px}
 .ret-prato{margin-top:24px;display:inline-block;background:var(--ink);color:#fff}
@@ -279,7 +286,7 @@ textarea.cx{resize:vertical;min-height:74px}
 <header class="topo" id="topo"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Musta, página inicial"><img src="img/logo-preto.png" alt="musta"></a>
   <label class="campo"><span class="sr">Pesquisar</span><input type="search" class="busca" placeholder="Pesquisar" autocomplete="off"><svg width="20" height="20"><use href="#lupa"/></svg></label>
-  <nav id="nav"><a href="#principal" class="aqui">Cardápio</a><a href="reservas.html#rform">Reservas</a><a href="reservas.html#fila">Fila de espera</a><a href="reservas.html#fclube">Clube do Musta</a><a href="#retirar" id="nret" class="menor" hidden>Pedir para retirar</a></nav>
+  <nav id="nav"><a href="#principal" class="aqui">Cardápio</a><a href="#retirar" id="nret" hidden>Fazer meu pedido</a><a href="reservas.html#rform">Reservas</a><a href="reservas.html#fila">Fila de espera</a><a href="reservas.html#fclube">Clube do Musta</a></nav>
   <a class="reserva" href="reservas.html#rform">Reservar</a>
   <button class="abre-menu" id="abre" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
@@ -420,7 +427,7 @@ function rota(clique){
   document.querySelectorAll('.busca').forEach(b=>b.value='');
   $('topo').classList.remove('aberto');$('abre').setAttribute('aria-expanded',false);
   let h=decodeURIComponent(location.hash.slice(1));
-  if(h==='retirar'){liga(true);TELA='';h='principal';barra()}
+  if(h==='retirar'||h==='pedido'){liga(true);TELA='';h='principal';barra()}
   if(h.startsWith('prato-')){const i=IDX.find(x=>x._s===h.slice(6));if(i){prato(i);TELA='prato';const t=$('menus');scrollTo({top:document.querySelector('.prato').getBoundingClientRect().top+scrollY-$('topo').offsetHeight});return}}
   let m=MENUS.find(m=>m.id===h),alvo=null;
   if(!m&&h){m=MENUS.find(m=>m.cats.some(c=>slug(c)===h));alvo=h;if(h==='aniversario')m=MENUS[3];if(h==='queridinhos'||h==='carnes')m=MENUS[0]}
@@ -442,7 +449,7 @@ $('abre').onclick=()=>{const on=$('topo').classList.toggle('aberto');$('abre').s
 /* ---------- Pedir para retirar: sacola no próprio aparelho e envio pelo WhatsApp do Musta. Regras em config.js > RETIRADA ---------- */
 const RT=M.RETIRADA||{},ZAP=String(M.WHATSAPP||'').replace(/\D/g,'');
 RT.ATIVA=!!(RT.ATIVA&&ZAP);
-let PEDINDO=false,SAC=[],DIAS=M.DIAS_ESPECIAIS||{},QUEM={nome:'',hora:'',obs:''},ENVIADO=false;
+let PEDINDO=false,SAC=[],DIAS=M.DIAS_ESPECIAIS||{},QUEM={nome:'',hora:'',obs:'',pix:true},ENVIADO=false;
 const guarda=()=>{try{localStorage.setItem('musta-sacola',JSON.stringify({q:Date.now(),SAC,nome:QUEM.nome}))}catch(e){}};
 const vai=i=>RT.ATIVA&&(i.preco!=null||!!i.op)&&!(RT.FORA_CATEGORIAS||[]).includes(i._c)&&!(RT.FORA_ITENS||[]).includes(i.nome);
 const naovai='<span class="naovai">Só no salão</span>';
@@ -465,8 +472,15 @@ function situacao(){const n=agora(),m=n.getUTCHours()*60+n.getUTCMinutes(),de=mi
   return {aberto:false,volta:'em breve'}}
 
 const soma=()=>SAC.reduce((a,x)=>a+x.p*x.q,0),conta=()=>SAC.reduce((a,x)=>a+x.q,0);
+/* embalagem: por 'prato' (bebida não conta) ou por 'pedido'; sem POR no config.js, não soma nada */
+const BEB=['Vinhos','Cervejas','Sem álcool','Drinks','Drinks instagramáveis','Doses'],EMB=RT.EMBALAGEM||{};
+const pratos=()=>SAC.filter(x=>!BEB.includes((IDX.find(i=>i._s===x.s)||{})._c)).reduce((a,x)=>a+x.q,0);
+const embala=()=>EMB.POR==='prato'?pratos()*EMB.VALOR:EMB.POR==='pedido'&&pratos()?EMB.VALOR:0,total=()=>soma()+embala();
+/* Pix: só aparece com a chave preenchida no config.js */
+const PIX=(RT.PIX||{}).CHAVE||'',pix=()=>!!PIX&&QUEM.pix;
+const blocoPix=()=>`<div class="pix"><p class="pv"><span>Valor do Pix</span><b>${real(total())}</b></p><div class="pc"><div><small>Chave Pix${RT.PIX.NOME?` · ${esc(RT.PIX.NOME)}`:''}</small><b id="pxk">${esc(PIX)}</b></div><button type="button" data-copia>Copiar chave</button></div><p>Pague depois que o Musta confirmar o pedido e mande o comprovante na mesma conversa do WhatsApp.</p></div>`;
 function barra(){const n=conta(),s=situacao();
-  $('btx').innerHTML=n?`${n} ${n>1?'itens':'item'} na sacola<small>${real(soma())}</small>`:s.aberto?'Toque no + para escolher<small>Você retira e paga no Musta</small>':`Pedidos voltam ${s.volta}<small>Já pode escolher e deixar na sacola</small>`;
+  $('btx').innerHTML=n?`${n} ${n>1?'itens':'item'} na sacola<small>${real(soma())}</small>`:s.aberto?'Toque no + para escolher<small>Você retira no Musta</small>':`Pedidos voltam ${s.volta}<small>Já pode escolher e deixar na sacola</small>`;
   $('bver').hidden=!n;$('bsai').hidden=!!n}
 function refaz(){const q=$('topo').querySelector('.busca').value,y=scrollY;if(TELA==='busca')procura(q);else if(TELA!=='prato')lista(ATUAL);barra();scrollTo({top:y,behavior:'instant'})}
 function liga(on){if(on&&!RT.ATIVA)return;PEDINDO=on;document.body.classList.toggle('pedindo',on)}
@@ -496,23 +510,26 @@ $('dgi').addEventListener('submit',e=>{e.preventDefault();const {p,d,falta}=lido
 
 /* sacola */
 function texto(){const s=situacao();
-  return [RT.TESTE?'*TESTE DO SITE, NÃO É PEDIDO*':'','*Pedido para retirar no Musta*','',...SAC.map(x=>`*${x.q}x ${x.nome}*${x.d.length?` (${x.d.join(', ')})`:''}: ${real(x.p*x.q)}${x.obs?`\n   Obs.: ${x.obs}`:''}`),'',`*Total dos itens: ${real(soma())}*`,'',`Nome: ${QUEM.nome.trim()}`,`Retirada hoje: ${QUEM.hora?hfala(QUEM.hora):'assim que ficar pronto'}`,...(QUEM.obs.trim()?[`Recado: ${QUEM.obs.trim()}`]:[]),'','Pagamento na retirada. Aguardo a confirmação do Musta.'].join('\n').replace(/\u00a0/g,' ').replace(/^\n/,'')}
+  return [RT.TESTE?'*TESTE DO SITE, NÃO É PEDIDO*':'','*Pedido para retirar no Musta*','',...SAC.map(x=>`*${x.q}x ${x.nome}*${x.d.length?` (${x.d.join(', ')})`:''}: ${real(x.p*x.q)}${x.obs?`\n   Obs.: ${x.obs}`:''}`),'',...(embala()?[`Embalagem: ${real(embala())}`]:[]),`*Total: ${real(total())}*`,'',`Nome: ${QUEM.nome.trim()}`,`Retirada hoje: ${QUEM.hora?hfala(QUEM.hora):'assim que ficar pronto'}`,...(QUEM.obs.trim()?[`Recado: ${QUEM.obs.trim()}`]:[]),'',...(pix()?[`Pagamento: Pix, chave ${PIX}`,'','O pedido só vale depois que o Musta confirmar aqui. Depois da confirmação, faço o Pix e mando o comprovante nesta conversa.']:['Pagamento: na retirada','','O pedido só vale depois que o Musta confirmar aqui.'])].join('\n').replace(/\u00a0/g,' ').replace(/^\n/,'')}
 const link=()=>`https://wa.me/55${ZAP}?text=${encodeURIComponent(texto())}`;
 const alcool=()=>SAC.some(x=>{const i=IDX.find(i=>i._s===x.s);return i&&['Vinhos','Cervejas','Drinks','Drinks instagramáveis','Doses'].includes(i._c)});
 function sacola(){const s=situacao();if(!SAC.length){$('dgs').close();refaz();return}
   if(s.aberto&&QUEM.hora&&!s.horas.includes(QUEM.hora))QUEM.hora='';
-  $('dgs').innerHTML=`<div class="dg-topo"><h2 id="dgst">Seu pedido para retirar</h2><button type="button" class="fecha" data-fecha aria-label="Fechar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  $('dgs').innerHTML=`<div class="dg-topo"><h2 id="dgst">${ENVIADO?'Falta a confirmação':'Seu pedido para retirar'}</h2><button type="button" class="fecha" data-fecha aria-label="Fechar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
   <div class="dg-meio"><ul class="sac">${SAC.map((x,k)=>`<li><div><h3>${esc(x.nome)}</h3>${x.d.length?`<p>${esc(x.d.join(', '))}</p>`:''}${x.obs?`<p>Obs.: ${esc(x.obs)}</p>`:''}<span class="preco">${real(x.p*x.q)}</span></div><div class="qtd"><button type="button" data-k="${k}" data-d="-1" aria-label="${x.q>1?'Diminuir':'Tirar'} ${esc(x.nome)}">−</button><b>${x.q}</b><button type="button" data-k="${k}" data-d="1" aria-label="Aumentar ${esc(x.nome)}">+</button></div></li>`).join('')}</ul>
-  <p class="tot"><span>Total</span><span>${real(soma())}</span></p>
-  ${s.aberto?`<label class="rot" for="qn">Seu nome</label><input class="cx" id="qn" autocomplete="name" maxlength="60" value="${esc(QUEM.nome)}">
+  ${embala()?`<p class="emb"><span>Embalagem</span><span>${real(embala())}</span></p>`:''}<p class="tot"><span>Total</span><span>${real(total())}</span></p>
+  ${ENVIADO?`<p class="recado"><b>Envie a mensagem no WhatsApp e espere o Musta confirmar.</b> O pedido só vale depois da confirmação.</p>${pix()?blocoPix():''}`:s.aberto?`<label class="rot" for="qn">Seu nome</label><input class="cx" id="qn" autocomplete="name" maxlength="60" value="${esc(QUEM.nome)}">
   <label class="rot" for="qh">Que horas você vem buscar hoje?</label><select class="cx" id="qh"><option value="">Assim que ficar pronto</option>${s.horas.map(h=>`<option value="${h}"${h===QUEM.hora?' selected':''}>${hfala(h)}</option>`).join('')}</select>
   <label class="rot" for="qo">Recado para a equipe (opcional)</label><input class="cx" id="qo" maxlength="140" value="${esc(QUEM.obs)}">
-  <p class="recado">O pedido vale depois que o Musta confirmar no WhatsApp. Você paga quando vier buscar, na ${esc(String(M.ENDERECO||'').split(',').slice(0,2).join(','))}.${alcool()?' Bebida alcoólica só para maiores de 18 anos, com documento.':''}</p><p class="erro" id="ers" role="alert"></p>`
+  ${PIX?`<fieldset class="pg"><legend>Como você quer pagar?</legend><label class="esc"><input type="radio" name="pg" value="pix"${QUEM.pix?' checked':''}><span>Pix</span></label><label class="esc"><input type="radio" name="pg" value="la"${QUEM.pix?'':' checked'}><span>Quando eu for buscar</span></label></fieldset><div id="pxb"${QUEM.pix?'':' hidden'}>${blocoPix()}</div>`:''}
+  <p class="recado">O pedido só vale depois que o Musta confirmar no WhatsApp. Retire na ${esc(String(M.ENDERECO||'').split(',').slice(0,2).join(','))}.${alcool()?' Bebida alcoólica só para maiores de 18 anos, com documento.':''}</p><p class="erro" id="ers" role="alert"></p>`
   :`<p class="recado"><b>Agora a retirada está fechada.</b> Os pedidos voltam ${s.volta}. Sua sacola fica guardada neste aparelho.</p>`}</div>
   <div class="dg-pe">${ENVIADO?`<a class="denovo" target="_blank" rel="noopener" href="${esc(link())}">Abrir de novo</a><button type="button" class="amarelo" data-limpa>Já enviei, limpar</button>`:s.aberto?`<a class="amarelo" id="manda" target="_blank" rel="noopener" href="${esc(link())}">Enviar pelo WhatsApp</a>`:`<button type="button" class="amarelo" data-fecha>Continuar escolhendo</button>`}</div>`;
   if(!$('dgs').open)$('dgs').showModal()}
-$('dgs').addEventListener('input',e=>{const t=e.target;if(t.id==='qn')QUEM.nome=t.value;if(t.id==='qh')QUEM.hora=t.value;if(t.id==='qo')QUEM.obs=t.value;guarda();if($('manda'))$('manda').href=link();if($('ers'))$('ers').textContent=''});
-$('dgs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');
+$('dgs').addEventListener('input',e=>{const t=e.target;if(t.id==='qn')QUEM.nome=t.value;if(t.id==='qh')QUEM.hora=t.value;if(t.id==='qo')QUEM.obs=t.value;if(t.name==='pg'){QUEM.pix=t.value==='pix';$('pxb').hidden=!QUEM.pix}guarda();if($('manda'))$('manda').href=link();if($('ers'))$('ers').textContent=''});
+async function copia(b){let ok=false;try{await navigator.clipboard.writeText(PIX);ok=true}catch(e){const g=getSelection(),q=document.createRange();q.selectNodeContents($('pxk'));g.removeAllRanges();g.addRange(q);try{ok=document.execCommand('copy')}catch(e){}}
+  b.textContent=ok?'Chave copiada':'Segure a chave para copiar';if(ok)setTimeout(()=>{b.textContent='Copiar chave'},2500)}
+$('dgs').addEventListener('click',e=>{const cp=e.target.closest('[data-copia]');if(cp){copia(cp);return}const b=e.target.closest('[data-k]');
   if(b){const x=SAC[b.dataset.k];x.q=Math.min(30,x.q+ +b.dataset.d);if(x.q<1)SAC.splice(b.dataset.k,1);ENVIADO=false;guarda();sacola();barra();return}
   if(e.target.closest('[data-limpa]')){SAC=[];ENVIADO=false;QUEM.obs='';QUEM.hora='';guarda();liga(false);$('dgs').close();refaz();return}
   if(e.target.closest('#manda')){
