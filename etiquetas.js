@@ -1,11 +1,12 @@
 // Etiquetas adesivas das reservas (impressora térmica do caixa). Uma reserva por etiqueta, só preto.
 // A medida do rolo fica guardada no computador que imprime (localStorage), não no banco.
 window.ETIQUETAS=(()=>{
-  const PADRAO={w:40,h:20,cols:1,gap:2},CHAVE='musta_etiqueta',$=id=>document.getElementById(id);
+  const PADRAO={w:60,h:40,cols:1,gap:2},CHAVE='musta_etiqueta',$=id=>document.getElementById(id);
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
   const lim=(v,a,b,p)=>{v=parseFloat(String(v).replace(',','.'));return v>=a&&v<=b?v:p};
   const limpa=c=>({w:lim(c.w,20,110,PADRAO.w),h:lim(c.h,12,150,PADRAO.h),cols:Math.round(lim(c.cols,1,4,1)),gap:lim(c.gap,0,10,PADRAO.gap)});
-  const medida=()=>{try{return limpa({...PADRAO,...JSON.parse(localStorage.getItem(CHAVE)||'{}')})}catch{return{...PADRAO}}};
+  // 40 x 20 era o palpite antigo; o rolo do caixa é 60 x 40 (foto de 29/12).
+  const medida=()=>{try{const g=JSON.parse(localStorage.getItem(CHAVE)||'{}');if(g.w===40&&g.h===20){delete g.w;delete g.h}return limpa({...PADRAO,...g})}catch{return{...PADRAO}}};
   const guarda=m=>{try{localStorage.setItem(CHAVE,JSON.stringify(m))}catch{}};
 
   // "MARIA clara souza" -> "Maria"; se houver outra Maria no dia, "Maria Souza".
@@ -30,12 +31,16 @@ window.ETIQUETAS=(()=>{
     return{msg:meu?'Feliz aniversário!':algum?'Hoje é dia de festa!':'',obs:resto.length===ped.length?obsDe(r):resto.join(', ')}}
   function uma(r,nome,m){const u=Math.min(m.w/40,m.h/20),mx=1.8*u,util=m.w-2*mx,f=festa(r),ob=f.obs?'Obs.: '+f.obs:'';
     const ot=ob?Math.min(2*u,util*.97/larg(ob)):0,duas=ob&&ot<1.7*u,to=duas?1.7*u:ot; // observação: uma linha, ou duas com letra menor
-    const curta=ob&&m.h/u<24; // etiqueta baixa com observação: fica só uma frase, para nada encostar
-    const tam=Math.min(m.h*(duas?.25:ob?.29:f.msg&&/[gjpqyç]/.test(nome)?.25:.3),util*.97/larg(nome)),ms=(r.mesas||[]).map(Number).sort((a,b)=>a-b);
+    const ms=(r.mesas||[]).map(Number).sort((a,b)=>a-b);
     const l1=r.hora.slice(0,5).replace(':','h').replace('h00','h')+' · '+r.pessoas+(r.pessoas>1?' pessoas':' pessoa'),l2=ms.length?(ms.length>1?'Mesas ':'Mesa ')+ms.join('+'):'';
-    const lp=Math.min(2.2*u,(util-12.6*u)*.97/Math.max(larg(l1),larg(l2)));
-    const fr=`<div class="etq-m${f.msg?' etq-f':''}">${f.msg||'Que bom ter você aqui!'}</div>`;
-    return `<div class="etq" style="width:${m.w}mm;height:${m.h}mm;padding:${.9*u}mm ${mx}mm;--u:${u}mm">${curta&&f.msg?fr:'<div class="etq-m">Boas-vindas ao Musta,</div>'}<div class="etq-n" style="font-size:${tam.toFixed(2)}mm">${esc(nome)}</div>${curta?'':fr}<div class="etq-p"><img src="img/logo-preto.png" alt="Musta"><span style="font-size:${lp.toFixed(2)}mm">${esc(l1)}${l2?'<br>'+esc(l2):''}</span></div>${ob?`<div class="etq-o${duas?' etq-o2':''}" style="font-size:${to.toFixed(2)}mm">${esc(ob)}</div>`:''}</div>`}
+    const lp=Math.min((m.h/u>=24?2.7:2.2)*u,(util-12.6*u)*.97/Math.max(larg(l1),larg(l2)));
+    // O nome é o destaque: fica com toda a altura que sobra e vai até a largura da etiqueta, em uma ou duas linhas.
+    const pv=(m.h/u>=24?1:.7)*u,resto=2*pv+.75*u+Math.max(2.6*u,lp*1.08*(l2?2:1))+to*1.1*(duas?2:ob?1:0)+.9*u,topo=f.msg?3.1*u:2.4*u;
+    const p=nome.split(' '),desce=/[gjpqyç]/.test(p.at(-1)),cabe=H=>{const um=Math.min(H/(desce?1.3:1.1),util*.98/larg(nome)),dois=p.length>1?Math.min(H/(desce?2.4:2.2),util*.98/Math.max(larg(p[0]),larg(p.slice(1).join(' ')))):0;return dois>um*1.05?[dois,p[0]+'\n'+p.slice(1).join(' ')]:[um,nome]};
+    // A segunda frase só entra se não tirar tamanho do nome.
+    let[tam,txt]=cabe(m.h-resto-topo);const c2=cabe(m.h-resto-2.4*u-(f.msg?3.3:2.6)*u),duasFrases=c2[0]>=tam*.99;if(duasFrases)[tam,txt]=c2;
+    const fr=`<div class="etq-m${f.msg?' etq-f':''}">${f.msg||'Que bom ter você aqui!'}</div>`,bv='<div class="etq-m">Boas-vindas ao Musta,</div>';
+    return `<div class="etq" style="width:${m.w}mm;height:${m.h}mm;padding:${pv}mm ${mx}mm;--u:${u}mm">${f.msg&&!duasFrases?fr:bv}<div class="etq-n" style="font-size:${tam.toFixed(2)}mm">${esc(txt).replace('\n','<br>')}</div>${duasFrases?fr:''}<div class="etq-p"><img src="img/logo-preto.png" alt="Musta"><span style="font-size:${lp.toFixed(2)}mm">${esc(l1)}${l2?'<br>'+esc(l2):''}</span></div>${ob?`<div class="etq-o${duas?' etq-o2':''}" style="font-size:${to.toFixed(2)}mm">${esc(ob)}</div>`:''}</div>`}
   function html(lista,m,todas){const ns=nomes(todas||lista),ref=todas||lista,et=lista.map(r=>uma(r,ns[ref.indexOf(r)],m));let h='';
     for(let i=0;i<et.length;i+=m.cols)h+=`<div class="etq-pg" style="gap:${m.gap}mm">${et.slice(i,i+m.cols).join('')}</div>`;return h}
   const fontes=()=>Promise.race([Promise.all(['500 20px Poppins','600 20px Poppins'].map(f=>document.fonts.load(f,'Aã'))).catch(()=>{}),new Promise(r=>setTimeout(r,3000))]);
