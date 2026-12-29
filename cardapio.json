@@ -96,7 +96,13 @@
      "nome": "Carne de Sol (fritas ou aipim)",
      "preco": 114.9,
      "desc": "Carne de sol de baby beef, salteada na manteiga de garrafa e finalizada com cebola.",
-     "foto": "img/p/carne-de-sol.webp"
+     "foto": "img/p/carne-de-sol.webp",
+     "escolha": [
+      [
+       "Batata frita",
+       "Aipim"
+      ]
+     ]
     },
     {
      "cod": "141",
@@ -178,7 +184,13 @@
       }
      ],
      "desc": "Acompanha batata frita, feijão tropeiro, arroz branco e salada de maionese ou vinagrete.",
-     "foto": "img/p/refeicao-chapa.webp"
+     "foto": "img/p/refeicao-chapa.webp",
+     "escolha": [
+      [
+       "Salada de maionese",
+       "Vinagrete"
+      ]
+     ]
     },
     {
      "cod": "",
@@ -229,19 +241,37 @@
      "preco": 218.9,
      "desc": "Picanha em tiras, queijo coalho e batata frita ou aipim. Acompanha goiabada caseira.",
      "top": true,
-     "foto": "img/p/trio2.webp"
+     "foto": "img/p/trio2.webp",
+     "escolha": [
+      [
+       "Batata frita",
+       "Aipim"
+      ]
+     ]
     },
     {
      "cod": "2000",
      "nome": "Chapa de Picanha",
      "preco": 172.9,
-     "desc": "Acompanha fritas ou aipim e molho especial."
+     "desc": "Acompanha fritas ou aipim e molho especial.",
+     "escolha": [
+      [
+       "Batata frita",
+       "Aipim"
+      ]
+     ]
     },
     {
      "cod": "242",
      "nome": "Chapa de Baby Beef",
      "preco": 139.9,
-     "desc": "Acompanha fritas ou aipim e molho especial."
+     "desc": "Acompanha fritas ou aipim e molho especial.",
+     "escolha": [
+      [
+       "Batata frita",
+       "Aipim"
+      ]
+     ]
     },
     {
      "cod": "106",
@@ -296,13 +326,33 @@
      "cod": "111",
      "nome": "Kids Frango Grelhado",
      "preco": 49.9,
-     "desc": "Kids: arroz, feijão em calda, batata frita e salada de alface e tomate. Proteína empanada ou purê no lugar da batata: + R$ 4,00."
+     "desc": "Kids: arroz, feijão em calda, batata frita e salada de alface e tomate. Proteína empanada ou purê no lugar da batata: + R$ 4,00.",
+     "extra": [
+      {
+       "n": "Proteína empanada",
+       "p": 4.0
+      },
+      {
+       "n": "Purê no lugar da batata",
+       "p": 4.0
+      }
+     ]
     },
     {
      "cod": "112",
      "nome": "Kids Mignon Grelhado",
      "preco": 75.9,
-     "desc": "Kids: arroz, feijão em calda, batata frita e salada de alface e tomate. Proteína empanada ou purê no lugar da batata: + R$ 4,00."
+     "desc": "Kids: arroz, feijão em calda, batata frita e salada de alface e tomate. Proteína empanada ou purê no lugar da batata: + R$ 4,00.",
+     "extra": [
+      {
+       "n": "Proteína empanada",
+       "p": 4.0
+      },
+      {
+       "n": "Purê no lugar da batata",
+       "p": 4.0
+      }
+     ]
     }
    ]
   },

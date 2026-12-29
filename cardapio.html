@@ -172,18 +172,89 @@ footer .aviso{grid-column:1/-1;border-top:1px solid #453B2B;padding-top:22px;col
 }
 @media(min-width:901px){.reserva{display:none}}
 @media(prefers-reduced-motion:no-preference){.cartao img,.menus img{transition:scale .35s}.cartao{overflow:hidden}.cartao:hover img,.menus a:hover img{scale:1.05}}
+/* fundo da lista: amarelo do Musta, com os cartões brancos por cima (escolha da Ediana, 29/12) */
+html{--fundo:var(--y);--sobre:#3A2E17;--risco:#DDA60A;--marcador:var(--ink)}
+body,.trilho{background:var(--fundo)}
+.trilho{border-color:var(--risco)}
+.trilho a{color:var(--sobre)}
+.trilho a.on{border-color:var(--marcador)}
+.conv,.cat .sub,.vazio,.prato .desc,.prato .volta,.prato .cod{color:var(--sobre)}
+.prato .ops li{border-color:var(--risco)}
+.vinho,.linhas{background:#fff;border-color:transparent;box-shadow:0 6px 18px rgba(60,42,0,.09)}
+.linhas{border-radius:16px;padding:6px 22px}
+.linhas li:last-child{border-bottom:0}
+.prato .foto,.prato .chips span,.menus .adega{background:#fff}
+.niver{background:var(--ink);color:#fff}
+.niver h2{color:var(--y)}
+.l1 .preco,.op b{flex:none}
+@media(max-width:900px){.linhas{padding:4px 16px}.linhas p{padding-right:0}}
+/* pedir para retirar */
+.abre-ret{display:flex;width:fit-content;align-items:center;gap:10px;margin:20px auto 0;background:var(--ink);color:#fff;border-radius:99px;padding:12px 22px;font-weight:600;font-size:17px}
+.abre-ret svg{color:var(--y)}
+.grade li,.vinhos li{position:relative}
+.mais1{display:none;flex:none;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--ink);color:#fff}
+.mais1.tem{background:var(--y);color:var(--ink);font-weight:700;font-size:17px}
+.pedindo .mais1{display:grid}
+.grade .mais1{position:absolute;right:8px;aspect-ratio:1;top:8px;box-shadow:0 0 0 3px #fff}
+.vinhos .mais1{position:absolute;right:10px;bottom:10px;box-shadow:0 0 0 3px #fff}
+.pedindo .linhas .l1{align-items:center}
+.pedindo .linhas .l1 i{translate:none}
+.pedindo .linhas .so1{justify-content:space-between}
+.naovai{display:none;font-size:14px;color:var(--txt);font-weight:400}
+.pedindo .naovai{display:block}
+.grade .naovai{font-size:13px}
+.barra{position:fixed;z-index:40;left:0;right:0;bottom:0;background:var(--ink);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:none}
+.pedindo .barra{display:block}
+.barra>div{display:flex;align-items:center;gap:12px;max-width:760px;margin:auto}
+.barra p{flex:1;line-height:1.25;font-size:16px}
+.barra small{display:block;color:#CFC5B3;font-size:14px}
+.barra .sair{color:#fff;text-decoration:underline;text-underline-offset:3px;padding:12px 4px;font-size:16px}
+.amarelo{background:var(--y);color:var(--ink);border-radius:99px;padding:13px 22px;font-weight:700;font-size:17px;text-align:center}
+.pedindo footer{padding-bottom:120px}
+dialog{border:0;padding:0;color:var(--ink);background:#fff;width:min(520px,100%);max-width:none;max-height:min(88dvh,760px);border-radius:22px;overflow:hidden;margin:auto}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(27,20,10,.6)}
+.dg-topo{display:flex;align-items:flex-start;gap:12px;padding:20px 20px 12px}
+.dg-topo h2{flex:1;font-size:25px;line-height:1.1}
+.fecha{flex:none;display:grid;place-items:center;width:44px;height:44px;margin:-8px -10px 0 0}
+.dg-meio{overflow-y:auto;overscroll-behavior:contain;padding:0 20px 18px;flex:1}
+.dg-pe{padding:14px 20px calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;gap:14px;align-items:center}
+.dg-pe .amarelo{flex:1}
+.dg-meio .txt{color:var(--txt);margin-bottom:6px}
+.dg-meio fieldset{border:0;margin:18px 0 0;padding:0}
+.dg-meio legend,.dg-meio .rot{font-weight:600;font-size:18px;padding:0;display:block;margin-bottom:4px}
+.dg-meio .esc{display:flex;align-items:center;gap:12px;min-height:46px;border-bottom:1px solid var(--line);cursor:pointer}
+.esc input{width:22px;height:22px;accent-color:var(--ink);margin:0;flex:none}
+.esc span{flex:1}
+.cx{display:block;width:100%;border:1px solid #BDB5A6;border-radius:12px;padding:12px 14px;font-size:16px;background:#fff;color:var(--ink);font-family:inherit}
+textarea.cx{resize:vertical;min-height:74px}
+.dg-meio .rot{margin-top:18px}
+.qtd{display:flex;align-items:center;gap:4px;border:1px solid #BDB5A6;border-radius:99px;flex:none}
+.qtd button{width:44px;height:44px;display:grid;place-items:center;font-size:24px;line-height:1}
+.qtd b{min-width:22px;text-align:center;font-variant-numeric:tabular-nums}
+.sac li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center}
+.sac h3{font-size:18px;font-weight:600;line-height:1.2}
+.sac p{color:var(--txt);font-size:15px;line-height:1.35}
+.sac .qtd{justify-self:end}
+.tot{display:flex;justify-content:space-between;font-size:22px;font-weight:700;padding-top:16px}
+.recado{background:#FFF3CC;border-radius:12px;padding:12px 14px;margin-top:16px;font-size:16px}
+.erro{color:#A3180F;font-weight:600;margin-top:8px}
+.ret-prato{margin-top:24px;display:inline-block;background:var(--ink);color:#fff}
+.dg-pe .denovo{flex:none;text-decoration:underline;text-underline-offset:3px;padding:12px 0}
+@media(max-width:640px){dialog{margin:auto 0 0;width:100%;border-radius:22px 22px 0 0}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="bg" viewBox="0 0 64 24"><path fill="currentColor" d="M32 9c-3-6-10-8-15-5-4 2-6 6-11 6-3 0-5-2-6-3 0 6 5 12 13 12 9 0 14-5 19-8 5 3 10 8 19 8 8 0 13-6 13-12-1 1-3 3-6 3-5 0-7-4-11-6-5-3-12-1-15 5z"/></symbol>
+  <symbol id="sacola" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="M5 8h14l1 12H4zM8.5 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></symbol>
   <symbol id="lupa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M15.5 15.5 21 21M10.5 17a6.5 6.5 0 1 0 0-13 6.5 6.5 0 0 0 0 13z"/></symbol>
 </defs></svg>
 
 <header class="topo" id="topo"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Musta, página inicial"><img src="img/logo-preto.png" alt="musta"></a>
   <label class="campo"><span class="sr">Pesquisar</span><input type="search" class="busca" placeholder="Pesquisar" autocomplete="off"><svg width="20" height="20"><use href="#lupa"/></svg></label>
-  <nav id="nav"><a href="#principal" class="aqui">Cardápio</a><a href="index.html#reservas">Reservas</a><a href="index.html#fila">Fila de espera</a><a href="index.html#clube">Clube do Musta</a></nav>
+  <nav id="nav"><a href="#principal" class="aqui">Cardápio</a><a href="#retirar" id="nret" hidden>Pedir para retirar</a><a href="index.html#reservas">Reservas</a><a href="index.html#fila">Fila de espera</a><a href="index.html#clube">Clube do Musta</a></nav>
   <a class="reserva" href="index.html#reservas">Reservar</a>
   <button class="abre-menu" id="abre" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
 </div></header>
@@ -211,6 +282,10 @@ footer .aviso{grid-column:1/-1;border-top:1px solid #453B2B;padding-top:22px;col
   <div><b>Venha para o Musta</b><a href="index.html#reservas">Reservar mesa</a><br><a href="index.html#fila">Entrar na fila de espera</a><br><a href="index.html#clube">Clube do Musta</a></div>
   <p class="aviso">Preços em reais. Couvert artístico de R$ 10,00 por pessoa em dias de música ao vivo. Beba com moderação. Proibida a venda de bebidas alcoólicas para menores de 18 anos.</p>
 </div></footer>
+
+<div class="barra" id="barra"><div><p id="btx" aria-live="polite"></p><button type="button" class="sair" id="bsai">Sair do pedido</button><button type="button" class="amarelo" id="bver" hidden>Ver sacola</button></div></div>
+<dialog id="dgi" aria-labelledby="dgit"></dialog>
+<dialog id="dgs" aria-labelledby="dgst"></dialog>
 
 <script src="config.js"></script>
 <script>
@@ -240,12 +315,12 @@ function garrafa(t){
   const c={espumante:['#1f2a1c','#e9d28a','#d4b25a'],rose:['#e8a4a0','#f5e6d8','#c9726c'],branco:['#c9cf9a','#f4efdc','#9aa060'],tinto:['#2a0d14','#efe3cc','#7a1f2c']}[t]||['#2a0d14','#efe3cc','#7a1f2c'];
   return `<svg viewBox="0 0 60 200" aria-hidden="true"><path d="M24 4h12v40c0 8 14 16 14 34v110c0 5-4 8-8 8H18c-4 0-8-3-8-8V78c0-18 14-26 14-34z" fill="${c[0]}"/><rect x="23" y="2" width="14" height="22" rx="2" fill="${t==='espumante'?'#d4b25a':'#1a1611'}"/><rect x="12" y="104" width="36" height="52" rx="3" fill="${c[1]}"/><rect x="12" y="112" width="36" height="5" fill="${c[2]}"/><path d="M30 128c-6 0-8 4-8 6 3-1 5-2 8-5 3 3 5 4 8 5 0-2-2-6-8-6z" fill="${c[2]}"/></svg>`}
 const vidro=i=>i.garrafa?`<img src="${esc(i.garrafa)}" alt="Garrafa de ${esc(i.nome)}">`:garrafa(i.tipo);
-const cartao=i=>`<li><a class="cartao" href="#prato-${i._s}"><img src="${esc(mini(i.foto))}" alt="" width="520" height="455" loading="lazy"><span class="tx"><b>${esc(i.nome)}</b>${preco(i)}</span></a></li>`;
-const linha=i=>`<li><div class="l1"><span>${esc(i.nome)}</span>${i.preco!=null?`<i></i><span class="preco">${real(i.preco)}</span>`:''}</div>${i.desc?`<p>${esc(i.desc)}</p>`:''}${(i.op||[]).map(o=>`<div class="op"><span>${esc(o.n)}</span><i></i><b>${real(o.p)}</b></div>`).join('')}</li>`;
+const cartao=i=>`<li><a class="cartao" href="#prato-${i._s}"><img src="${esc(mini(i.foto))}" alt="" width="520" height="455" loading="lazy"><span class="tx"><b>${esc(i.nome)}</b>${preco(i)}${vai(i)?'':naovai}</span></a>${mais(i)}</li>`;
+const linha=i=>`<li><div class="l1${i.preco!=null?'':' so1'}"><span>${esc(i.nome)}</span>${i.preco!=null?`<i></i><span class="preco">${real(i.preco)}</span>`:''}${mais(i)}</div>${vai(i)?'':naovai}${i.desc?`<p>${esc(i.desc)}</p>`:''}${(i.op||[]).map(o=>`<div class="op"><span>${esc(o.n)}</span><i></i><b>${real(o.p)}</b></div>`).join('')}</li>`;
 const bloco=l=>{const f=l.filter(i=>i.foto),s=l.filter(i=>!i.foto);return (f.length?`<ul class="grade">${f.map(cartao).join('')}</ul>`:'')+(s.length?`<ul class="linhas">${s.map(linha).join('')}</ul>`:'')};
 const partes=d=>{const k=d.indexOf('. ');return k<0?[d.split(' · '),'']:[d.slice(0,k).split(' · '),d.slice(k+2)]};
 const chips=l=>`<div class="chips">${l.map(x=>`<span>${esc(x[0].toUpperCase()+x.slice(1))}</span>`).join('')}</div>`;
-const vinho=i=>{const [t,d]=partes(i.desc);return `<li><a class="vinho" href="#prato-${i._s}"><div><h4>${esc(i.nome)}</h4><p>${esc(d.split('Combina com')[0])}</p><span class="preco">${real(i.preco)}</span>${chips(t)}</div><div class="garrafa">${vidro(i)}</div></a></li>`};
+const vinho=i=>{const [t,d]=partes(i.desc);return `<li><a class="vinho" href="#prato-${i._s}"><div><h4>${esc(i.nome)}</h4><p>${esc(d.split('Combina com')[0])}</p><span class="preco">${real(i.preco)}</span>${chips(t)}</div><div class="garrafa">${vidro(i)}</div></a>${mais(i)}</li>`};
 
 function secao(c){
   if(c.nome==='Drinks de aniversário')return `<section class="niver" id="aniversario"><div><h2>É seu aniversário?</h2><p>${esc(c.sub)}</p></div>${c.itens.map(i=>`<div><h3>${esc(i.nome)}</h3><ul>${(i.desc||'').split(' · ').map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</section>`;
@@ -268,7 +343,7 @@ function lista(m){
   const cs=m.cats.map(n=>D.cats.find(c=>c.nome===n)).filter(Boolean);
   const top=m.id==='principal'?IDX.filter(i=>i.top&&i.foto&&m.cats.includes(i._c)):[];
   const abas=[...(top.length?[['queridinhos','Queridinhos da casa']]:[]),...cs.map(c=>c.nome==='Drinks de aniversário'?['aniversario','Aniversário']:[slug(c.nome),c.nome])];
-  $('tela').innerHTML=`<p class="wrap conv">${esc(m.conv)}</p>`+
+  $('tela').innerHTML=`<p class="wrap conv">${esc(m.conv)}</p>`+(RT.ATIVA&&!PEDINDO?`<button type="button" class="abre-ret" data-ret><svg width="22" height="22" aria-hidden="true"><use href="#sacola"/></svg>Pedir para retirar no local</button>`:'')+
     (abas.length>1?`<nav class="trilho" aria-label="Categorias"><div class="wrap" id="abas">${abas.map(([h,n],k)=>`<a href="#${h}"${k?'':' class="on"'}>${esc(n)}</a>`).join('')}</div></nav>`:'')+
     `<div class="wrap">`+(top.length?`<section class="cat" id="queridinhos"><h2>Queridinhos da casa</h2><ul class="grade">${top.map(cartao).join('')}</ul></section>`:'')+cs.map(secao).join('')+`</div>`;
   marca()}
@@ -281,7 +356,7 @@ function prato(i){
   <div class="duas"><div class="foto${i._c==='Vinhos'?' garrafao':''}">${i.video?`<video src="${esc(i.video)}" poster="${esc(i.foto)}" muted loop playsinline autoplay></video>`:i.foto?`<img src="${esc(i.foto)}" alt="${esc(i.nome)}">`:vidro(i)}</div>
   <div><p class="de">${esc(i._c)}</p><h1>${esc(i.nome)}</h1>${d?`<p class="desc">${esc(d)}</p>`:''}${t.length?chips(t):''}
   ${i.op?`<ul class="ops">${i.op.map(o=>`<li><span>${esc(o.n)}</span><span class="preco">${real(o.p)}</span></li>`).join('')}</ul>`:i.preco!=null?`<p class="valor">${real(i.preco)}</p>`:''}
-  ${i.cod?`<p class="cod">Peça ao garçom pelo nome ou pelo código ${esc(i.cod)}.</p>`:''}</div></div>
+  ${i.cod?`<p class="cod">Peça ao garçom pelo nome ou pelo código ${esc(i.cod)}.</p>`:''}${vai(i)?`<button type="button" class="amarelo ret-prato" data-mais="${esc(i._s)}">Pedir para retirar</button>`:''}</div></div>
   ${irmaos.length?`<section class="cat mais"><h2>Peça também</h2><ul class="grade">${irmaos.map(cartao).join('')}</ul></section>`:''}</div>`;
   const v=document.querySelector('.prato video');if(v&&matchMedia('(prefers-reduced-motion:reduce)').matches){v.autoplay=false;v.pause();v.controls=true}}
 
@@ -302,7 +377,8 @@ let TELA='';
 function rota(clique){
   document.querySelectorAll('.busca').forEach(b=>b.value='');
   $('topo').classList.remove('aberto');$('abre').setAttribute('aria-expanded',false);
-  const h=decodeURIComponent(location.hash.slice(1));
+  let h=decodeURIComponent(location.hash.slice(1));
+  if(h==='retirar'){liga(true);TELA='';h='principal';barra()}
   if(h.startsWith('prato-')){const i=IDX.find(x=>x._s===h.slice(6));if(i){prato(i);TELA='prato';const t=$('menus');scrollTo({top:document.querySelector('.prato').getBoundingClientRect().top+scrollY-$('topo').offsetHeight});return}}
   let m=MENUS.find(m=>m.id===h),alvo=null;
   if(!m&&h){m=MENUS.find(m=>m.cats.some(c=>slug(c)===h));alvo=h;if(h==='aniversario')m=MENUS[3];if(h==='queridinhos')m=MENUS[0]}
@@ -321,8 +397,100 @@ document.querySelectorAll('.busca').forEach(b=>b.addEventListener('input',()=>{c
 document.querySelectorAll('.busca').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Enter'){b.blur();document.querySelector('#tela .cat')?.scrollIntoView({behavior:suave()})}}));
 $('abre').onclick=()=>{const on=$('topo').classList.toggle('aberto');$('abre').setAttribute('aria-expanded',on)};
 
+/* ---------- Pedir para retirar: sacola no próprio aparelho e envio pelo WhatsApp do Musta. Regras em config.js > RETIRADA ---------- */
+const RT=M.RETIRADA||{},ZAP=String(M.WHATSAPP||'').replace(/\D/g,'');
+RT.ATIVA=!!(RT.ATIVA&&ZAP);
+let PEDINDO=false,SAC=[],DIAS=M.DIAS_ESPECIAIS||{},QUEM={nome:'',hora:'',obs:''},ENVIADO=false;
+const guarda=()=>{try{localStorage.setItem('musta-sacola',JSON.stringify({q:Date.now(),SAC,nome:QUEM.nome}))}catch(e){}};
+const vai=i=>RT.ATIVA&&(i.preco!=null||!!i.op)&&!(RT.FORA_CATEGORIAS||[]).includes(i._c)&&!(RT.FORA_ITENS||[]).includes(i.nome);
+const naovai='<span class="naovai">Só no salão</span>';
+const naSac=i=>SAC.filter(x=>x.s===i._s).reduce((a,x)=>a+x.q,0);
+const cruz='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>';
+const mais=i=>vai(i)?`<button type="button" class="mais1${naSac(i)?' tem':''}" data-mais="${esc(i._s)}" aria-label="Colocar ${esc(i.nome)} na sacola">${naSac(i)||cruz}</button>`:'';
+
+/* relógio de Linhares, mesmo que o celular esteja em outro fuso */
+function agora(){if(RT.AGORA)return new Date(RT.AGORA+':00Z');
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+  return new Date(`${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:00Z`)}
+const ymd=d=>d.toISOString().slice(0,10),min=h=>{const [a,b]=h.split(':');return a*60+ +b},hh=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'),hfala=h=>h.replace(':00','h').replace(':','h');
+const abre=d=>{const e=DIAS[ymd(d)];return e!=null?e:d.getUTCDay()>1};
+const NDIA=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+function situacao(){const n=agora(),m=n.getUTCHours()*60+n.getUTCMinutes(),de=min(RT.DE||'17:00'),ate=min(RT.ATE||'23:00');
+  if(abre(n)&&m>=de&&m<ate){const l=[];for(let t=Math.ceil((m+(RT.PREPARO_MIN||30))/15)*15;t<=ate;t+=15)l.push(hh(t));return {aberto:true,horas:l}}
+  for(let k=0;k<40;k++){const d=new Date(n);d.setUTCDate(d.getUTCDate()+k);if(abre(d)&&(k||m<de)){
+    const q=k===0?'hoje':k===1?'amanhã':`${NDIA[d.getUTCDay()]}, ${d.getUTCDate()}/${d.getUTCMonth()+1}`;
+    return {aberto:false,volta:`${q}, às ${hfala(hh(de))}`}}}
+  return {aberto:false,volta:'em breve'}}
+
+const soma=()=>SAC.reduce((a,x)=>a+x.p*x.q,0),conta=()=>SAC.reduce((a,x)=>a+x.q,0);
+function barra(){const n=conta(),s=situacao();
+  $('btx').innerHTML=n?`${n} ${n>1?'itens':'item'} na sacola<small>${real(soma())}</small>`:s.aberto?'Toque no + para escolher<small>Você retira e paga no Musta</small>':`Pedidos voltam ${s.volta}<small>Já pode escolher e deixar na sacola</small>`;
+  $('bver').hidden=!n;$('bsai').hidden=!!n}
+function refaz(){const q=$('topo').querySelector('.busca').value,y=scrollY;if(TELA==='busca')procura(q);else if(TELA!=='prato')lista(ATUAL);barra();scrollTo({top:y,behavior:'instant'})}
+function liga(on){if(on&&!RT.ATIVA)return;PEDINDO=on;document.body.classList.toggle('pedindo',on)}
+
+/* janela do item */
+let ITEM=null,QT=1;
+function abreItem(i){ITEM=i;QT=1;
+  $('dgi').innerHTML=`<form method="dialog" style="display:contents"><div class="dg-topo"><h2 id="dgit">${esc(i.nome)}</h2><button type="button" class="fecha" data-fecha aria-label="Fechar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="dg-meio">${i.desc?`<p class="txt">${esc(i._c==='Vinhos'?partes(i.desc)[1]:i.desc)}</p>`:''}${i.preco!=null?`<p class="preco">${real(i.preco)}</p>`:''}
+  ${i.op?`<fieldset><legend>Escolha uma opção</legend>${i.op.map((o,k)=>`<label class="esc"><input type="radio" name="op" value="${k}"><span>${esc(o.n)}</span><b class="preco">${real(o.p)}</b></label>`).join('')}</fieldset>`:''}
+  ${(i.escolha||[]).map((l,g)=>`<fieldset><legend>Escolha o acompanhamento</legend>${l.map((o,k)=>`<label class="esc"><input type="radio" name="e${g}" value="${k}"><span>${esc(o)}</span></label>`).join('')}</fieldset>`).join('')}
+  ${i.extra?`<fieldset><legend>Quer trocar?</legend>${i.extra.map((o,k)=>`<label class="esc"><input type="checkbox" name="x" value="${k}"><span>${esc(o.n)}</span><b class="preco">+ ${real(o.p)}</b></label>`).join('')}</fieldset>`:''}
+  <label class="rot" for="obsi">Alguma observação?</label><textarea class="cx" id="obsi" maxlength="140" placeholder="Ex.: sem cebola"></textarea><p class="erro" id="eri" role="alert"></p></div>
+  <div class="dg-pe"><div class="qtd"><button type="button" data-q="-1" aria-label="Diminuir">−</button><b id="qti" aria-live="polite">1</b><button type="button" data-q="1" aria-label="Aumentar">+</button></div><button type="submit" class="amarelo" id="poe"></button></div></form>`;
+  valorItem();$('dgi').showModal()}
+function lido(){const f=$('dgi').querySelector('form'),i=ITEM,d=[];let p=i.preco,falta='';
+  if(i.op){const k=f.elements.op.value;if(k==='')falta='Escolha uma opção para continuar.';else{p=i.op[k].p;d.push(i.op[k].n)}}
+  (i.escolha||[]).forEach((l,g)=>{const k=f.elements['e'+g].value;if(k==='')falta=falta||'Escolha o acompanhamento para continuar.';else d.push(l[k])});
+  (i.extra||[]).forEach((o,k)=>{if(f.querySelector(`[name=x][value="${k}"]`).checked){p+=o.p;d.push(o.n)}});
+  return {p,d,falta}}
+function valorItem(){const {p}=lido();$('qti').textContent=QT;$('poe').textContent=p!=null?`Adicionar · ${real(p*QT)}`:'Adicionar'}
+$('dgi').addEventListener('change',()=>{$('eri').textContent='';valorItem()});
+$('dgi').addEventListener('submit',e=>{e.preventDefault();const {p,d,falta}=lido();if(falta){$('eri').textContent=falta;$('eri').scrollIntoView({block:'nearest'});return}
+  const obs=$('obsi').value.trim(),n={s:ITEM._s,nome:ITEM.nome.replace(/ \((fritas ou aipim|monte a sua)\)/,''),d,obs,p,q:QT},ig=SAC.find(x=>x.s===n.s&&x.obs===obs&&x.d.join()===d.join());
+  if(ig)ig.q=Math.min(30,ig.q+QT);else SAC.push(n);
+  ENVIADO=false;guarda();liga(true);$('dgi').close();refaz()});
+
+/* sacola */
+function texto(){const s=situacao();
+  return [RT.TESTE?'*TESTE DO SITE, NÃO É PEDIDO*':'','*Pedido para retirar no Musta*','',...SAC.map(x=>`*${x.q}x ${x.nome}*${x.d.length?` (${x.d.join(', ')})`:''}: ${real(x.p*x.q)}${x.obs?`\n   Obs.: ${x.obs}`:''}`),'',`*Total dos itens: ${real(soma())}*`,'',`Nome: ${QUEM.nome.trim()}`,`Retirada hoje: ${QUEM.hora?hfala(QUEM.hora):'assim que ficar pronto'}`,...(QUEM.obs.trim()?[`Recado: ${QUEM.obs.trim()}`]:[]),'','Pagamento na retirada. Aguardo a confirmação do Musta.'].join('\n').replace(/\u00a0/g,' ').replace(/^\n/,'')}
+const link=()=>`https://wa.me/55${ZAP}?text=${encodeURIComponent(texto())}`;
+const alcool=()=>SAC.some(x=>{const i=IDX.find(i=>i._s===x.s);return i&&['Vinhos','Cervejas','Drinks','Drinks instagramáveis','Doses'].includes(i._c)});
+function sacola(){const s=situacao();if(!SAC.length){$('dgs').close();refaz();return}
+  if(s.aberto&&QUEM.hora&&!s.horas.includes(QUEM.hora))QUEM.hora='';
+  $('dgs').innerHTML=`<div class="dg-topo"><h2 id="dgst">Seu pedido para retirar</h2><button type="button" class="fecha" data-fecha aria-label="Fechar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="dg-meio"><ul class="sac">${SAC.map((x,k)=>`<li><div><h3>${esc(x.nome)}</h3>${x.d.length?`<p>${esc(x.d.join(', '))}</p>`:''}${x.obs?`<p>Obs.: ${esc(x.obs)}</p>`:''}<span class="preco">${real(x.p*x.q)}</span></div><div class="qtd"><button type="button" data-k="${k}" data-d="-1" aria-label="${x.q>1?'Diminuir':'Tirar'} ${esc(x.nome)}">−</button><b>${x.q}</b><button type="button" data-k="${k}" data-d="1" aria-label="Aumentar ${esc(x.nome)}">+</button></div></li>`).join('')}</ul>
+  <p class="tot"><span>Total</span><span>${real(soma())}</span></p>
+  ${s.aberto?`<label class="rot" for="qn">Seu nome</label><input class="cx" id="qn" autocomplete="name" maxlength="60" value="${esc(QUEM.nome)}">
+  <label class="rot" for="qh">Que horas você vem buscar hoje?</label><select class="cx" id="qh"><option value="">Assim que ficar pronto</option>${s.horas.map(h=>`<option value="${h}"${h===QUEM.hora?' selected':''}>${hfala(h)}</option>`).join('')}</select>
+  <label class="rot" for="qo">Recado para a equipe (opcional)</label><input class="cx" id="qo" maxlength="140" value="${esc(QUEM.obs)}">
+  <p class="recado">O pedido vale depois que o Musta confirmar no WhatsApp. Você paga quando vier buscar, na ${esc(String(M.ENDERECO||'').split(',').slice(0,2).join(','))}.${alcool()?' Bebida alcoólica só para maiores de 18 anos, com documento.':''}</p><p class="erro" id="ers" role="alert"></p>`
+  :`<p class="recado"><b>Agora a retirada está fechada.</b> Os pedidos voltam ${s.volta}. Sua sacola fica guardada neste aparelho.</p>`}</div>
+  <div class="dg-pe">${ENVIADO?`<a class="denovo" target="_blank" rel="noopener" href="${esc(link())}">Abrir de novo</a><button type="button" class="amarelo" data-limpa>Já enviei, limpar</button>`:s.aberto?`<a class="amarelo" id="manda" target="_blank" rel="noopener" href="${esc(link())}">Enviar pelo WhatsApp</a>`:`<button type="button" class="amarelo" data-fecha>Continuar escolhendo</button>`}</div>`;
+  if(!$('dgs').open)$('dgs').showModal()}
+$('dgs').addEventListener('input',e=>{const t=e.target;if(t.id==='qn')QUEM.nome=t.value;if(t.id==='qh')QUEM.hora=t.value;if(t.id==='qo')QUEM.obs=t.value;guarda();if($('manda'))$('manda').href=link();if($('ers'))$('ers').textContent=''});
+$('dgs').addEventListener('click',e=>{const b=e.target.closest('[data-k]');
+  if(b){const x=SAC[b.dataset.k];x.q=Math.min(30,x.q+ +b.dataset.d);if(x.q<1)SAC.splice(b.dataset.k,1);ENVIADO=false;guarda();sacola();barra();return}
+  if(e.target.closest('[data-limpa]')){SAC=[];ENVIADO=false;QUEM.obs='';QUEM.hora='';guarda();liga(false);$('dgs').close();refaz();return}
+  if(e.target.closest('#manda')){
+    if(!situacao().aberto){e.preventDefault();sacola();return}
+    if(!QUEM.nome.trim()){e.preventDefault();$('ers').textContent='Escreva seu nome para a equipe saber de quem é o pedido.';$('qn').focus();return}
+    $('manda').href=link();setTimeout(()=>{ENVIADO=true;sacola()},1500)}});
+$('dgs').addEventListener('close',()=>{ENVIADO=false;if(TELA)refaz()});
+document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-fecha]'))d.close()}));
+$('dgi').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){QT=Math.max(1,Math.min(30,QT+ +b.dataset.q));valorItem()}});
+document.addEventListener('click',e=>{const m=e.target.closest('[data-mais]');if(m){abreItem(IDX.find(i=>i._s===m.dataset.mais));return}
+  if(e.target.closest('[data-ret]')){liga(true);refaz()}});
+$('bver').onclick=sacola;$('bsai').onclick=()=>{liga(false);refaz()};
+if(RT.ATIVA){$('nret').hidden=false;
+  try{const g=JSON.parse(localStorage.getItem('musta-sacola')||'null');if(g){QUEM.nome=g.nome||'';if(Date.now()-g.q<12*36e5&&g.SAC.length)SAC=g.SAC}}catch(e){}
+  if(M.SUPABASE_URL&&M.SUPABASE_KEY)fetch(`${M.SUPABASE_URL}/rest/v1/dias_especiais?select=data,aberto&data=gte.${ymd(agora())}`,{headers:{apikey:M.SUPABASE_KEY}}).then(r=>r.ok?r.json():[]).then(l=>{DIAS={...DIAS,...Object.fromEntries(l.map(x=>[x.data,x.aberto]))};barra()}).catch(()=>{});
+  setInterval(()=>PEDINDO&&barra(),60000)}
+
 function inicia(d){D=d;const usados={};
   d.cats.forEach(c=>c.itens.forEach(i=>{let s=slug(i.nome.replace(/\(.*?\)/g,''));if(usados[s]!=null)s+='-'+(i.cod||slug(c.nome));usados[s]=1;i._s=s;i._c=c.nome;IDX.push(i)}));
+  SAC=SAC.filter(x=>{const i=IDX.find(i=>i._s===x.s);if(!i||!vai(i))return false;const b=i.op?i.op.find(o=>x.d.includes(o.n))?.p:i.preco;if(b==null)return false;x.p=b+(i.extra||[]).filter(o=>x.d.includes(o.n)).reduce((a,o)=>a+o.p,0);return true});if(SAC.length)liga(true);barra();
   rota(false)}
 if(window.CARDAPIO)inicia(window.CARDAPIO);
 else fetch('cardapio.json').then(r=>r.json()).then(inicia).catch(()=>{$('tela').innerHTML='<p class="vazio">O cardápio não carregou. Recarregue a página ou peça o cardápio ao garçom.</p>'});

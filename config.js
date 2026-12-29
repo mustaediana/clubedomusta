@@ -16,6 +16,11 @@ window.MUSTA = {
   JUNTAR_LADO: true,
   PEQUENAS_EM_COLUNA: false,
   PEQUENA_COM_4: true,
+  // Pedir para retirar pelo cardápio (o pedido abre pronto no WhatsApp). ATIVA:false esconde tudo.
+  // Só recebe pedido das DE às ATE, nos dias em que a casa abre. FORA_* = o que não sai para retirada.
+  RETIRADA: {ATIVA:true, DE:"17:00", ATE:"23:00", PREPARO_MIN:30,
+    FORA_CATEGORIAS:["Drinks instagramáveis","Drinks","Doses","Drinks de aniversário"],
+    FORA_ITENS:["Embalagem (un.)","Taça Suave Galiotto","Rolha (por garrafa)","Heineken 600 ml","Corona 600 ml","Stella Pure Gold 600 ml","Stella 600 ml","Original 600 ml","Brahma 600 ml"]},
   // Fila do portão: depois de quantos minutos casal ou pessoa sozinha também pega mesa de 4 (0 = sempre, pela ordem de chegada; null = nunca).
   FILA_MESA_MAIOR_MIN: 0,
   // Karaokê a mais, além da quinta: mês -> dias da semana (0 = domingo). Dezembro: terça também, todo ano.
