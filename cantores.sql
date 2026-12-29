@@ -22,7 +22,7 @@ insert into musica_cardapio (conteudo) select '{
 "solo":["Frango crocante","Aipim com parmesão","Bife de fígado acebolado","Jiló recheado","Jiló fatiado","Salada (monte a sua, com frango grelhado)","Batata cheddar e bacon","Kids de frango grelhado","Queijo coalho","Caldo de mocotó"],
 "grupo":["Camarão maluco","Quarteto mineiro","Carne de sol (fritas ou aipim)","Kieber + batata frita","Torresmo rolo + queijo coalho","Bife de fígado acebolado"],
 "bebidas":["Suco jarra: manga, acerola ou maracujá","Suco copo: manga, acerola ou maracujá","Refrigerante 600 ml: Coca-Cola ou Guaraná","Lata: Coca-Cola ou Guaraná","Água sem gás","H2O","Red Bull"],
-"regras":["Só pode pedir o que está neste cardápio.","Disponibilizamos uma comida e uma bebida para o cantor.","O couvert de acompanhantes é cobrado.","A água sem gás não é cobrada, só não pode ser desperdiçada."]}'::jsonb
+"regras":["Por conta da casa é só o que está neste cardápio.","Tudo que você pegar por fora é cobrado à parte.","Disponibilizamos uma comida e uma bebida para o cantor.","O couvert de acompanhantes é cobrado.","A água sem gás não é cobrada, só não pode ser desperdiçada."]}'::jsonb
 where not exists (select 1 from musica_cardapio);
 create table if not exists musica_pedidos (
   id bigserial primary key,
@@ -94,7 +94,7 @@ begin
   if length(z) not in (10,11) then return json_build_object('r','zap'); end if;
   if not coalesce(p_aceita,false) then return json_build_object('r','aceite'); end if;
   if length(trim(coalesce(p_pix,''))) < 5 or length(trim(coalesce(p_pix_nome,''))) < 2 then return json_build_object('r','pix'); end if;
-  if coalesce(p_formacao,'') not in ('Solo','Dupla','Trio') then return json_build_object('r','formacao'); end if;
+  if coalesce(p_formacao,'') not in ('Solo','Dupla','Trio','Quarteto') then return json_build_object('r','formacao'); end if;
   if p_cardapio is distinct from (select max(versao) from musica_cardapio) then return json_build_object('r','cardapio'); end if;
   select array_agg(distinct x order by x) into ds from unnest(p_datas) x where x is not null;
   if coalesce(cardinality(ds),0) not between 1 and 10 then return json_build_object('r','datas'); end if;

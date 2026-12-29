@@ -39,7 +39,7 @@
       <label for="nome">Nome artístico</label><input id="nome" maxlength="80" autocomplete="off">
       <label for="zap">WhatsApp com DDD</label><input id="zap" inputmode="tel" autocomplete="tel" placeholder="27 99999-9999">
       <label for="insta">Instagram</label><input id="insta" maxlength="60" autocapitalize="none" autocomplete="off" placeholder="@seuperfil">
-      <label id="lform">Você vem sozinho, em dupla ou em trio?</label>
+      <label id="lform">Quantos vêm tocar e cantar?</label>
       <div class="chips" id="form" role="group" aria-labelledby="lform"></div>
       <label for="estilo">Estilo de música</label><input id="estilo" maxlength="80" placeholder="MPB, sertanejo, pop rock…">
       <label for="video">Link de um vídeo seu (opcional)</label><input id="video" type="url" maxlength="300" autocapitalize="none" placeholder="YouTube, Instagram…">
@@ -58,7 +58,7 @@
     <p id="ctit" style="margin:0 0 6px"></p>
     <div class="cgrid"><div><h3>Comidas</h3><ul id="ccom"></ul></div><div><h3>Bebidas</h3><ul id="cbeb"></ul></div></div>
     <div class="cregras"><h3>Combinados da casa</h3><ul id="creg"></ul></div>
-    <label class="ck" style="margin-top:16px"><input type="checkbox" id="cok"> Li e estou de acordo: vou pedir só o que está neste cardápio</label>
+    <label class="ck" style="margin-top:16px"><input type="checkbox" id="cok"> Li e estou de acordo com este cardápio. Sei que tudo que eu pegar por fora é cobrado à parte.</label>
     <div class="row" style="margin-top:14px"><button type="button" class="y" id="bt" style="flex:1 1 220px" disabled>Estou de acordo, enviar para análise</button><button type="button" class="ghost" id="volta">Voltar</button></div>
     <div id="cmsg" class="msg" role="status"></div>
     <p class="sm">A data só fica confirmada depois que o Musta aceitar.</p>
@@ -86,7 +86,7 @@ const zapCasa=t=>'https://wa.me/55'+dig(C.WHATSAPP)+(t?'?text='+encodeURICompone
 document.querySelectorAll('.zapcasa').forEach(a=>a.href=zapCasa('Oi! Sou músico e quero falar sobre música ao vivo no Musta.'));
 $('end').textContent=C.ENDERECO||'';
 let EST={},FIXA={},SEL=new Set(),MV=null,FORM='',CARD=null;
-const FORMS=['Solo','Dupla','Trio'];
+const FORMS=['Solo','Dupla','Trio','Quarteto'];
 function chips(){$('form').innerHTML=FORMS.map(x=>`<button type="button" aria-pressed="${x===FORM}" class="${x===FORM?'on':''}">${x}</button>`).join('');[...$('form').children].forEach(b=>b.onclick=()=>{FORM=b.textContent;chips()})}
 chips();
 function cal(){const h=new Date(),ini=new Date(h.getFullYear(),h.getMonth(),1),ks=Object.keys(EST).sort(),fim=ks.length?dt(ks.at(-1)):h;
@@ -117,7 +117,7 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();const v=i=>$(i).va
   if(v('pix').length<5)return erro('Escreva a chave Pix para receber o cachê.','pix');
   if(v('pixn').length<2)return erro('Escreva o nome de quem recebe o Pix.','pixn');
   if(!$('ok').checked)return erro('Marque que aceita o cadastro e o contato pelo WhatsApp.','ok');
-  if(!FORM)return erro('Diga se você vem sozinho, em dupla ou em trio.');
+  if(!FORM)return erro('Diga se é solo, dupla, trio ou quarteto.');
   mostraCard()});
 function tela(x){['f','card','pronto'].forEach(i=>$(i).classList.toggle('hidden',i!==x));$('agenda').scrollIntoView()}
 function mostraCard(){const c=CARD.conteudo,li=a=>(a||[]).map(t=>{const e=document.createElement('li');e.textContent=t;return e});
@@ -131,7 +131,7 @@ $('bt').onclick=async()=>{const v=i=>$(i).value.trim(),ds=[...SEL].sort(),b=$('b
   if(error||!data){$('cmsg').className='msg bad';$('cmsg').textContent='Não deu certo agora. Tente de novo.';return}
   if(data.r==='cardapio'){await agenda();mostraCard();$('cmsg').className='msg bad';$('cmsg').textContent='O cardápio acabou de mudar. Confira e dê o seu ok de novo.';return}
   if(data.r==='ocupada'){await agenda();tela('f');return erro(`${junta(data.datas.map(curta))} acabou de sair da agenda. Confira as datas e envie de novo.`)}
-  const T={nome:'Escreva seu nome artístico.',zap:'Confira o WhatsApp: DDD + número.',aceite:'Marque que aceita o contato pelo WhatsApp.',pix:'Confira a chave Pix e o nome de quem recebe.',formacao:'Diga se você vem sozinho, em dupla ou em trio.',datas:'Escolha de 1 a 10 datas.',limite:'Você já tem muitas datas em análise. Espere a resposta do Musta para pedir mais.',cheio:'Recebemos muitos pedidos hoje. Tente amanhã.'};
+  const T={nome:'Escreva seu nome artístico.',zap:'Confira o WhatsApp: DDD + número.',aceite:'Marque que aceita o contato pelo WhatsApp.',pix:'Confira a chave Pix e o nome de quem recebe.',formacao:'Diga se é solo, dupla, trio ou quarteto.',datas:'Escolha de 1 a 10 datas.',limite:'Você já tem muitas datas em análise. Espere a resposta do Musta para pedir mais.',cheio:'Recebemos muitos pedidos hoje. Tente amanhã.'};
   if(data.r!=='ok'){tela('f');return erro(T[data.r]||'Não deu certo agora. Tente de novo.')}
   guarda(data.lote);const t=junta(ds.map(curta));$('ptxt').textContent=t;
   $('pzap').href=zapCasa(`Oi! Aqui é ${v('nome')}. Li o cardápio de cantor, estou de acordo e pedi pelo site para tocar no Musta: ${t}.`);
