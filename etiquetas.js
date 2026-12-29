@@ -1,10 +1,10 @@
 // Etiquetas adesivas das reservas (impressora térmica do caixa). Uma reserva por etiqueta, só preto.
 // A medida do rolo fica guardada no computador que imprime (localStorage), não no banco.
 window.ETIQUETAS=(()=>{
-  const PADRAO={w:60,h:40,cols:1,gap:2},CHAVE='musta_etiqueta',$=id=>document.getElementById(id);
+  const PADRAO={w:60,h:40,cols:1,gap:2,esq:1.5},CHAVE='musta_etiqueta',$=id=>document.getElementById(id);
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
   const lim=(v,a,b,p)=>{v=parseFloat(String(v).replace(',','.'));return v>=a&&v<=b?v:p};
-  const limpa=c=>({w:lim(c.w,20,110,PADRAO.w),h:lim(c.h,12,150,PADRAO.h),cols:Math.round(lim(c.cols,1,4,1)),gap:lim(c.gap,0,10,PADRAO.gap)});
+  const limpa=c=>({w:lim(c.w,20,110,PADRAO.w),h:lim(c.h,12,150,PADRAO.h),cols:Math.round(lim(c.cols,1,4,1)),gap:lim(c.gap,0,10,PADRAO.gap),esq:lim(c.esq,0,6,PADRAO.esq)});
   // 40 x 20 era o palpite antigo; o rolo do caixa é 60 x 40 (foto de 29/12).
   const medida=()=>{try{const g=JSON.parse(localStorage.getItem(CHAVE)||'{}');if(g.w===40&&g.h===20){delete g.w;delete g.h}return limpa({...PADRAO,...g})}catch{return{...PADRAO}}};
   const guarda=m=>{try{localStorage.setItem(CHAVE,JSON.stringify(m))}catch{}};
@@ -58,7 +58,8 @@ window.ETIQUETAS=(()=>{
   function limpar(){$('etq_page')?.remove();$('printwrap')?.classList.remove('etqs')}
   async function imprimir(lista,todas){if(!lista.length)return;const m=medida();await fontes();
     let w=$('printwrap');if(!w){w=document.createElement('div');w.id='printwrap';document.body.append(w)}
-    limpar();const s=document.createElement('style');s.id='etq_page';s.textContent=`@page{size:${m.w*m.cols+m.gap*(m.cols-1)}mm ${m.h}mm;margin:0}`;document.head.append(s);
+    limpar();const s=document.createElement('style');s.id='etq_page';s.textContent=`@page{size:${m.w*m.cols+m.gap*(m.cols-1)}mm ${m.h}mm;margin:0}@media print{.etq{position:relative;left:-${m.esq}mm}}`; // a impressora do caixa sai para a direita e falha na ponta
+    document.head.append(s);
     w.classList.add('etqs');w.innerHTML=html(lista,m,todas);await Promise.all([...w.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));
     window.print()}
   window.addEventListener('afterprint',limpar);
@@ -75,8 +76,8 @@ window.ETIQUETAS=(()=>{
   function umItem(el){const f=fila(),i=f.findIndex(r=>String(r.id)===el.dataset.eid);return i<0?null:{r:f[i],nome:nomes(f)[i],f}}
   function pinta(el,x){el.querySelector('.etq-prev').innerHTML=mini(x.r,x.nome,medida());el.querySelector('.etq-mod').innerHTML=chips(x.r)}
   async function abrir(id){$('etq_card').classList.remove('hidden');await previa();const el=id&&[...document.querySelectorAll('.etq-item')].find(e=>e.dataset.eid===id);(el||$('etq_card')).scrollIntoView({block:el?'center':'start'})}
-  function ligar(fn,clube){pega=fn;noClube=clube||noClube;const m=medida(),c={etq_w:'w',etq_h:'h',etq_c:'cols',etq_g:'gap'};
-    for(const id in c){$(id).value=m[c[id]];$(id).addEventListener('input',()=>{guarda(limpa({w:$('etq_w').value,h:$('etq_h').value,cols:$('etq_c').value,gap:$('etq_g').value}));previa()})}
+  function ligar(fn,clube){pega=fn;noClube=clube||noClube;const m=medida(),c={etq_w:'w',etq_h:'h',etq_c:'cols',etq_g:'gap',etq_e:'esq'};
+    for(const id in c){$(id).value=m[c[id]];$(id).addEventListener('input',()=>{guarda(limpa({w:$('etq_w').value,h:$('etq_h').value,cols:$('etq_c').value,gap:$('etq_g').value,esq:$('etq_e').value}));previa()})}
     $('etqs').onclick=()=>{$('etq_card').classList.toggle('hidden');previa()};
     $('etq_go').onclick=()=>imprimir(fila());$('etq_t').onclick=()=>imprimir(Array(medida().cols).fill(TESTE));
     document.addEventListener('click',e=>{const b=e.target.closest('button[data-etq]');if(b)abrir(b.dataset.etq)});
