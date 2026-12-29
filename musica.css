@@ -14,7 +14,7 @@
 .mdias button{background:#fff;color:var(--k)}
 .mdias .livre{background:var(--y);color:var(--k)}
 .mdias .livre.on{background:var(--k);color:var(--y)}
-.mdias .ocup{background:#e9e5da;color:#6d685c}
+.mdias .ocup{background:#efece4;color:#b3ad9f;text-decoration:line-through;cursor:not-allowed}.mdias .ocup small{text-decoration:none;display:inline-block}
 .mdias .kar{background:#fff;border:2px dashed var(--line);color:var(--mute)}
 .mleg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--mute)}
 .mleg span{display:inline-flex;align-items:center;gap:6px}
