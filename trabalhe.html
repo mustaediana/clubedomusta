@@ -35,9 +35,6 @@ a:focus-visible{outline:3px solid var(--k);outline-offset:3px}
 .hero .w{min-height:500px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding-bottom:38px}
 .hero h1{font-size:clamp(38px,6vw,64px);line-height:1.08;font-weight:700;letter-spacing:-.02em;margin-bottom:22px;max-width:11em;text-wrap:balance}
 .sub{font-weight:600;font-size:18px;margin-top:22px}
-.f4{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
-.falta{aspect-ratio:4/3;border-radius:10px;background:#FFF1C2;border:2px dashed #d9a400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:10px;font-size:14px;line-height:1.3;font-weight:500}
-.falta svg{width:28px;height:28px}
 .hist{background:var(--k);color:#fff}
 .hist h2{color:var(--y)}
 .duo{display:grid;gap:26px;align-items:center}
@@ -54,9 +51,6 @@ a:focus-visible{outline:3px solid var(--k);outline-offset:3px}
 .vagas h3{font-size:18px;font-weight:600;line-height:1.3}
 .vagas p{color:var(--m);font-size:14.500px;margin-top:4px}
 .meio{text-align:center;margin-top:24px}
-.f3{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
-.f3 .falta{aspect-ratio:auto;min-height:118px}
-.f3 .falta:first-child{grid-row:span 2;min-height:250px}
 .cuida{background:var(--y)}
 .val{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:26px}
 .val div{background:var(--g);border-radius:12px;padding:22px 9px;text-align:center;font-size:14px;line-height:1.45}
@@ -76,7 +70,6 @@ a:focus-visible{outline:3px solid var(--k);outline-offset:3px}
 .ben div{background:#fff;color:var(--k);border-radius:18px;padding:20px 12px;text-align:center;font-size:15px;line-height:1.35;font-weight:500}
 .ben .bola{background:var(--y)}
 .ben .bola svg{width:30px;height:30px}
-.vid{aspect-ratio:16/10}
 .fim{text-align:center;background:#fff}
 .insta{display:inline-flex;align-items:center;gap:8px;margin-top:40px;color:var(--k);font-weight:600;text-decoration:none;min-height:44px}
 .insta svg{width:26px;height:26px}
@@ -87,7 +80,6 @@ footer a{color:inherit}
  .barra .w{justify-content:flex-start}
  .hero{background:linear-gradient(90deg,rgba(18,13,7,.86),rgba(18,13,7,.25)),url(img/eq-salao.jpg) center 62%/cover}
  .hero .w{justify-content:center;padding-bottom:0}
- .f4{grid-template-columns:repeat(4,1fr)}
  .duo{grid-template-columns:1fr 1fr;gap:44px}
  .duo.inv>:first-child{order:0}
  .socios{grid-template-columns:repeat(3,1fr)}
@@ -104,7 +96,7 @@ footer a{color:inherit}
 </style>
 </head>
 <body>
-<div class="barra"><div class="w"><a href="links.html"><img src="img/logo-preto.png" alt="Musta"></a></div></div>
+<div class="barra"><div class="w"><a href="index.html"><img src="img/logo-preto.png" alt="Musta"></a></div></div>
 <main>
 <section class="hero"><div class="w"><h1>Ser do Musta é servir felicidade</h1><a class="bt" href="#vagas">Ver vagas abertas</a></div></section>
 
@@ -113,10 +105,7 @@ footer a{color:inherit}
   <p>Somos o Musta, petiscaria e restaurante em Linhares. Nossa missão é servir felicidade em forma de comida, sempre com respeito, agilidade e um sorriso no rosto, em um ambiente limpo, aconchegante e seguro.</p>
   <p class="sub">Oportunidades para crescer</p>
   <p style="margin-top:4px">Estamos aqui para evoluir, não para estagnar. A empresa cresce com você, e por sua causa.</p>
-  <p class="sub">Quer crescer com a gente? Tem espaço para você!</p></div>
-  <div class="f4">
-    <div class="falta" data-f>Equipe do salão reunida</div><div class="falta" data-f>Garçom ou cumim, sozinho</div><div class="falta" data-f>Dupla da cozinha</div><div class="falta" data-f>Bar, com um drink na mão</div>
-  </div></div></section>
+  <p class="sub">Quer crescer com a gente? Tem espaço para você!</p></div></div></section>
 
 <section class="hist"><div class="w duo"><img src="img/eq-donos.jpg" alt="Erick, Ediana e Diego, sócios do Musta" loading="lazy"><div>
   <h2>Nossa história</h2>
@@ -137,7 +126,7 @@ footer a{color:inherit}
   <div class="meio"><a class="bt k" href="https://api.stimilus.com/empresa/musta/#vagas">Todas as vagas</a></div></div></section>
 
 <section style="padding-top:20px"><div class="w duo">
-  <div class="f3"><div class="falta" data-f>Alguém da equipe sorrindo, de perto</div><div class="falta" data-f>Dupla no bar</div><div class="falta" data-f>Cozinheiro no fogão</div></div>
+  <img src="img/eq-drink.jpg" alt="Drink sendo finalizado no bar do Musta" loading="lazy">
   <div><h2>O que faz o Musta ser único?</h2>
   <p>A resposta é simples: <strong>a nossa gente!</strong></p>
   <p>Acreditamos no poder da união, da felicidade no trabalho e no impacto que causamos na vida das pessoas com o que entregamos todos os dias.</p>
@@ -153,7 +142,7 @@ footer a{color:inherit}
 <section class="dev"><div class="w"><h2>Desenvolvimento pessoal e profissional</h2><div class="aneis" id="an"></div>
   <h2 style="margin-bottom:8px">Benefícios que vão além do prato</h2><div class="ben" id="ben"></div></div></section>
 
-<section><div class="w duo"><div class="falta vid" data-v>Vídeo de 30 a 60 segundos da equipe trabalhando</div><div>
+<section style="padding-bottom:20px"><div class="w t"><div>
   <h2>Entre no clima do Musta</h2>
   <p>Valores aqui não ficam pendurados na parede. São atitudes que transformam o ambiente, encantam os clientes e constroem uma empresa onde todos querem estar.</p>
   <p>Seja muito bem-vindo ao lugar onde sonhos viraram realidade.</p></div></div></section>
@@ -187,15 +176,11 @@ const P={
  ticket:'<rect x="3" y="6" width="18" height="12.500" rx="2.500"/><path d="M3 10h18M6.500 14.800h4"/>',
  bolo:'<path d="M4 20.500h16v-7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2zM4 16c1.300 1.200 2.700 1.200 4 0s2.700-1.200 4 0 2.700 1.200 4 0 2.700-1.200 4 0M12 11.500V8M12 5.500V4"/>',
  prato:'<path d="M7 3.500v7M4.500 3.500V8A2.500 2.500 0 0 0 7 10.500 2.500 2.500 0 0 0 9.500 8V3.500M7 10.500v10M17 20.500v-7M17 13.500c-2.500 0-3-2-3-4.500 0-3 1.200-5.500 3-5.500z"/>',
- casa:'<path d="M4 11l8-7 8 7v9H4zM9.500 20v-5.500h5V20"/>',
- cam:'<path d="M4 7.500h3.500L9 5h6l1.500 2.500H20V19H4z"/><circle cx="12" cy="13" r="3.500"/>',
- play:'<circle cx="12" cy="12" r="9"/><path d="M10 8.500l5.500 3.500-5.500 3.500z" fill="currentColor"/>'};
+ casa:'<path d="M4 11l8-7 8 7v9H4zM9.500 20v-5.500h5V20"/>'};
 $('lv').innerHTML=VAGAS.map(v=>`<li><a href="https://api.stimilus.com/empresa/musta/#vagas"><h3>${v[0]}</h3><p>${v[1]}</p></a></li>`).join('');
 $('val').innerHTML=[['maos','Lealdade','Ser leal é estar junto. É defender com verdade aquilo de que você faz parte.'],['estrela','Qualidade','É entregar o seu melhor, com capricho, cuidado e excelência.'],['balanca','Honestidade','Agimos com integridade, mesmo quando ninguém está olhando.'],['gente','Conexão','É sair do automático e enxergar o outro de verdade.'],['alvo','Comprometimento','É entender que o sucesso da empresa passa pelas suas mãos.'],['sobe','Crescimento contínuo','Não é ser perfeito. É ser melhor do que ontem.']].map(v=>`<div><i class="bola">${S(P[v[0]])}</i><h3>${v[1]}</h3>${v[2]}</div>`).join('');
 $('an').innerHTML=[['sobe','Plano de crescimento','Para sair da zona de conforto e evoluir.'],['livro','Treinamento constante','Para aprender algo novo sempre.'],['fala','Cultura forte','Valores vividos todos os dias, com toda a equipe.']].map(v=>`<div class="anel"><div>${S(P[v[0]])}${v[1]}</div><p>${v[2]}</p></div>`).join('');
 $('ben').innerHTML=[['dente','Plano odontológico'],['bus','Vale-transporte'],['ticket','Ticket alimentação'],['camisa','Uniforme completo por nossa conta'],['casa','Ambiente organizado'],['bolo','Festa dos aniversariantes do mês']].map(v=>`<div><i class="bola">${S(P[v[0]])}</i>${v[1]}</div>`).join('');
-document.querySelectorAll('[data-f]').forEach(e=>e.innerHTML=S(P.cam)+e.innerHTML);
-document.querySelectorAll('[data-v]').forEach(e=>e.innerHTML=S(P.play)+e.innerHTML);
 </script>
 </body>
 </html>
