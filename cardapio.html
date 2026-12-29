@@ -472,10 +472,10 @@ function situacao(){const n=agora(),m=n.getUTCHours()*60+n.getUTCMinutes(),de=mi
   return {aberto:false,volta:'em breve'}}
 
 const soma=()=>SAC.reduce((a,x)=>a+x.p*x.q,0),conta=()=>SAC.reduce((a,x)=>a+x.q,0);
-/* embalagem: por 'prato' (bebida não conta) ou por 'pedido'; sem POR no config.js, não soma nada */
+/* embalagem: por 'prato' (bebida e acompanhamento não contam) ou por 'pedido'; sem POR no config.js, não soma nada */
 const BEB=['Vinhos','Cervejas','Sem álcool','Drinks','Drinks instagramáveis','Doses'],EMB=RT.EMBALAGEM||{};
-const pratos=()=>SAC.filter(x=>!BEB.includes((IDX.find(i=>i._s===x.s)||{})._c)).reduce((a,x)=>a+x.q,0);
-const embala=()=>EMB.POR==='prato'?pratos()*EMB.VALOR:EMB.POR==='pedido'&&pratos()?EMB.VALOR:0,total=()=>soma()+embala();
+const comida=fora=>SAC.filter(x=>!fora.includes((IDX.find(i=>i._s===x.s)||{})._c)).reduce((a,x)=>a+x.q,0);
+const embala=()=>EMB.POR==='prato'?comida([...BEB,'Acompanhamentos'])*EMB.VALOR:EMB.POR==='pedido'&&comida(BEB)?EMB.VALOR:0,total=()=>soma()+embala();
 /* Pix: só aparece com a chave preenchida no config.js */
 const PIX=(RT.PIX||{}).CHAVE||'',pix=()=>!!PIX&&QUEM.pix;
 const blocoPix=()=>`<div class="pix"><p class="pv"><span>Valor do Pix</span><b>${real(total())}</b></p><div class="pc"><div><small>Chave Pix${RT.PIX.NOME?` · ${esc(RT.PIX.NOME)}`:''}</small><b id="pxk">${esc(RT.PIX.MOSTRA||PIX)}</b></div><button type="button" data-copia>Copiar chave</button></div><p>Pague depois que o Musta confirmar o pedido e mande o comprovante na mesma conversa do WhatsApp.</p></div>`;
