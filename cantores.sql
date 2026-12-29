@@ -22,7 +22,7 @@ insert into musica_cardapio (conteudo) select '{
 "solo":["Isca","Batata com cheddar e bacon","Gurjão","Barriguinha","Prato kids","Saladas"],
 "grupo":["Carne de sol","Isca com fritas","Gurjão com fritas","Quarteto mineiro","Pratos individuais"],
 "bebidas":["Água à vontade","1 refrigerante ou suco para acompanhar a refeição"],
-"regras":["Por conta da casa é só o que está neste cardápio.","O que for pedido e não estiver no cardápio será cobrado à parte.","O som é ambiente: não é permitido tocar alto. Se a equipe pedir para baixar, é para baixar na hora."]}'::jsonb
+"regras":["A casa oferece os itens deste cardápio.","O que for pedido e não estiver no cardápio será cobrado à parte.","O Musta é um restaurante, e a música faz parte da experiência à mesa. Pedimos um repertório agradável e som ambiente, em um volume que permita aos clientes conversar e ao garçom atender a mesa sem precisar elevar a voz. A equipe pode pedir ajuste do volume durante a apresentação, e contamos com a sua colaboração."]}'::jsonb
 where not exists (select 1 from musica_cardapio);
 create table if not exists musica_pedidos (
   id bigserial primary key,
