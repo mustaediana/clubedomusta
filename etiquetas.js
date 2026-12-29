@@ -29,7 +29,15 @@ window.ETIQUETAS=(()=>{
       if(MEU.test(c)||/\b(meu|minha) (aniversario|niver|festa de aniversario)\b/.test(c)){meu=true;return!MEU.test(c)}
       if(new RegExp('\\bd[aeo] '+pn.replace(/[^a-z ]/g,'.')+'$').test(c))meu=true;return true});
     return{msg:meu?'Feliz aniversário!':algum?'Hoje é dia de festa!':'',obs:resto.length===ped.length?obsDe(r):resto.join(', ')}}
-  function uma(r,nome,m){const u=Math.min(m.w/40,m.h/20),mx=1.8*u,util=m.w-2*mx,f=festa(r),ob=f.obs?'Obs.: '+f.obs:'';
+  // O modelo e a observação vêm sugeridos; o que a equipe trocar fica guardado neste computador, por reserva.
+  const MOD={bv:['Boas-vindas',''],an:['Feliz aniversário','Feliz aniversário!'],fe:['Dia de festa','Hoje é dia de festa!']},ESC='musta_etiqueta_escolha';
+  let esco;const escolhas=()=>{if(!esco)try{esco=JSON.parse(localStorage.getItem(ESC)||'{}')||{}}catch{esco={}}return esco};
+  function troca(r,novo){const e=escolhas();e[r.id]={...e[r.id],...novo,d:r.data};
+    const a=new Date();a.setDate(a.getDate()-2);const lim=a.toISOString().slice(0,10);for(const k in e)if((e[k].d||'')<lim)delete e[k]; // só guarda os dias que ainda valem
+    try{localStorage.setItem(ESC,JSON.stringify(e))}catch{}}
+  const sugerido=r=>{const m=festa(r).msg;return Object.keys(MOD).find(k=>MOD[k][1]===m)};
+  function escolha(r){const f=festa(r),e=escolhas()[r.id]||{},k=MOD[e.m]?e.m:sugerido(r);return{k,msg:MOD[k][1],obs:e.obs??f.obs}}
+  function uma(r,nome,m){const u=Math.min(m.w/40,m.h/20),mx=1.8*u,util=m.w-2*mx,f=escolha(r),ob=f.obs?'Obs.: '+f.obs:'';
     const ot=ob?Math.min(2*u,util*.97/larg(ob)):0,duas=ob&&ot<1.7*u,to=duas?1.7*u:ot; // observação: uma linha, ou duas com letra menor
     const ms=(r.mesas||[]).map(Number).sort((a,b)=>a-b);
     const l1=r.hora.slice(0,5).replace(':','h').replace('h00','h')+' · '+r.pessoas+(r.pessoas>1?' pessoas':' pessoa'),l2=ms.length?(ms.length>1?'Mesas ':'Mesa ')+ms.join('+'):'';
@@ -57,13 +65,21 @@ window.ETIQUETAS=(()=>{
   const TESTE={nome:'Teste',hora:'19:00',pessoas:4,mesas:[12]};
   let pega=()=>[];
   const fila=()=>pega().filter(r=>r.status==='confirmada');
-  async function previa(){if($('etq_card').classList.contains('hidden'))return;const f=fila(),m=medida();await fontes();
-    const l=f.length?f:[TESTE],z=Math.min(3,300/(m.w*3.78));
-    $('etq_prev').innerHTML=`<div style="zoom:${z}">${uma(l[0],nomes(l)[0],m)}</div>`;
-    $('etq_go').textContent=f.length?`Imprimir ${f.length} etiqueta${f.length>1?'s':''}`:'Nenhuma reserva para imprimir';$('etq_go').disabled=!f.length}
+  const mini=(r,nome,m)=>`<div style="zoom:${Math.min(3,250/(m.w*3.78))}">${uma(r,nome,m)}</div>`;
+  const chips=r=>{const at=escolha(r).k,su=sugerido(r);return Object.keys(MOD).map(k=>`<button type="button" class="${k===at?'on':''}" aria-pressed="${k===at}" data-em="${k}">${MOD[k][0]}${k===su?' <small>sugerido</small>':''}</button>`).join('')};
+  async function previa(){if($('etq_card').classList.contains('hidden'))return;await fontes();const f=fila(),m=medida(),ns=nomes(f);
+    $('etq_go').textContent=f.length?`Imprimir ${f.length} etiqueta${f.length>1?'s':''}`:'Nenhuma reserva para imprimir';$('etq_go').disabled=!f.length;
+    if(document.activeElement?.matches('#etq_lista input'))return; // não apaga o que está sendo escrito
+    $('etq_lista').innerHTML=f.length?f.map((r,i)=>`<div class="etq-item" data-eid="${esc(r.id)}"><div class="etq-prev">${mini(r,ns[i],m)}</div><div class="etq-op"><b>${esc(r.hora.slice(0,5))} · ${esc(r.nome)}</b><div class="etq-mod" role="group" aria-label="Modelo da etiqueta">${chips(r)}</div><label>Observação na etiqueta<input maxlength="300" value="${esc(escolha(r).obs)}" placeholder="Sem observação"></label><button type="button" class="ghost" data-e1>Imprimir só esta</button></div></div>`).join(''):`<div class="etq-item"><div class="etq-prev">${mini(TESTE,'Teste',m)}</div></div>`}
+  function umItem(el){const f=fila(),i=f.findIndex(r=>String(r.id)===el.dataset.eid);return i<0?null:{r:f[i],nome:nomes(f)[i],f}}
+  function pinta(el,x){el.querySelector('.etq-prev').innerHTML=mini(x.r,x.nome,medida());el.querySelector('.etq-mod').innerHTML=chips(x.r)}
+  async function abrir(id){$('etq_card').classList.remove('hidden');await previa();const el=id&&[...document.querySelectorAll('.etq-item')].find(e=>e.dataset.eid===id);(el||$('etq_card')).scrollIntoView({block:el?'center':'start'})}
   function ligar(fn,clube){pega=fn;noClube=clube||noClube;const m=medida(),c={etq_w:'w',etq_h:'h',etq_c:'cols',etq_g:'gap'};
     for(const id in c){$(id).value=m[c[id]];$(id).addEventListener('input',()=>{guarda(limpa({w:$('etq_w').value,h:$('etq_h').value,cols:$('etq_c').value,gap:$('etq_g').value}));previa()})}
     $('etqs').onclick=()=>{$('etq_card').classList.toggle('hidden');previa()};
     $('etq_go').onclick=()=>imprimir(fila());$('etq_t').onclick=()=>imprimir(Array(medida().cols).fill(TESTE));
-    document.addEventListener('click',e=>{const b=e.target.closest('button[data-etq]');if(!b)return;const t=pega().filter(r=>r.status!=='cancelada'),r=t.find(x=>String(x.id)===b.dataset.etq);if(r)imprimir([r],t)})}
-  return{ligar,previa,limpar,html,medida,nomes,festa}})();
+    document.addEventListener('click',e=>{const b=e.target.closest('button[data-etq]');if(b)abrir(b.dataset.etq)});
+    $('etq_lista').addEventListener('click',e=>{const el=e.target.closest('.etq-item'),b=e.target.closest('button'),x=b&&umItem(el);if(!x)return;
+      if(b.dataset.em){troca(x.r,{m:b.dataset.em});pinta(el,x);el.querySelector('.etq-mod .on').focus()}else imprimir([x.r],x.f)});
+    $('etq_lista').addEventListener('input',e=>{const el=e.target.closest('.etq-item'),x=umItem(el);if(x){troca(x.r,{obs:e.target.value.replace(/\s+/g,' ').trim()});pinta(el,x)}})}
+  return{ligar,previa,limpar,html,medida,nomes,festa,escolha}})();
