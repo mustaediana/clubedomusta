@@ -1,0 +1,20 @@
+.etq-cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.etq-prev{display:flex;justify-content:center;padding:18px;margin:14px 0;background:var(--y);border-radius:14px;overflow:hidden}
+.etq{box-sizing:border-box;background:#fff;color:#000;font-family:Poppins,sans-serif;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;overflow:hidden;flex:none;white-space:nowrap}
+.etq-prev .etq{border-radius:1.5mm}
+.etq-m{font-size:calc(var(--u)*2.15);font-weight:600;line-height:1.1}
+.etq-n{font-weight:600;line-height:1.05;letter-spacing:-.015em}
+.etq-p{align-self:stretch;display:flex;justify-content:space-between;align-items:center;border-top:calc(var(--u)*.3) solid #000;padding-top:calc(var(--u)*.5);font-weight:600;line-height:1.08;text-align:right}
+.etq-p img{height:calc(var(--u)*2.6);width:auto;filter:brightness(0)}
+.etq-f{background:#000;color:#fff;font-weight:600;border-radius:9mm;padding:calc(var(--u)*.35) calc(var(--u)*1.8);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.etq-o{align-self:stretch;font-weight:600;line-height:1.1}
+.etq-o2{white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.etq-pg{display:flex}
+@media print{#printwrap.etqs .etq-pg{break-after:page;break-inside:avoid}#printwrap.etqs .etq-pg:last-child{break-after:auto}}
+.etq-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:16px}
+.etq-item{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.etq-item .etq-prev{margin:0;padding:14px;border-radius:0}
+.etq-op{padding:14px;display:grid;gap:10px}.etq-op label{margin:0;font-size:14px}.etq-op input{margin-top:4px}
+.etq-mod{display:flex;flex-wrap:wrap;gap:6px}
+.etq-mod button{min-height:44px;padding:6px 14px;border-radius:999px;background:#fff;color:var(--k);border:2px solid var(--k);font-size:15px}
+.etq-mod button.on{background:var(--k);color:var(--y)}.etq-mod small{font-weight:500;margin-left:6px;opacity:.75}
