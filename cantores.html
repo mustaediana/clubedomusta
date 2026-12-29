@@ -29,9 +29,10 @@
   <form id="f" class="mus-grid" novalidate>
     <div>
       <h2>Escolha as datas</h2>
-      <p>Toque em uma ou mais datas amarelas.</p>
+      <p>Toque em uma ou mais datas amarelas. Use as setas para ver os outros meses.</p>
       <div class="mcal" id="cal"></div>
       <div class="mleg"><span><i class="l"></i> Livre</span><span><i class="s"></i> Sua escolha</span><span><i class="o"></i> Ocupada</span><span id="legk"><i class="k"></i> Karaokê</span></div>
+      <div id="esp" class="esp"></div>
     </div>
     <div class="card">
       <h2>Seu cadastro</h2>
@@ -47,6 +48,7 @@
       <label for="pixn">Nome de quem recebe o Pix</label><input id="pixn" maxlength="80" autocomplete="off">
       <p class="sm" style="margin:6px 0 0">Só a equipe do Musta vê a chave, para pagar o seu cachê.</p>
       <label for="recado">Recado para a casa (opcional)</label><textarea id="recado" rows="2" maxlength="300"></textarea>
+      <label class="ck" style="margin-top:14px"><input type="checkbox" id="comb"> Já combinei estas datas com o Musta</label>
       <label class="ck" style="margin-top:14px"><input type="checkbox" id="ok"> Aceito que o Musta guarde meu cadastro e fale comigo pelo WhatsApp sobre música ao vivo</label>
       <button class="y" style="width:100%;margin-top:14px">Continuar</button>
       <div id="msg" class="msg" role="status"></div>
@@ -79,13 +81,13 @@
 const C=window.MUSTA||{},$=i=>document.getElementById(i),dig=s=>String(s||'').replace(/\D/g,''),pad=n=>String(n).padStart(2,'0');
 const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),dt=s=>{const[a,m,d]=s.split('-').map(Number);return new Date(a,m-1,d)};
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'],SEM=['domingo','segunda','terça','quarta','quinta','sexta','sábado'],SEMC=['dom','seg','ter','qua','qui','sex','sáb'];
-const curta=s=>{const d=dt(s);return `${SEMC[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)}`},junta=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a.at(-1):a[0]||'';
+const curta=s=>{const d=dt(s);return `${SEMC[d.getDay()]} ${pad(d.getDate())}/${pad(d.getMonth()+1)}`},rot=s=>curta(s)+(AV[s]?` (${AV[s]})`:''),junta=a=>a.length>1?a.slice(0,-1).join(', ')+' e '+a.at(-1):a[0]||'';
 const sb=C.SUPABASE_URL&&window.supabase?window.supabase.createClient(C.SUPABASE_URL,C.SUPABASE_KEY):null;
 const KEY='musta_cantor',lotes=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}},guarda=l=>{try{localStorage.setItem(KEY,JSON.stringify([l,...lotes()].slice(0,20)))}catch(e){}};
 const zapCasa=t=>'https://wa.me/55'+dig(C.WHATSAPP)+(t?'?text='+encodeURIComponent(t):'');
 document.querySelectorAll('.zapcasa').forEach(a=>a.href=zapCasa('Oi! Sou músico e quero falar sobre música ao vivo no Musta.'));
 $('end').textContent=C.ENDERECO||'';
-let EST={},FIXA={},SEL=new Set(),MV=null,FORM='',CARD=null;
+let EST={},AV={},ALM={},FIXA={},SEL=new Set(),MV=null,FORM='',CARD=null;
 const FORMS=['Solo','Dupla','Trio','Quarteto'];
 function chips(){$('form').innerHTML=FORMS.map(x=>`<button type="button" aria-pressed="${x===FORM}" class="${x===FORM?'on':''}">${x}</button>`).join('');[...$('form').children].forEach(b=>b.onclick=()=>{FORM=b.textContent;chips()})}
 chips();
@@ -93,18 +95,20 @@ function cal(){const h=new Date(),ini=new Date(h.getFullYear(),h.getMonth(),1),k
   if(!MV){const p=ks.find(k=>EST[k]==='livre');const x=p?dt(p):h;MV=new Date(x.getFullYear(),x.getMonth(),1)}
   const y=MV.getFullYear(),mo=MV.getMonth(),n=new Date(y,mo+1,0).getDate();let g='<span></span>'.repeat(new Date(y,mo,1).getDay());
   for(let d=1;d<=n;d++){const x=new Date(y,mo,d),k=ymd(x),e=EST[k],kar=!e&&x>h&&x<=fim&&FIXA[x.getDay()],nm=`${d} de ${MES[mo]}`;
-    if(e==='livre')g+=`<button type="button" data-d="${k}" class="livre${SEL.has(k)?' on':''}" aria-pressed="${SEL.has(k)}" aria-label="${nm}, ${SEM[x.getDay()]}, livre">${d}<small>${SEL.has(k)?'sua':'livre'}</small></button>`;
+    if(e==='livre')g+=`<button type="button" data-d="${k}" class="livre${SEL.has(k)?' on':''}" aria-pressed="${SEL.has(k)}" aria-label="${nm}, ${SEM[x.getDay()]}${AV[k]?', '+AV[k]:''}, livre">${d}<small>${SEL.has(k)?'sua':ALM[k]?'almoço':'livre'}</small></button>`;
     else if(e==='ocupada')g+=`<span class="dia ocup" aria-label="${nm}, ocupada">${d}<small>ocupada</small></span>`;
     else if(kar)g+=`<span class="dia kar" aria-label="${nm}, karaokê">${d}<small class="lg">karaokê</small></span>`;
     else g+=`<span class="dia">${d}</span>`}
   $('cal').innerHTML=`<div class="mtop"><button type="button" id="ant" aria-label="Mês anterior" ${MV<=ini?'disabled':''}>‹</button><b>${MES[mo][0].toUpperCase()+MES[mo].slice(1)} ${y}</b><button type="button" id="prox" aria-label="Próximo mês" ${new Date(y,mo+1,1)>fim?'disabled':''}>›</button></div><div class="msem">${SEMC.map(s=>`<span>${s}</span>`).join('')}</div><div class="mdias">${g}</div>`;
+  const es=Object.keys(AV).filter(k=>AV[k]&&EST[k]==='livre').sort();$('esp').innerHTML=es.length?'<b>Datas especiais</b>'+es.map(k=>`<button type="button" class="ghost" data-esp="${k}">${rot(k)}</button>`).join('')+'<span class="sm">Nestas datas a casa avalia os pedidos e escolhe quem vai tocar.</span>':'';
+  $('esp').querySelectorAll('[data-esp]').forEach(b=>b.onclick=()=>{const x=dt(b.dataset.esp);MV=new Date(x.getFullYear(),x.getMonth(),1);cal();$('cal').scrollIntoView({block:'center'})});
   $('ant').onclick=()=>{MV=new Date(y,mo-1,1);cal()};$('prox').onclick=()=>{MV=new Date(y,mo+1,1);cal()};
-  $('cal').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d;if(SEL.has(k))SEL.delete(k);else if(SEL.size>=10)return erro('Dá para pedir até 10 datas por vez.');else SEL.add(k);cal();$('cal').querySelector(`[data-d="${k}"]`).focus({preventScroll:true})});
-  const s=[...SEL].sort();$('res').textContent=s.length?`${s.length} data${s.length>1?'s':''}: ${junta(s.map(curta))}`:'Nenhuma data escolhida ainda.'}
+  $('cal').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d;if(SEL.has(k))SEL.delete(k);else if(SEL.size>=60)return erro('Dá para pedir até 60 datas por vez.');else SEL.add(k);cal();$('cal').querySelector(`[data-d="${k}"]`).focus({preventScroll:true})});
+  const s=[...SEL].sort();$('res').textContent=s.length?`${s.length} data${s.length>1?'s':''}: ${junta(s.map(rot))}`:'Nenhuma data escolhida ainda.'}
 function erro(t,id){$('msg').className='msg bad';$('msg').textContent=t;if(id)$(id).focus()}
 async function agenda(){let r=sb?await sb.rpc('agenda_musica'):{error:1};
   if(r.error||!r.data||!r.data.cardapio){$('f').classList.add('hidden');$('fechado').classList.remove('hidden');return}
-  EST={};r.data.dias.forEach(x=>EST[x.data]=x.estado);FIXA=r.data.fixa||{};CARD=r.data.cardapio;
+  EST={};r.data.dias.forEach(x=>{EST[x.data]=x.estado;AV[x.data]=x.aviso;ALM[x.data]=x.almoco});FIXA=r.data.fixa||{};CARD=r.data.cardapio;
   const kar=Object.entries(FIXA)[0];$('legk').classList.toggle('hidden',!kar);if(kar)$('legk').lastChild.textContent=` ${SEM[kar[0]][0].toUpperCase()+SEM[kar[0]].slice(1)}: ${kar[1]}`;
   SEL.forEach(k=>{if(EST[k]!=='livre')SEL.delete(k)});cal()}
 async function meus(){const l=lotes();if(!l.length||!sb)return;const{data}=await sb.rpc('meus_pedidos_musica',{p_lotes:l});if(!data||!data.length)return;
@@ -127,13 +131,13 @@ function mostraCard(){const c=CARD.conteudo,li=a=>(a||[]).map(t=>{const e=docume
 $('cok').onchange=()=>$('bt').disabled=!$('cok').checked;
 $('volta').onclick=()=>tela('f');
 $('bt').onclick=async()=>{const v=i=>$(i).value.trim(),ds=[...SEL].sort(),b=$('bt');b.disabled=true;$('cmsg').className='msg';$('cmsg').textContent='Enviando…';
-  const{data,error}=await sb.rpc('cantor_pedir',{p_nome:v('nome'),p_zap:v('zap'),p_instagram:v('insta'),p_formacao:FORM,p_estilo:v('estilo'),p_video:v('video'),p_recado:v('recado'),p_datas:ds,p_aceita:true,p_cardapio:CARD.versao,p_pix:v('pix'),p_pix_nome:v('pixn')});b.disabled=false;
+  const{data,error}=await sb.rpc('cantor_pedir',{p_nome:v('nome'),p_zap:v('zap'),p_instagram:v('insta'),p_formacao:FORM,p_estilo:v('estilo'),p_video:v('video'),p_recado:v('recado'),p_datas:ds,p_aceita:true,p_cardapio:CARD.versao,p_pix:v('pix'),p_pix_nome:v('pixn'),p_combinado:$('comb').checked});b.disabled=false;
   if(error||!data){$('cmsg').className='msg bad';$('cmsg').textContent='Não deu certo agora. Tente de novo.';return}
   if(data.r==='cardapio'){await agenda();mostraCard();$('cmsg').className='msg bad';$('cmsg').textContent='O cardápio acabou de mudar. Confira e dê o seu ok de novo.';return}
   if(data.r==='ocupada'){await agenda();tela('f');return erro(`${junta(data.datas.map(curta))} acabou de sair da agenda. Confira as datas e envie de novo.`)}
-  const T={indisponivel:'Essas datas não estão disponíveis no momento.',nome:'Escreva seu nome artístico.',zap:'Confira o WhatsApp: DDD + número.',aceite:'Marque que aceita o contato pelo WhatsApp.',pix:'Confira a chave Pix e o nome de quem recebe.',formacao:'Diga se é solo, dupla, trio ou quarteto.',datas:'Escolha de 1 a 10 datas.',limite:'Você já tem muitas datas em análise. Espere a resposta do Musta para pedir mais.',cheio:'Recebemos muitos pedidos hoje. Tente amanhã.'};
+  const T={indisponivel:'Essas datas não estão disponíveis no momento.',nome:'Escreva seu nome artístico.',zap:'Confira o WhatsApp: DDD + número.',aceite:'Marque que aceita o contato pelo WhatsApp.',pix:'Confira a chave Pix e o nome de quem recebe.',formacao:'Diga se é solo, dupla, trio ou quarteto.',datas:'Escolha de 1 a 60 datas.',limite:'Você já tem muitas datas em análise. Espere a resposta do Musta para pedir mais.',cheio:'Recebemos muitos pedidos hoje. Tente amanhã.'};
   if(data.r!=='ok'){tela('f');return erro(T[data.r]||'Não deu certo agora. Tente de novo.')}
-  guarda(data.lote);const t=junta(ds.map(curta));$('ptxt').textContent=t;
+  guarda(data.lote);const t=junta(ds.map(rot));$('ptxt').textContent=t;
   $('pzap').href=zapCasa(`Oi! Aqui é ${v('nome')}. Li o cardápio de cantor, estou de acordo e pedi pelo site para tocar no Musta: ${t}.`);
   SEL.clear();cal();tela('pronto');meus()};
 $('outra').onclick=()=>tela('f');

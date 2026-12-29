@@ -25,6 +25,7 @@
 .mlista{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
 .mlista li{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px}
 .st{font-weight:700;font-size:14px;border-radius:999px;padding:4px 12px}.st.an{background:#fff3c4}.st.ac{background:var(--ok);color:#fff}.st.re{background:#e9e5da;color:#5d5a52}
+.esp{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}.esp b,.esp .sm{flex:1 1 100%}.esp button{min-height:44px;padding:8px 14px;font-size:15px}
 /* painel da equipe */
 .mdias.eq>*{min-height:70px}
 .mdias.eq .aberta{background:#fff;border-color:var(--y)}
