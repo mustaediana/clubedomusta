@@ -42,6 +42,11 @@ a:focus-visible{outline:3px solid var(--k);outline-offset:3px}
 .hist h2{color:var(--y)}
 .duo{display:grid;gap:26px;align-items:center}
 .duo img{border-radius:10px;width:100%;aspect-ratio:1/1;object-fit:cover}
+.quem{background:var(--y)}
+.socios{display:grid;gap:34px;margin-top:34px;text-align:center}
+.socios img{width:168px;height:168px;border-radius:50%;margin:0 auto 14px;border:5px solid var(--k)}
+.socios h3{font-size:24px;font-weight:700;line-height:1.2}
+.socios p{max-width:330px;margin:8px auto 0}
 .vagas{list-style:none;margin:26px 0 0;padding:6px 20px;border-radius:14px;box-shadow:0 2px 18px rgba(60,45,10,.14)}
 .vagas li{padding:18px 0;border-bottom:1px solid #e8e3d6}
 .vagas li:last-child{border:0}
@@ -85,6 +90,7 @@ footer a{color:inherit}
  .f4{grid-template-columns:repeat(4,1fr)}
  .duo{grid-template-columns:1fr 1fr;gap:44px}
  .duo.inv>:first-child{order:0}
+ .socios{grid-template-columns:repeat(3,1fr)}
  .vagas{display:grid;grid-template-columns:1fr 1fr;column-gap:44px;padding:12px 32px}
  .vagas li:nth-last-child(2){border:0}
  .val{grid-template-columns:repeat(3,1fr)}
@@ -118,6 +124,14 @@ footer a{color:inherit}
   <p>Como todo grande sonho, enfrentou batalhas. Encarou os tempos difíceis da pandemia e reformas que pareciam impossíveis. Em cada fase, a fé, a união e a vontade de fazer diferente falaram mais alto.</p>
   <p>Hoje, a comida é feita com amor e cada detalhe carrega história e propósito. Seguimos crescendo juntos, com o coração sempre no comando.</p></div></div></section>
 
+<section class="quem"><div class="w"><div class="t"><h2>Quem está por trás dessa história?</h2>
+  <p>O Musta é feito de comida de verdade, suor, sonho e muita paixão. Por trás de tudo isso, tem três cabeças que não param nunca.</p></div>
+  <div class="socios">
+   <div><img src="img/eq-diego.jpg" alt="Diego" loading="lazy"><h3>Diego</h3><strong>O cara da linha de frente</strong><p>É o líder da praça: treina a galera, puxa junto e ensina com o exemplo. Está com o time quase todo dia, de olho em cada detalhe.</p></div>
+   <div><img src="img/eq-ediana.jpg" alt="Ediana" loading="lazy"><h3>Ediana</h3><strong>Treinadora de pessoas</strong><p>Cuida do RH, das finanças e de todo o coração que faz o Musta funcionar. Ama treinar pessoas e desenvolver habilidades.</p></div>
+   <div><img src="img/eq-erick.jpg" alt="Erick" loading="lazy"><h3>Erick</h3><strong>O estratégico</strong><p>Cuida do marketing e das decisões que fazem a marca crescer. É o criador dos nossos famosos drinks instagramáveis.</p></div>
+  </div></div></section>
+
 <section id="vagas"><div class="w"><h2 style="text-align:center">Confira as vagas abertas</h2>
   <ul class="vagas" id="lv"></ul>
   <div class="meio"><a class="bt k" href="https://api.stimilus.com/empresa/musta/#vagas">Todas as vagas</a></div></div></section>
@@ -133,7 +147,8 @@ footer a{color:inherit}
   <p>Aqui a gente olha no olho, ouve com atenção e pergunta como o outro está. Cada cliente é único, e cada colega é parte da família.</p>
   <p class="sub">Venha ser do Musta!</p></div></section>
 
-<section><div class="w"><h2 style="text-align:center">Nossos valores</h2><div class="val" id="val"></div></div></section>
+<section><div class="w"><h2 style="text-align:center">Nossos valores</h2><div class="val" id="val"></div>
+  <p class="t" style="margin-top:28px"><strong>Quem combina com a gente:</strong> pessoas com atitude, alegria, empatia, capricho, respeito pelos colegas e vontade de melhorar sempre.</p></div></section>
 
 <section class="dev"><div class="w"><h2>Desenvolvimento pessoal e profissional</h2><div class="aneis" id="an"></div>
   <h2 style="margin-bottom:8px">Benefícios que vão além do prato</h2><div class="ben" id="ben"></div></div></section>
