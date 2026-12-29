@@ -13,5 +13,7 @@ window.MUSTA = {
   MESAS_FORA: [],
   // Grupo de 5 a 12 pessoas: só deixa juntar mesas vizinhas (calçada e fundo: lado a lado; meio e frente: uma atrás da outra).
   JUNTAR_LADO: true,
+  PEQUENAS_EM_COLUNA: true,
+  PEQUENA_COM_4: false,
   DIAS_ESPECIAIS: {"2026-12-24":false,"2026-12-25":false,"2026-12-27":true,"2026-12-28":true,"2026-12-31":false,"2027-01-01":false,"2027-01-02":false}
 };
