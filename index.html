@@ -304,7 +304,7 @@ $('mtf').onclick=()=>{R.tf=!R.tf;if(R.tf)R.mesas.clear();desenhaMapa()};
 async function ocupadas(){OCUP=new Set();if(sb){const{data,error}=await sb.rpc('mesas_ocupadas',{p_data:R.d});if(!error&&data)OCUP=new Set(data.map(x=>+(x.mesas_ocupadas??x)))}
   let tirou=false;R.mesas.forEach(n=>{if(OCUP.has(n)){R.mesas.delete(n);tirou=true}});desenhaMapa();if(tirou)dica('A mesa que você escolheu já foi reservada nesse dia. Escolha outra.',true)}
 async function carregaMesas(){if(!sb)return;const{data,error}=await sb.from('mesas').select('numero,lugares,reserva');if(error||!data||!data.length)return;
-  TEM_MESAS=true;LUG={};FORA=new Set();data.forEach(m=>{LUG[m.numero]=m.lugares;if(!m.reserva)FORA.add(m.numero)});R.mesas.forEach(n=>{if(FORA.has(n))R.mesas.delete(n)});desenhaMapa()}
+  TEM_MESAS=true;LUG={};FORA=new Set();data.forEach(m=>{LUG[m.numero]=m.lugares;if(!m.reserva)FORA.add(m.numero)});(C.MESAS_6||[]).forEach(n=>LUG[n]=6);R.mesas.forEach(n=>{if(FORA.has(n))R.mesas.delete(n)});desenhaMapa()}
 desenhaMapa();carregaMesas();ocupadas();
 dias();horas();
 if(sb)sb.from('dias_especiais').select('data,aberto,aviso').gte('data',ymd(new Date())).order('data').then(({data})=>{if(!data)return;
