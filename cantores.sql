@@ -119,6 +119,10 @@ begin
   end loop;
   if cardinality(fora) > 0 then return json_build_object('r','ocupada','datas',fora); end if;
   if exists (select 1 from cantores where zap = z and nao_chamar) then return json_build_object('r','indisponivel'); end if;
+  select coalesce(array_agg(x order by x), '{}') into fora from unnest(ds) x
+    where exists (select 1 from unnest(ds) y where y < x and date_trunc('month', y) = date_trunc('month', x))
+       or exists (select 1 from musica_pedidos p join cantores k on k.id = p.cantor where k.zap = z and p.status in ('analise','aceito') and p.data <> x and date_trunc('month', p.data) = date_trunc('month', x));
+  if cardinality(fora) > 0 then return json_build_object('r','mes','datas',fora); end if;
   insert into cantores as k (nome, zap, instagram, formacao, estilo, video, recado, pix, pix_nome)
   values (left(trim(p_nome),80), z, nullif(left(trim(coalesce(p_instagram,'')),60),''), p_formacao,
     nullif(left(trim(coalesce(p_estilo,'')),80),''), nullif(left(trim(coalesce(p_video,'')),300),''), nullif(left(trim(coalesce(p_recado,'')),300),''), left(trim(p_pix),100), left(trim(p_pix_nome),80))

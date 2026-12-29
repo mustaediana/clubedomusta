@@ -29,7 +29,7 @@
   <form id="f" class="mus-grid" novalidate>
     <div>
       <h2>Escolha as datas</h2>
-      <p>Toque em uma ou mais datas amarelas. Use as setas para ver os outros meses.</p>
+      <p><b>Uma data por mês.</b> Toque na data amarela que você quer e use as setas para escolher nos outros meses. Todos os pedidos passam pela análise da casa.</p>
       <div class="mcal" id="cal"></div>
       <div class="mleg"><span><i class="l"></i> Livre</span><span><i class="s"></i> Sua escolha</span><span><i class="o"></i> Ocupada</span><span id="legk"><i class="k"></i> Karaokê</span></div>
       <div id="esp" class="esp"></div>
@@ -103,7 +103,7 @@ function cal(){const h=new Date(),ini=new Date(h.getFullYear(),h.getMonth(),1),k
   const es=Object.keys(AV).filter(k=>AV[k]&&EST[k]==='livre').sort();$('esp').innerHTML=es.length?'<b>Datas especiais</b>'+es.map(k=>`<button type="button" class="ghost" data-esp="${k}">${rot(k)}</button>`).join('')+'<span class="sm">Nestas datas a casa avalia os pedidos e escolhe quem vai tocar.</span>':'';
   $('esp').querySelectorAll('[data-esp]').forEach(b=>b.onclick=()=>{const x=dt(b.dataset.esp);MV=new Date(x.getFullYear(),x.getMonth(),1);cal();$('cal').scrollIntoView({block:'center'})});
   $('ant').onclick=()=>{MV=new Date(y,mo-1,1);cal()};$('prox').onclick=()=>{MV=new Date(y,mo+1,1);cal()};
-  $('cal').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d;if(SEL.has(k))SEL.delete(k);else if(SEL.size>=60)return erro('Dá para pedir até 60 datas por vez.');else SEL.add(k);cal();$('cal').querySelector(`[data-d="${k}"]`).focus({preventScroll:true})});
+  $('cal').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{const k=b.dataset.d;const tem=SEL.has(k);SEL.forEach(x=>{if(x.slice(0,7)===k.slice(0,7))SEL.delete(x)});if(!tem)SEL.add(k);cal();$('cal').querySelector(`[data-d="${k}"]`).focus({preventScroll:true})});
   const s=[...SEL].sort();$('res').textContent=s.length?`${s.length} data${s.length>1?'s':''}: ${junta(s.map(rot))}`:'Nenhuma data escolhida ainda.'}
 function erro(t,id){$('msg').className='msg bad';$('msg').textContent=t;if(id)$(id).focus()}
 async function agenda(){let r=sb?await sb.rpc('agenda_musica'):{error:1};
@@ -135,7 +135,8 @@ $('bt').onclick=async()=>{const v=i=>$(i).value.trim(),ds=[...SEL].sort(),b=$('b
   if(error||!data){$('cmsg').className='msg bad';$('cmsg').textContent='Não deu certo agora. Tente de novo.';return}
   if(data.r==='cardapio'){await agenda();mostraCard();$('cmsg').className='msg bad';$('cmsg').textContent='O cardápio acabou de mudar. Confira e dê o seu ok de novo.';return}
   if(data.r==='ocupada'){await agenda();tela('f');return erro(`${junta(data.datas.map(curta))} acabou de sair da agenda. Confira as datas e envie de novo.`)}
-  const T={indisponivel:'Essas datas não estão disponíveis no momento.',nome:'Escreva seu nome artístico.',zap:'Confira o WhatsApp: DDD + número.',aceite:'Marque que aceita o contato pelo WhatsApp.',pix:'Confira a chave Pix e o nome de quem recebe.',formacao:'Diga se é solo, dupla, trio ou quarteto.',datas:'Escolha de 1 a 60 datas.',limite:'Você já tem muitas datas em análise. Espere a resposta do Musta para pedir mais.',cheio:'Recebemos muitos pedidos hoje. Tente amanhã.'};
+  if(data.r==='mes'){data.datas.forEach(d=>SEL.delete(d));cal();tela('f');return erro(`Cada cantor pode pedir uma data por mês, e você já tem pedido em ${junta([...new Set(data.datas.map(d=>MES[dt(d).getMonth()]))])}. ${SEL.size?'Tiramos essa escolha. Confira as outras datas e envie de novo.':'Escolha uma data em outro mês.'}`)}
+  const T={indisponivel:'Essas datas não estão disponíveis no momento.',nome:'Escreva seu nome artístico.',zap:'Confira o WhatsApp: DDD + número.',aceite:'Marque que aceita o contato pelo WhatsApp.',pix:'Confira a chave Pix e o nome de quem recebe.',formacao:'Diga se é solo, dupla, trio ou quarteto.',datas:'Confira as datas escolhidas.',limite:'Você já tem muitas datas em análise. Espere a resposta do Musta para pedir mais.',cheio:'Recebemos muitos pedidos hoje. Tente amanhã.'};
   if(data.r!=='ok'){tela('f');return erro(T[data.r]||'Não deu certo agora. Tente de novo.')}
   guarda(data.lote);const t=junta(ds.map(rot));$('ptxt').textContent=t;
   $('pzap').href=zapCasa(`Oi! Aqui é ${v('nome')}. Li o cardápio de cantor, estou de acordo e pedi pelo site para tocar no Musta: ${t}.`);
