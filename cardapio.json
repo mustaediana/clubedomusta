@@ -10,26 +10,29 @@
      "nome": "Croquete de Costela (12 un.)",
      "preco": 89.9,
      "desc": "Nosso carro-chefe, criado pela chef Dona Tata. Sem massa, super crocante por fora e suculento por dentro. Acompanha molho especial.",
-     "foto": "img/croquete.jpg",
-     "top": true
+     "top": true,
+     "foto": "img/p/croquete.webp"
     },
     {
      "cod": "137",
      "nome": "Queijo Coalho Frito",
      "preco": 54.9,
-     "desc": "Queijo em cubos empanado na farinha panko, servido com goiabada caseira."
+     "desc": "Queijo em cubos empanado na farinha panko, servido com goiabada caseira.",
+     "foto": "img/p/queijo-coalho.webp"
     },
     {
      "cod": "127",
      "nome": "Gurjão de Peixe",
      "preco": 89.9,
-     "desc": "Tiras de tilápia empanadas e fritas, crocantes e suculentas. Acompanha molho tártaro especial."
+     "desc": "Tiras de tilápia empanadas e fritas, crocantes e suculentas. Acompanha molho tártaro especial.",
+     "foto": "img/p/gurjao.webp"
     },
     {
      "cod": "128",
      "nome": "Batata Frita",
      "preco": 36.9,
-     "desc": "Sequinha e super crocante."
+     "desc": "Sequinha e super crocante.",
+     "foto": "img/p/batata-frita.webp"
     },
     {
      "cod": "129",
@@ -41,40 +44,45 @@
      "cod": "132",
      "nome": "Aipim com Parmesão",
      "preco": 36.9,
-     "desc": "Aipim fritinho com parmesão de verdade. Acompanha molho tártaro especial."
+     "desc": "Aipim fritinho com parmesão de verdade. Acompanha molho tártaro especial.",
+     "foto": "img/p/aipim.webp"
     },
     {
      "cod": "130",
      "nome": "Camarão Maluco",
      "preco": 79.9,
-     "desc": "Camarão sete-barbas G com casca, empanado e frito. Acompanha molho tártaro especial."
+     "desc": "Camarão sete-barbas G com casca, empanado e frito. Acompanha molho tártaro especial.",
+     "foto": "img/p/camarao-maluco.webp"
     },
     {
      "cod": "131",
      "nome": "Frango Crocante",
      "preco": 69.9,
      "desc": "Tiras de peito de frango empanadas na panko. Acompanha molho tártaro especial.",
-     "foto": "img/frango-crocante.jpg",
-     "top": true
+     "top": true,
+     "foto": "img/p/frango-crocante.webp"
     },
     {
      "cod": "133",
      "nome": "Quarteto Mineiro",
      "desc": "Linguicinha artesanal, queijo coalho, panceta e aipim, tudo fritinho. Acompanha molho tártaro especial.",
-     "preco": 99.9
+     "preco": 99.9,
+     "foto": "img/p/quarteto.webp"
     },
     {
      "cod": "135",
      "nome": "Carne Seca Especial do Musta",
      "preco": 109.9,
      "desc": "Charque refogado no cream cheese, gratinado com muçarela. Acompanha torradas, aipim e banana-da-terra. Finalizado na mesa.",
-     "top": true
+     "top": true,
+     "foto": "img/p/carne-seca.webp"
     },
     {
      "cod": "136",
      "nome": "Filé ao Molho Gorgonzola",
      "desc": "Filé em cubos salteado na manteiga de garrafa com molho de gorgonzola. Acompanha torradas.",
-     "preco": 179.9
+     "preco": 179.9,
+     "foto": "img/p/file-gorgonzola.webp"
     }
    ],
    "capa": "img/croquete-cesta.jpg"
@@ -87,21 +95,29 @@
      "cod": "138",
      "nome": "Carne de Sol (fritas ou aipim)",
      "preco": 114.9,
-     "desc": "Carne de sol de baby beef, salteada na manteiga de garrafa e finalizada com cebola."
+     "desc": "Carne de sol de baby beef, salteada na manteiga de garrafa e finalizada com cebola.",
+     "foto": "img/p/carne-de-sol.webp",
+     "escolha": [
+      [
+       "Batata frita",
+       "Aipim"
+      ]
+     ]
     },
     {
      "cod": "141",
      "nome": "Kieber (1 un.)",
      "preco": 77.9,
-     "desc": "Criação capixaba: peito de frango, presunto e queijo. Acompanha molho tártaro especial."
+     "desc": "Criação capixaba: peito de frango, presunto e queijo. Acompanha molho tártaro especial.",
+     "foto": "img/p/kieber.webp"
     },
     {
      "cod": "140",
      "nome": "Torresmo Barriguinha",
      "preco": 39.9,
      "desc": "Panceta saborosa e crocante, finalizada na mesa.",
-     "foto": "img/torresmo.jpg",
-     "top": true
+     "top": true,
+     "foto": "img/p/torresmo.webp"
     },
     {
      "cod": "143",
@@ -113,13 +129,15 @@
      "cod": "124",
      "nome": "Caldinho de Feijão Raiz",
      "preco": 27.9,
-     "desc": "Caldo de feijão bem temperadinho da Dona Tata."
+     "desc": "Caldo de feijão bem temperadinho da Dona Tata.",
+     "foto": "img/p/caldinho.webp"
     },
     {
      "cod": "120",
      "nome": "Mocotó (caldo)",
      "preco": 36.9,
-     "desc": "Servido com croutons e pimenta especial da casa."
+     "desc": "Servido com croutons e pimenta especial da casa.",
+     "foto": "img/p/mocoto.webp"
     },
     {
      "cod": "122",
@@ -145,7 +163,8 @@
      "nome": "Picanha com Aligot do Musta",
      "preco": 289.9,
      "desc": "A estrela da casa. Picanha super macia, fritas e arroz biro-biro, com aligot servido na mesa.",
-     "top": true
+     "top": true,
+     "foto": "img/p/picanha-aligot.webp"
     },
     {
      "cod": "",
@@ -164,7 +183,14 @@
        "p": 189.9
       }
      ],
-     "desc": "Acompanha batata frita, feijão tropeiro, arroz branco e salada de maionese ou vinagrete."
+     "desc": "Acompanha batata frita, feijão tropeiro, arroz branco e salada de maionese ou vinagrete.",
+     "foto": "img/p/refeicao-chapa.webp",
+     "escolha": [
+      [
+       "Salada de maionese",
+       "Vinagrete"
+      ]
+     ]
     },
     {
      "cod": "",
@@ -179,13 +205,15 @@
        "p": 229.9
       }
      ],
-     "desc": "Empanada e gratinada com molho sugo artesanal. Acompanha arroz branco e purê com queijo."
+     "desc": "Empanada e gratinada com molho sugo artesanal. Acompanha arroz branco e purê com queijo.",
+     "foto": "img/p/parmegiana.webp"
     },
     {
      "cod": "11",
      "nome": "Arroz Sertanejo",
      "preco": 129.9,
-     "desc": "Carne seca no molho branco, gratinada com muçarela e parmesão. Acompanha arroz e batata chips."
+     "desc": "Carne seca no molho branco, gratinada com muçarela e parmesão. Acompanha arroz e batata chips.",
+     "foto": "img/p/sertanejo.webp"
     },
     {
      "cod": "620",
@@ -197,7 +225,8 @@
      "cod": "355",
      "nome": "Camarão Elite",
      "preco": 269.9,
-     "desc": "Creme de queijo com arroz e camarão, gratinado com muçarela. Acompanha batata chips."
+     "desc": "Creme de queijo com arroz e camarão, gratinado com muçarela. Acompanha batata chips.",
+     "foto": "img/p/camarao-elite.webp"
     }
    ],
    "capa": "img/gratinado-chips.jpg"
@@ -211,20 +240,38 @@
      "nome": "Trio da Felicidade",
      "preco": 218.9,
      "desc": "Picanha em tiras, queijo coalho e batata frita ou aipim. Acompanha goiabada caseira.",
-     "foto": "img/chapa.jpg",
-     "top": true
+     "top": true,
+     "foto": "img/p/trio2.webp",
+     "escolha": [
+      [
+       "Batata frita",
+       "Aipim"
+      ]
+     ]
     },
     {
      "cod": "2000",
      "nome": "Chapa de Picanha",
      "preco": 172.9,
-     "desc": "Acompanha fritas ou aipim e molho especial."
+     "desc": "Acompanha fritas ou aipim e molho especial.",
+     "escolha": [
+      [
+       "Batata frita",
+       "Aipim"
+      ]
+     ]
     },
     {
      "cod": "242",
      "nome": "Chapa de Baby Beef",
      "preco": 139.9,
-     "desc": "Acompanha fritas ou aipim e molho especial."
+     "desc": "Acompanha fritas ou aipim e molho especial.",
+     "escolha": [
+      [
+       "Batata frita",
+       "Aipim"
+      ]
+     ]
     },
     {
      "cod": "106",
@@ -279,13 +326,33 @@
      "cod": "111",
      "nome": "Kids Frango Grelhado",
      "preco": 49.9,
-     "desc": "Kids: arroz, feijão em calda, batata frita e salada de alface e tomate. Proteína empanada ou purê no lugar da batata: + R$ 4,00."
+     "desc": "Kids: arroz, feijão em calda, batata frita e salada de alface e tomate. Proteína empanada ou purê no lugar da batata: + R$ 4,00.",
+     "extra": [
+      {
+       "n": "Proteína empanada",
+       "p": 4.0
+      },
+      {
+       "n": "Purê no lugar da batata",
+       "p": 4.0
+      }
+     ]
     },
     {
      "cod": "112",
      "nome": "Kids Mignon Grelhado",
      "preco": 75.9,
-     "desc": "Kids: arroz, feijão em calda, batata frita e salada de alface e tomate. Proteína empanada ou purê no lugar da batata: + R$ 4,00."
+     "desc": "Kids: arroz, feijão em calda, batata frita e salada de alface e tomate. Proteína empanada ou purê no lugar da batata: + R$ 4,00.",
+     "extra": [
+      {
+       "n": "Proteína empanada",
+       "p": 4.0
+      },
+      {
+       "n": "Purê no lugar da batata",
+       "p": 4.0
+      }
+     ]
     }
    ]
   },
@@ -297,15 +364,16 @@
      "cod": "807",
      "nome": "Fire Bird",
      "preco": 64.9,
-     "desc": "Na chapa quente: 2 brownies, 2 bolas de sorvete, morangos e muita ganache de chocolate."
+     "desc": "Na chapa quente: 2 brownies, 2 bolas de sorvete, morangos e muita ganache de chocolate.",
+     "foto": "img/p/fire-bird.webp"
     },
     {
      "cod": "145",
      "nome": "Petit Gâteau",
      "preco": 44.9,
      "desc": "Com sorvete de creme e morangos.",
-     "foto": "img/petit-gateau.jpg",
-     "top": true
+     "top": true,
+     "foto": "img/p/petit.webp"
     },
     {
      "cod": "146",
@@ -344,7 +412,8 @@
     {
      "cod": "116",
      "nome": "Feijão Tropeiro",
-     "preco": 44.9
+     "preco": 44.9,
+     "foto": "img/p/tropeiro.webp"
     },
     {
      "cod": "117",
@@ -412,21 +481,23 @@
      "cod": "822",
      "nome": "Fake Egg",
      "preco": 37.9,
-     "desc": "Parece um ovo, mas é fake: maracujá, soda, Jack Daniels e espuma cítrica."
+     "desc": "Parece um ovo, mas é fake: maracujá, soda, Jack Daniels e espuma cítrica.",
+     "foto": "img/p/fake-egg.webp"
     },
     {
      "cod": "801",
      "nome": "Do Lixo ao Luxo",
      "preco": 35.9,
      "desc": "Grenadine, maracujá, laranja, Bacardi e espuma cítrica.",
-     "foto": "img/do-lixo-ao-luxo.jpg",
-     "top": true
+     "top": true,
+     "foto": "img/p/lixo-luxo.webp"
     },
     {
      "cod": "233",
      "nome": "Tropicália (sem álcool)",
      "preco": 32.9,
-     "desc": "Maracujá, manga, laranja, leite condensado e chantilly."
+     "desc": "Maracujá, manga, laranja, leite condensado e chantilly.",
+     "foto": "img/p/tropicalia.webp"
     }
    ],
    "capa": "img/do-lixo-ao-luxo.jpg"
@@ -439,19 +510,22 @@
      "cod": "174",
      "nome": "Camila Rocha",
      "preco": 42.0,
-     "desc": "Morango, leite condensado, vodka, Ice limão e espuma de limão-siciliano."
+     "desc": "Morango, leite condensado, vodka, Ice limão e espuma de limão-siciliano.",
+     "foto": "img/p/camila.webp"
     },
     {
      "cod": "172",
      "nome": "Jessica Hemilly",
      "preco": 42.0,
-     "desc": "Gin, Red Bull Tropical, laranja-baía e morangos."
+     "desc": "Gin, Red Bull Tropical, laranja-baía e morangos.",
+     "foto": "img/p/jessica.webp"
     },
     {
      "cod": "170",
      "nome": "Rhaonny Soares",
      "preco": 39.9,
-     "desc": "Morango, suco de laranja, vodka, chopp de vinho e laranja-baía."
+     "desc": "Morango, suco de laranja, vodka, chopp de vinho e laranja-baía.",
+     "foto": "img/p/rhaonny.webp"
     },
     {
      "cod": "171",
@@ -462,7 +536,8 @@
     {
      "cod": "155",
      "nome": "Caipirinha",
-     "preco": 29.0
+     "preco": 29.0,
+     "foto": "img/p/caipirinha.webp"
     },
     {
      "cod": "156",
@@ -472,7 +547,8 @@
     {
      "cod": "157",
      "nome": "Caipilé",
-     "preco": 34.0
+     "preco": 34.0,
+     "foto": "img/p/caipile.webp"
     },
     {
      "cod": "160",
@@ -482,13 +558,14 @@
     {
      "cod": "162",
      "nome": "Moscow Mule",
-     "preco": 35.9
+     "preco": 35.9,
+     "foto": "img/p/moscow.webp"
     },
     {
      "cod": "159",
      "nome": "Gin Tônica",
      "preco": 35.9,
-     "foto": "img/drink.jpg"
+     "foto": "img/p/gin.webp"
     },
     {
      "cod": "164",
@@ -498,12 +575,15 @@
     {
      "cod": "158",
      "nome": "Aperol",
-     "preco": 49.9
+     "preco": 49.9,
+     "foto": "img/p/aperol.webp"
     },
     {
      "cod": "161",
      "nome": "Sex on the Beach",
-     "preco": 40.9
+     "preco": 40.9,
+     "foto": "img/p/sex-beach.webp",
+     "video": "img/p/sex-beach.mp4"
     },
     {
      "cod": "163",
@@ -527,7 +607,8 @@
        "n": "Amendoim",
        "p": 70.0
       }
-     ]
+     ],
+     "foto": "img/p/batidinha.webp"
     }
    ],
    "capa": "img/drink.jpg"
@@ -539,7 +620,8 @@
     {
      "cod": "194",
      "nome": "Coquetel Frutas Vermelhas",
-     "preco": 32.9
+     "preco": 32.9,
+     "foto": "img/p/frutas-vermelhas.webp"
     },
     {
      "cod": "192",
@@ -595,7 +677,7 @@
        "p": 16.9
       }
      ],
-     "foto": "img/suco.jpg"
+     "foto": "img/p/suco.webp"
     },
     {
      "cod": "178",
@@ -824,99 +906,110 @@
      "cod": "",
      "nome": "Lumé Brut",
      "preco": 89.0,
-     "desc": "Brasil · espumante natural brut. Refrescante e vibrante, de bolhas finas e final seco. Perfeito para brindar. Combina com feijoada, torresmo, queijo coalho frito, coxinha, gurjão e camarão maluco.",
+     "desc": "Brasil · espumante natural brut. Refrescante e vibrante, de bolhas finas e final seco. Perfeito para brindar. Combina com torresmo barriguinha, queijo coalho frito, coxinha à lá Musta e gurjão de peixe.",
      "tipo": "espumante"
     },
     {
      "cod": "",
      "nome": "Prophecia Vinho Verde Rosé",
      "preco": 89.0,
-     "desc": "Portugal · vinho verde. Leve, fresco e levemente frisante, com notas de frutas vermelhas. Combina com camaralho, camarão maluco, aipim com parmesão, batata e tilápia.",
-     "tipo": "rose"
+     "desc": "Portugal · vinho verde. Leve, fresco e levemente frisante, com notas de frutas vermelhas. Combina com camaralho, camarão maluco, aipim com parmesão e queijo coalho frito.",
+     "tipo": "rose",
+     "garrafa": "img/v/prophecia-rose.webp"
     },
     {
      "cod": "",
      "nome": "La Colina Sauvignon Blanc",
      "preco": 69.0,
-     "desc": "Chile · Valle Central. Fresco e cítrico. Vai muito bem com peixes, saladas e petiscos. Combina com gurjão de peixe, tilápia, camarão elite e queijo coalho frito.",
+     "desc": "Chile · Valle Central. Fresco e cítrico. Vai muito bem com peixes e petiscos. Combina com gurjão de peixe, camarão elite, camarão maluco e queijo coalho frito.",
      "tipo": "branco"
     },
     {
      "cod": "",
      "nome": "Prophecia Vinho Verde Branco",
      "preco": 89.0,
-     "desc": "Portugal · vinho verde. Leve e refrescante, de notas cítricas. Ótimo com frutos do mar. Combina com gurjão de peixe, tilápia, camarão elite e camaralho.",
-     "tipo": "branco"
+     "desc": "Portugal · vinho verde. Leve e refrescante, de notas cítricas. Ótimo com frutos do mar. Combina com gurjão de peixe, camarão maluco, camarão elite e camaralho.",
+     "tipo": "branco",
+     "garrafa": "img/v/prophecia-branco.webp"
     },
     {
      "cod": "",
      "nome": "Mayos Pinot Noir",
      "preco": 109.0,
-     "desc": "Chile · pinot noir · Valle Central. Leve e delicado, com frutas vermelhas. Bom com aves e carnes leves.",
-     "tipo": "tinto"
+     "desc": "Chile · pinot noir · Valle Central. Leve e delicado, com frutas vermelhas. Bom com aves e carnes leves. Combina com frango crocante, parmegiana executiva de frango e arroz sertanejo.",
+     "tipo": "tinto",
+     "garrafa": "img/v/mayos.webp"
     },
     {
      "cod": "",
      "nome": "La Colina Cabernet Sauvignon",
      "preco": 69.0,
-     "desc": "Chile · cabernet sauvignon · Valle Central. Equilibrado, com frutas vermelhas e taninos suaves. Combina com parmegiana de mignon, carne seca especial, quarteto mineiro e chapas.",
-     "tipo": "tinto"
+     "desc": "Chile · cabernet sauvignon · Valle Central. Equilibrado, com frutas vermelhas e taninos suaves. Combina com parmegiana, carne seca especial, quarteto mineiro e chapa de baby beef.",
+     "tipo": "tinto",
+     "garrafa": "img/v/la-colina-cabernet.webp"
     },
     {
      "cod": "",
      "nome": "Torre de l'Ile",
      "preco": 119.0,
-     "desc": "França · Bordeaux. Clássico de Bordeaux, com frutas vermelhas e taninos macios. Combina com parmegiana de mignon, filé mignon a 3 queijos e carne seca especial.",
-     "tipo": "tinto"
+     "desc": "França · Bordeaux. Clássico de Bordeaux, com frutas vermelhas e taninos macios. Combina com parmegiana, filé mignon a 3 queijos e carne seca especial.",
+     "tipo": "tinto",
+     "garrafa": "img/v/torre-de-lile.webp"
     },
     {
      "cod": "",
      "nome": "Sin Rodeo",
      "preco": 139.0,
-     "desc": "Argentina · malbec · Mendoza. Frutado, macio e fácil de beber. Parceiro das carnes. Combina com picanha na chapa, carne de sol e Musta Supreme.",
-     "tipo": "tinto"
+     "desc": "Argentina · malbec · Mendoza. Frutado, macio e fácil de beber. Parceiro das carnes. Combina com chapa de picanha, carne de sol e Musta Supreme.",
+     "tipo": "tinto",
+     "garrafa": "img/v/sin-rodeo.webp"
     },
     {
      "cod": "",
      "nome": "Alterra Reserva Especial",
      "preco": 139.0,
-     "desc": "Chile · cabernet sauvignon · Aconcágua. Frutas negras e toque de carvalho. Sofisticado e equilibrado. Combina com picanha, filé ao gorgonzola e Trio da Felicidade.",
-     "tipo": "tinto"
+     "desc": "Chile · cabernet sauvignon · Aconcágua. Frutas negras e toque de carvalho. Sofisticado e equilibrado. Combina com chapa de picanha, filé ao molho gorgonzola e Trio da Felicidade.",
+     "tipo": "tinto",
+     "garrafa": "img/v/alterra.webp"
     },
     {
      "cod": "",
      "nome": "Famiglia Ricciadoro Primitivo",
      "preco": 159.0,
      "desc": "Itália · primitivo · Puglia. Encorpado e macio, com notas de ameixa e frutas maduras. Combina com picanha com aligot, carne de sol e Musta Supreme.",
-     "tipo": "tinto"
+     "tipo": "tinto",
+     "garrafa": "img/v/ricciadoro.webp"
     },
     {
      "cod": "",
      "nome": "Chianti Granduca dei Sani",
      "preco": 169.0,
-     "desc": "Itália · Chianti DOCG · Toscana. Notas de cereja e acidez viva. Perfeito com massas e molho vermelho. Combina com parmegianas.",
-     "tipo": "tinto"
+     "desc": "Itália · Chianti DOCG · Toscana. Notas de cereja e acidez viva. Perfeito com molho de tomate. Combina com parmegiana, parmegiana executiva de mignon e croquete de costela.",
+     "tipo": "tinto",
+     "garrafa": "img/v/chianti.webp"
     },
     {
      "cod": "",
      "nome": "Finca Rivadavia Gran Reserva",
      "preco": 189.0,
-     "desc": "Argentina · malbec · Mendoza. Encorpado, com frutas maduras e toque de carvalho.",
+     "desc": "Argentina · malbec · Mendoza. Encorpado, com frutas maduras e toque de carvalho. Combina com chapa de picanha, refeição na chapa e chapa de baby beef.",
      "tipo": "tinto"
     },
     {
      "cod": "",
      "nome": "La Chapelle Saint-Loup",
      "preco": 209.0,
-     "desc": "França · Bordeaux AOC. Blend francês elegante e aveludado, com frutas vermelhas e especiarias. Combina com parmegiana de mignon, filé mignon a 3 queijos e alcatra na chapa.",
-     "tipo": "tinto"
+     "desc": "França · Bordeaux AOC. Blend francês elegante e aveludado, com frutas vermelhas e especiarias. Combina com parmegiana, filé mignon a 3 queijos e chapa de baby beef.",
+     "tipo": "tinto",
+     "garrafa": "img/v/la-chapelle.webp"
     },
     {
      "cod": "",
      "nome": "Yoli Reserva",
      "preco": 419.0,
      "desc": "Argentina · blend de malbecs · Mendoza. Intenso e elegante, com frutas negras e final longo. Combina com picanha com aligot, Trio da Felicidade e Musta Supreme.",
-     "tipo": "tinto"
+     "tipo": "tinto",
+     "garrafa": "img/v/yoli.webp"
     },
     {
      "cod": "215",
@@ -958,7 +1051,8 @@
      "preco": 59.9,
      "desc": "Coxinha sem massa com frango desfiado super suculento.",
      "grupo": "Petiscos",
-     "marca": true
+     "marca": true,
+     "foto": "img/p/coxinha.webp"
     },
     {
      "cod": "476",
@@ -966,7 +1060,8 @@
      "preco": 49.9,
      "desc": "Pão de alho com muito camarão gratinado. Crocante e irresistível.",
      "grupo": "Petiscos",
-     "marca": true
+     "marca": true,
+     "foto": "img/p/camaralho.webp"
     },
     {
      "cod": "624",
@@ -988,7 +1083,8 @@
      "nome": "Batata Abusada",
      "preco": 39.9,
      "desc": "Batata frita super crocante com molho de queijo e costela desfiada.",
-     "grupo": "Petiscos"
+     "grupo": "Petiscos",
+     "foto": "img/p/batata-abusada.webp"
     },
     {
      "cod": "681",
