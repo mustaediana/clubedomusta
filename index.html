@@ -65,10 +65,11 @@
 :root{--k:#1B140A;--ink:#1B140A;--mute:#6A6257;--line:#E9E5DD;--card:#fff}
 html{scroll-padding-top:84px}
 body,input,select,textarea,button{font-family:"Barlow Semi Condensed",system-ui,sans-serif}
-h1,h2,h3,.big,.cal-top b,.stepper output{font-family:"Barlow Semi Condensed",system-ui,sans-serif!important;font-weight:700}
-section{border:0;padding:64px 0}
+.big,.cal-top b,.stepper output,h1,h2,h3{font-family:"Barlow Semi Condensed",system-ui,sans-serif!important}
+h1,h2,h3{font-weight:500;text-transform:none;letter-spacing:-.005em}
+section{border:0;padding:104px 0}
 section p a{color:inherit}
-section h2{text-transform:uppercase;font-size:clamp(34px,5vw,54px)}
+section h2{font-size:clamp(30px,3.4vw,44px);line-height:1.1}
 .wrap{max-width:1240px;padding:0 20px}
 button,.btn{border-radius:99px}
 .card{border:0;border-radius:22px;box-shadow:0 10px 30px rgba(60,42,0,.12);padding:24px}
@@ -76,64 +77,62 @@ button,.btn{border-radius:99px}
 .topo .wrap{height:72px;display:flex;align-items:center;gap:14px}
 .topo .logo{display:flex;margin-right:auto}.topo .logo img{height:28px;width:auto;display:block}
 .topo nav{display:flex;gap:28px}
-.topo nav a{color:var(--k);text-decoration:none;text-transform:uppercase;font-size:15px;font-weight:500;padding:12px 0}
+.topo nav a{color:var(--k);text-decoration:none;font-size:16px;font-weight:500;padding:12px 0}
 .topo nav a:hover{box-shadow:inset 0 -3px var(--y)}
 .topo .res{background:var(--y);color:var(--k);text-decoration:none;font-weight:600;border-radius:99px;padding:10px 18px}
 .topo .abre{display:none;background:none;color:var(--k);padding:0;width:44px;min-height:44px}
-.aviso-ano{background:var(--k);color:var(--y);font-weight:600;text-align:center;padding:34px 16px 12px;margin-top:-22px}
-.capa{position:relative;margin-top:-22px;height:min(calc(100svh - 118px),860px);min-height:480px;background:var(--k);color:#fff;overflow:hidden;display:grid;align-items:end}
+.aviso-ano{background:var(--k);color:#E9DFC9;font-size:15px;text-align:center;padding:32px 16px 11px;margin-top:-22px}
+.capa{position:relative;margin-top:-22px;height:min(calc(100svh - 110px),820px);min-height:460px;background:var(--k);color:#fff;overflow:hidden;display:grid;align-items:center}
 .aviso-ano:not(.hidden)+.capa{margin-top:0}
-.capa video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(27,20,10,.94) 4%,rgba(27,20,10,.5) 42%,rgba(27,20,10,0) 68%)}
-.capa .wrap{position:relative;z-index:1;width:100%;padding-bottom:44px}
-.capa h1{text-transform:uppercase;font-size:clamp(58px,11vw,150px);line-height:.86;letter-spacing:-.015em}
-.capa h1 span{display:block;color:var(--y)}
-.capa .bts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.capa .btn{padding:15px 28px;font-size:18px}
-.capa .cl{background:#fff;color:var(--k)}
-.pausa{position:absolute;z-index:2;right:16px;top:40px;width:46px;min-height:46px;height:46px;padding:0;border-radius:50%;background:rgba(27,20,10,.72);color:#fff}
-.faixa-prog{background:var(--y);padding:20px 0}
-.faixa-prog .prog{margin:0;max-width:none;background:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
-.faixa-prog .pg+.pg{border:0}
-.faixa-prog .pi{background:var(--k);stroke:var(--y);width:46px;height:46px;padding:11px}
-.faixa-prog b{display:block;font-size:19px}.faixa-prog small{font-size:16px;font-weight:600}
-.tres{background:var(--y);padding:18px 0 64px}
-.tres .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.tc{display:flex;flex-direction:column;background:#fff;border-radius:22px;overflow:hidden;color:var(--k);text-decoration:none;box-shadow:0 10px 30px rgba(60,42,0,.12)}
-.tc img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block}
-.tc div{padding:20px 22px 24px;display:flex;flex-direction:column;flex:1;align-items:flex-start}
-.tc h2,.tc h3{font-size:30px;text-transform:uppercase}
-.tc p{margin:8px 0 18px;color:var(--mute);line-height:1.4}
-.tc .btn{margin-top:auto}
-.tc .tag{font-size:14px;font-weight:600;border-radius:99px;padding:3px 12px;background:#EFEBE2;margin-bottom:10px}.tc .tag.ok{background:#1f8a4c;color:#fff}
+.capa img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 45%}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(to left,rgba(27,20,10,.92) 18%,rgba(27,20,10,.55) 44%,rgba(27,20,10,0) 66%)}
+.capa .wrap{position:relative;z-index:1;width:100%}
+.capa .tx{margin-left:auto;width:min(400px,40%)}
+.capa h1{font-size:clamp(38px,4.6vw,64px);line-height:1.04;font-weight:500}
+.capa h1 span{display:block}
+.capa .bts{display:flex;align-items:center;gap:26px;margin-top:30px}
+.capa .btn{padding:14px 28px;font-size:17px;font-weight:600}
+.lk{display:inline-block;color:inherit;font-size:17px;font-weight:500;padding:8px 0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+.lk:hover{text-decoration-thickness:2px}
+.semana{padding:76px 0 0}
+.semana .prog{margin:0;max-width:none;background:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:0 72px}
+.semana .pg{padding:18px 0;border:0!important;display:flex;align-items:baseline;gap:16px}
+.semana .pg>div{flex:1}
+.semana b{display:block;font-size:21px;font-weight:500}.semana span{color:var(--mute);font-size:17px}
+.semana small{background:none!important;padding:0;font-size:16px;font-weight:500;color:var(--k)}
+.quadro{padding:76px 0 0}
+.quadro .wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:72px;align-items:center}
+.quadro.inv .wrap{grid-template-columns:1fr 1.6fr}.quadro.inv img{order:2}
+.quadro img{display:block;width:100%;height:auto;aspect-ratio:7/5;object-fit:cover;border-radius:6px}
+.quadro p{color:var(--mute);font-size:18px;line-height:1.5;margin:14px 0 20px;max-width:26em}
+.atalhos{padding:92px 0 104px}
+.atalhos .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:72px}
+.atalhos a{color:var(--k);text-decoration:none;border-top:1px solid var(--k);padding-top:20px;display:block}
+.atalhos b{font-size:22px;font-weight:500;display:block}.atalhos a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+.atalhos span{display:block;color:var(--mute);font-size:17px;line-height:1.45;margin-top:6px}
+.atalhos .tag{all:unset;font-size:15px;color:var(--mute)}
 #reservas{background:#F4F2EE}
-#reservas .resumo{background:var(--y)!important}
-.chapa{padding:0;background:var(--k);color:#fff;height:300vh}
-.chapa .gruda{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;grid-template-columns:1fr 1fr;align-items:center}
-.chapa canvas{grid-column:2;grid-row:1;width:100%;height:100%;display:block;object-fit:cover}
-.chapa .fr{grid-column:1;grid-row:1;position:relative;height:100%;display:grid;align-items:center;padding:0 40px 0 max(20px,calc((100vw - 1240px)/2 + 20px))}
-.chapa .fr>div{grid-area:1/1;opacity:0;translate:0 24px;transition:opacity .35s,translate .35s;pointer-events:none}
-.chapa .fr>div.on{opacity:1;translate:0;pointer-events:auto}
-.chapa .fr h2{font-size:clamp(44px,6.4vw,96px);line-height:.92;color:var(--y);margin:0}
-.chapa .fr p{font-size:20px;margin:16px 0 0;max-width:24em}
-.chapa .fr .btn{margin-top:22px}
+#reservas .grid2>div:first-child .resumo{background:none!important;border-radius:0;border-top:1px solid var(--k);border-bottom:1px solid var(--k);padding:16px 0;font-weight:500}
+#rres{background:#F4F2EE!important;font-weight:500}
+.perks li{background:none!important;border:0!important;border-radius:0!important;border-top:1px solid #4A3F2D!important;padding:14px 0!important;margin:0!important;font-weight:500}
+#clube h2{color:#fff!important}
+.regra{border:0!important;border-top:1px solid #4A3F2D!important;border-radius:0!important;padding:16px 0 0!important;background:none!important}
 @media(max-width:900px){
-  .wrap{padding:0 16px}section{padding:46px 0}
+  .wrap{padding:0 20px}section{padding:72px 0}
   .topo .wrap{height:64px;gap:10px}.topo .logo img{height:26px}
   .topo .abre{display:grid;place-items:center}
   .topo nav{position:absolute;top:calc(100% - 20px);left:0;right:0;z-index:-1;background:#fff;display:none;flex-direction:column;gap:0;padding:28px 24px 18px;border-radius:0 0 22px 22px;box-shadow:0 14px 24px rgba(60,42,0,.14)}
   .topo.aberto nav{display:flex}.topo nav a{font-size:18px;padding:14px 0;border-bottom:1px solid var(--line)}
-  .capa{height:min(calc(100svh - 110px),720px)}.capa video{height:80%;object-position:50% 100%}
-  .capa::after{background:linear-gradient(to top,var(--k) 21%,rgba(27,20,10,.55) 38%,rgba(27,20,10,0) 56%)}
-  .capa .wrap{padding-bottom:30px}.capa .bts .btn{flex:1;padding:15px 12px}
-  .faixa-prog .prog{grid-template-columns:1fr}.faixa-prog .pg+.pg{border-top:1px solid #DDA60A}
-  .tres .wrap{grid-template-columns:1fr;gap:18px}.tc img{aspect-ratio:16/10}
-  .chapa .gruda{grid-template-columns:1fr;grid-template-rows:62% 38%}
-  .chapa canvas{grid-column:1;object-position:50% 100%}
-  .chapa .fr{grid-row:2;align-items:start;padding:18px 16px 0}
-  .chapa .fr p{font-size:18px;margin-top:10px}
+  .capa{height:min(calc(100svh - 64px),760px);align-items:end}
+  .capa img{height:82%;object-position:50% 60%}
+  .capa::after{background:linear-gradient(to top,var(--k) 20%,rgba(27,20,10,.35) 38%,rgba(27,20,10,0) 52%)}
+  .capa .tx{width:auto;margin:0}.capa .wrap{padding-bottom:36px}
+  .capa h1{font-size:38px}.capa .bts{margin-top:22px;gap:24px}
+  .semana{padding:52px 0 0}.semana .prog{grid-template-columns:1fr}.semana .pg{padding:14px 0}
+  .quadro{padding:60px 0 0}.quadro .wrap,.quadro.inv .wrap{grid-template-columns:1fr;gap:24px;padding:0}
+  .quadro img,.quadro.inv img{order:0;border-radius:0;aspect-ratio:1/1}.quadro .tx{padding:0 20px}
+  .atalhos{padding:64px 0 76px}.atalhos .wrap{grid-template-columns:1fr;gap:30px}
 }
-@media(prefers-reduced-motion:reduce){.chapa{height:auto}.chapa .fr>div{transition:none}}
 </style>
 </head>
 <body>
@@ -146,21 +145,24 @@ button,.btn{border-radius:99px}
 
 <div class="hidden aviso-ano"><span>Fim de ano no Musta: </span><span id="aviso"></span></div>
 <header class="capa" id="inicio">
-  <video id="vcapa" muted loop playsinline autoplay poster="img/p/chapa-chef.webp" aria-hidden="true"><source src="img/p/chapa-chef-l.mp4" type="video/mp4" media="(min-width:901px)"><source src="img/p/chapa-chef.mp4" type="video/mp4"></video>
-  <button type="button" class="pausa" id="pausa" aria-label="Pausar vídeo"></button>
-  <div class="wrap"><h1>Comida não, <span>felicidade!</span></h1>
-  <div class="bts"><a class="btn y" href="#reservas">Reservar mesa</a><a class="btn cl" href="cardapio.html">Ver cardápio</a></div></div>
+  <picture><source media="(max-width:900px)" srcset="img/capa/home-m.webp"><img src="img/capa/home.webp" alt="Aligot derretido sobre a picanha na chapa, no Musta" fetchpriority="high"></picture>
+  <div class="wrap"><div class="tx"><h1>Comida não, <span>felicidade!</span></h1>
+  <div class="bts"><a class="btn y" href="#reservas">Reservar mesa</a><a class="lk" href="cardapio.html">Ver o cardápio</a></div></div></div>
 </header>
 
-<div class="faixa-prog"><div class="wrap"><div class="prog" aria-label="Programação da semana">
-    <div class="pg"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2.5" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/></svg><div><b id="pg_kt">Karaokê toda quinta</b><span id="pg_ks">Com rodada dupla de caipirinha</span></div><small id="pg_qui"></small></div>
-    <div class="pg"><svg class="pi" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg><div><b>Música ao vivo</b><span>Toda sexta e sábado</span></div><small id="pg_sex"></small></div>
+<div class="semana"><div class="wrap"><div class="prog" aria-label="Programação da semana">
+    <div class="pg"><div><b id="pg_kt">Karaokê toda quinta</b><span id="pg_ks">Com rodada dupla de caipirinha</span></div><small id="pg_qui"></small></div>
+    <div class="pg"><div><b>Música ao vivo</b><span>Toda sexta e sábado</span></div><small id="pg_sex"></small></div>
   </div></div></div>
 
-<div class="tres"><div class="wrap">
-  <a class="tc" href="cardapio.html#retirar"><img src="img/p/croquete.webp" alt="Croquete de costela do Musta" loading="lazy"><div><h3>Leve o Musta para casa</h3><p>Monte o pedido pelo celular, mande no WhatsApp e venha buscar.</p><span class="btn">Pedir para retirar</span></div></a>
-  <a class="tc" href="#fila"><img src="img/p/mesa.webp" alt="Mesa cheia de petiscos do Musta" loading="lazy"><div><span class="tag" id="tagfila">fila</span><h3>Fila de espera</h3><p>Entre na espera pelo celular e acompanhe a sua vez.</p><span class="btn">Ver a fila</span></div></a>
-  <a class="tc" href="#clube"><img src="img/p/camila.webp" alt="Drink Camila Rocha" loading="lazy"><div><span class="tag ok">grátis</span><h3>Clube do Musta</h3><p>Cada visita conta. Ganhe prêmios e presente de aniversário.</p><span class="btn">Quero participar</span></div></a>
+<div class="quadro"><div class="wrap"><img src="img/capa/gorgonzola.webp" alt="Filé ao molho gorgonzola com torradas" loading="lazy" width="1400" height="990"><div class="tx"><h2>Para dividir na mesa</h2><p>Filé ao molho gorgonzola, croquete de costela e camarão maluco.</p><a class="lk" href="cardapio.html">Ver o cardápio</a></div></div></div>
+
+<div class="quadro inv"><div class="wrap"><img src="img/capa/brinde.webp" alt="Brinde com gin tônica e sex on the beach do Musta" loading="lazy" width="1400" height="990"><div class="tx"><h2>Drinks da casa</h2><p>Gin tônica, sex on the beach, moscow mule e os drinks para foto.</p><a class="lk" href="cardapio.html#bebidas">Ver os drinks</a></div></div></div>
+
+<div class="atalhos"><div class="wrap">
+  <a href="cardapio.html#retirar"><b>Pedir para retirar</b><span>Monte o pedido pelo celular e venha buscar.</span></a>
+  <a href="#fila"><b>Fila de espera</b><span>Acompanhe a sua vez de onde estiver. Agora: <i class="tag" id="tagfila">fila</i></span></a>
+  <a href="#clube"><b>Clube do Musta</b><span>Cada visita conta para o seu prêmio. É grátis.</span></a>
 </div></div>
 
 <section id="reservas"><div class="wrap grid2">
@@ -198,17 +200,12 @@ button,.btn{border-radius:99px}
   </div>
 </div></section>
 
-<section class="chapa" id="chapa" aria-label="Carnes do Musta"><div class="gruda">
-  <canvas id="cchapa" width="640" height="770" role="img" aria-label="Carne grelhada sendo montada na chapa, na cozinha do Musta"></canvas>
-  <div class="fr"><div class="on"><h2>Grelhada<br>na hora</h2><p>A carne sai da grelha e vai para a chapa quente.</p></div><div><h2>Finalizada<br>à mão</h2><p>Cada chapa é montada na nossa cozinha, uma por uma.</p></div><div><h2>Direto para<br>a sua mesa</h2><p>Picanha com aligot, trio da felicidade, refeição na chapa e mais.</p><a class="btn y" href="cardapio.html#carnes">Ver as carnes</a></div></div>
-</div></section>
-
 <section id="fila"><div class="wrap grid2">
   <div>
     <h2>Fila de espera</h2>
     <p>Salão cheio? Entre na fila pelo celular, acompanhe quantos grupos estão na sua frente e veja na tela quando a sua mesa estiver pronta.</p>
     <p class="sm" id="filainfo"></p>
-    <p><a href="cardapio.html#bar-da-fila" style="font-weight:700;text-decoration:underline">Enquanto espera, peça no Bar da Fila →</a></p>
+    <p><a href="cardapio.html#bar-da-fila" style="font-weight:700;text-decoration:underline">Enquanto espera, peça no Bar da Fila</a></p>
   </div>
   <div class="card">
     <div id="ffechada"><h3 style="font-size:30px">A fila online está fechada agora</h3><p>Ela abre quando o salão lota. Se tiver mesa livre, é só chegar!</p></div>
@@ -435,28 +432,12 @@ $('fvis').addEventListener('submit',async e=>{e.preventDefault();const r=$('vres
 }
 </script>
 <script>
-{ // menu, vídeo do alto e a carne que se mexe conforme a pessoa rola
-const $=i=>document.getElementById(i),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches;
+{ // menu do celular
+const $=i=>document.getElementById(i);
 $('abre').onclick=()=>$('abre').setAttribute('aria-expanded',$('topo').classList.toggle('aberto'));
 $('nav').addEventListener('click',()=>{$('topo').classList.remove('aberto');$('abre').setAttribute('aria-expanded',false)});
-const v=$('vcapa'),p=$('pausa');let parado=calmo;
-const ic=()=>{p.innerHTML=`<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="${v.paused?'M7 4l13 8-13 8z':'M6 4h4v16H6zM14 4h4v16h-4z'}"/></svg>`;p.setAttribute('aria-label',v.paused?'Tocar vídeo':'Pausar vídeo')};
-v.onplay=v.onpause=ic;if(calmo){v.autoplay=false;v.pause()}ic();
-p.onclick=()=>{parado=!v.paused;parado?v.pause():v.play().catch(()=>{})};
-new IntersectionObserver(e=>{e[0].isIntersecting&&!parado?v.play().catch(()=>{}):v.pause()}).observe(v);
-
 // a tela da reserva encolhe ao confirmar: leva a pessoa até a confirmação
 new MutationObserver(()=>{if(!$('rok').classList.contains('hidden'))$('rok').scrollIntoView({block:'center',behavior:'instant'})}).observe($('rok'),{attributes:true,attributeFilter:['class']});
-
-const N=60,sec=$('chapa'),cv=$('cchapa'),cx=cv.getContext('2d'),fr=[],tx=[...sec.querySelectorAll('.fr>div')];let quer=0;
-const src=k=>`img/chapa/${String(k+1).padStart(2,'0')}.webp`;
-const pinta=()=>{for(let d=0;d<N;d++)for(const k of [quer-d,quer+d])if(fr[k]?.complete&&fr[k].naturalWidth){cx.drawImage(fr[k],0,0,cv.width,cv.height);return}};
-const pega=k=>{if(fr[k])return;fr[k]=new Image();fr[k].onload=pinta;fr[k].src=src(k)};
-const rola=()=>{const r=sec.getBoundingClientRect(),t=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));quer=Math.round(t*(N-1));pinta();const e=t<.36?0:t<.7?1:2;tx.forEach((x,i)=>x.classList.toggle('on',i===e))};
-new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();
-  if(calmo||navigator.connection?.saveData){quer=N-1;pega(N-1);tx.forEach((x,i)=>x.classList.toggle('on',i===2));sec.style.height='auto';return}
-  for(let k=0;k<N;k+=6)pega(k);for(let k=0;k<N;k++)pega(k);
-  let q=0;addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;rola()})},{passive:true});addEventListener('resize',rola);rola()},{rootMargin:'900px'}).observe(sec);
 }
 </script>
 </body>

@@ -21,6 +21,9 @@ window.MUSTA = {
   RETIRADA: {ATIVA:true, DE:"17:00", ATE:"23:00", PREPARO_MIN:30,
     FORA_CATEGORIAS:["Drinks instagramáveis","Drinks","Doses","Drinks de aniversário"],
     FORA_ITENS:["Embalagem (un.)","Taça Suave Galiotto","Rolha (por garrafa)","Heineken 600 ml","Corona 600 ml","Stella Pure Gold 600 ml","Stella 600 ml","Original 600 ml","Brahma 600 ml"]},
+  // Cardápio do site. QUERIDINHOS: nomes iguais aos do cardapio.json, de qualquer menu, na ordem em que aparecem (vazio = os marcados com "top").
+  // ORDEM: em cada categoria, os itens que vêm primeiro; o resto segue como está. Ex.: {"Petiscos":["Frango Crocante"]}
+  CARDAPIO: {QUERIDINHOS:[], ORDEM:{}},
   // Fila do portão: depois de quantos minutos casal ou pessoa sozinha também pega mesa de 4 (0 = sempre, pela ordem de chegada; null = nunca).
   FILA_MESA_MAIOR_MIN: 0,
   // Karaokê a mais, além da quinta: mês -> dias da semana (0 = domingo). Dezembro: terça também, todo ano.
