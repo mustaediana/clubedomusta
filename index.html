@@ -268,9 +268,12 @@ const capDe=ms=>ms.reduce((s,n)=>s+(LUG[n]||4),0);
 const listaM=ms=>{const a=[...ms].sort((x,y)=>x-y).map(n=>String(n).padStart(2,'0'));return a.length>1?'mesas '+a.slice(0,-1).join(', ')+' e '+a.at(-1):'mesa '+a[0]};
 const certo=c=>c>=R.p&&c<=R.p+1;
 function combos(){const livre=n=>!OCUP.has(n)&&!FORA.has(n),out=new Map();
-  for(const n of MustaMapa.NUMS){if(!livre(n))continue;const add=ch=>{if(certo(capDe(ch)))out.set([...ch].sort((x,y)=>x-y).join(','),ch)};add([n]);
+  const peq=n=>(LUG[n]||4)<=2;
+  const viz=n=>{const v=[...MustaMapa.vizinhas(n)];if(C.PEQUENA_COM_4&&n>=12&&n<=29){const c=(n-12)%3;[c>0?n-1:0,c<2?n+1:0].forEach(k=>{if(k&&peq(k)!==peq(n)&&!v.includes(k))v.push(k)})}return v};
+  const vale=ch=>{if(!certo(capDe(ch)))return false;const p=ch.filter(peq).length;if(ch.length>1&&p&&capDe(ch)!==6)return false;if(p&&ch.length>1&&ch.length-p>0&&!C.PEQUENA_COM_4)return false;if(!C.PEQUENAS_EM_COLUNA&&p>1)return false;return true};
+  for(const n of MustaMapa.NUMS){if(!livre(n))continue;const add=ch=>{if(vale(ch))out.set([...ch].sort((x,y)=>x-y).join(','),ch)};add([n]);
     if(!C.JUNTAR_LADO)continue;
-    for(const k of MustaMapa.vizinhas(n)){if(!livre(k))continue;add([n,k]);for(const j of MustaMapa.vizinhas(k)){if(j!==n&&livre(j)&&!MustaMapa.vizinhas(n).includes(j))add([n,k,j])}}}
+    for(const k of viz(n)){if(!livre(k))continue;add([n,k]);for(const j of viz(k)){if(j!==n&&livre(j)&&!viz(n).includes(j))add([n,k,j])}}}
   return [...out.values()]}
 let CB=[];
 const pref=()=>R.p>GRANDE||!CB.length;
