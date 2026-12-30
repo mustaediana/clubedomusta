@@ -227,17 +227,17 @@ const resumo=m=>{const vv=V.filter(v=>v.membro===m.id),vs=vv.map(v=>v.data).sort
   return{n:vs.length,ult:vs.at(-1)||'',hojeJa:vs.includes(hoje()),gasto:g,ticket:cv?g/cv:0,aniv:vv.filter(v=>perto(v.data,m.aniv)).length}};
 const R$=v=>(+v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 let PR=null;
-// quantos prêmios o cliente ganhou e ainda não recebeu
-const aReceber=(m,n=resumo(m).n)=>{const k=+CFG.premio_cada;if(!(k>0)||!n)return 0;return PR?Math.max(0,Math.floor(n/k)-PR.filter(x=>x.membro===m.id).length):n%k===0?1:0};
+// quantos prêmios o cliente ganhou e ainda não recebeu. O prêmio vale na visita seguinte: a visita de hoje não conta aqui.
+const aReceber=m=>{const k=+CFG.premio_cada,x=resumo(m),n=x.n-(x.hojeJa?1:0);if(!(k>0)||!n)return 0;return PR?Math.max(0,Math.floor(n/k)-PR.filter(x=>x.membro===m.id).length):n%k===0?1:0};
 const temPremio=z=>{const m=M.find(x=>x.zap===dig(z));return !!m&&aReceber(m)>0};
 const semAc=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 
-function linha(m){const r=resumo(m),k=+CFG.premio_cada,g=aReceber(m,r.n),dado=PR&&PR.filter(x=>x.membro===m.id).sort((a,b)=>b.id-a.id)[0];
-  return `<li><div><div class="nm">${esc(m.nome)} ${g?`<span class="badge">Ganhou ${esc(CFG.premio||'o prêmio')}${g>1?` (${g} vezes)`:''}</span>`:''}</div>
+function linha(m){const r=resumo(m),k=+CFG.premio_cada,g=aReceber(m),prox=k>0&&r.hojeJa&&r.n%k===0,dado=PR&&PR.filter(x=>x.membro===m.id).sort((a,b)=>b.id-a.id)[0];
+  return `<li><div><div class="nm">${esc(m.nome)} ${g?`<span class="badge">Ganhou ${esc(CFG.premio||'o prêmio')}${g>1?` (${g} vezes)`:''}</span>`:''}${prox?`<span class="badge">Na próxima visita, ganha ${esc(CFG.premio||'o prêmio')}</span>`:''}</div>
   <div class="sm">${esc(fone(m.zap))} · ${r.n} visita${r.n===1?'':'s'}${r.ult?' · última '+br(r.ult):''}${r.gasto?' · gastou '+R$(r.gasto):''}${k>0?` · faltam ${k-(r.n%k)} p/ prêmio`:''}</div>${dado?`<div class="sm">Prêmio entregue em ${br(dado.data)}${dado.data===hoje()?` <button type="button" class="ghost" data-pdesf="${dado.id}">Desfazer entrega</button>`:''}</div>`:''}</div>
   ${g&&PR?`<button type="button" data-pent="${esc(m.id)}">Prêmio entregue</button>`:''}
   ${r.hojeJa?`<div class="row"><span class="badge" style="background:var(--ok);color:#fff">Visita de hoje marcada</span><button class="ghost" data-desf="${esc(m.id)}">Desfazer</button></div>`:`<button class="y" data-abre="${esc(m.id)}">+ Visita hoje</button>`}
-  <form class="vform hidden" id="vf_${esc(m.id)}" data-m="${esc(m.id)}"><div class="vgrid"><label>Nº da comanda<input name="comanda" inputmode="numeric" required></label><label>Valor da conta (R$)<input name="valor" inputmode="decimal" placeholder="0,00" required></label><label>Pessoas na mesa<input name="pessoas" type="number" min="1" max="40" value="2" required></label></div><p class="sm vcalc">Mínimo de ${real(MIN())} por pessoa.</p><button class="y" type="submit">Confirmar visita</button></form></li>`}
+  <form class="vform hidden" id="vf_${esc(m.id)}" data-m="${esc(m.id)}"><div class="vgrid"><label>Nº da comanda<input name="comanda" inputmode="numeric" required></label><label>Valor sem os 10% (R$)<input name="valor" inputmode="decimal" placeholder="0,00" required></label><label>Pessoas na mesa<input name="pessoas" type="number" min="1" max="40" value="2" required></label></div><p class="sm vcalc">Mínimo de ${real(MIN())} por pessoa.</p><button class="y" type="submit">Confirmar visita</button></form></li>`}
 const MIN=()=>+(CFG.minimo_pessoa||150);
 const real=v=>(+v).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 // Lê 350,50 e 350.50 como o mesmo valor; 1.250 e 1.250,00 são mil duzentos e cinquenta. Não entendeu = 0.
@@ -248,11 +248,11 @@ const num=v=>{let t=String(v||'').replace(/R\$|\s/g,'');const c=t.lastIndexOf(',
   return/^\d+(\.\d{0,2})?$/.test(t)?+t:0};
 function vcalc(f){const v=num(f.valor.value),p=+f.pessoas.value||0,el=f.querySelector('.vcalc'),b=f.querySelector('button');
   if(!v||!p){const ruim=!v&&f.valor.value.trim();el.className=ruim?'vcalc msg bad':'sm vcalc';el.textContent=ruim?'Não entendi o valor. Escreva assim: 350,50':`Mínimo de ${real(MIN())} por pessoa.`;b.disabled=true;return}
-  const pp=v/p,ok=pp>=MIN();el.className='vcalc msg '+(ok?'ok':'bad');const conta=`Conta de ${real(v)}, ${p} pessoa${p>1?'s':''}: ${real(pp)} por pessoa.`;el.textContent=ok?`${conta} Pode marcar a visita.`:`${conta} Abaixo do mínimo de ${real(MIN())}: não conta como visita.`;b.disabled=!ok||!f.comanda.value.trim()}
+  const pp=v/p,ok=pp>=MIN();el.className='vcalc msg '+(ok?'ok':'bad');const conta=`Conta de ${real(v)} sem os 10%, ${p} pessoa${p>1?'s':''}: ${real(pp)} por pessoa.`;el.textContent=ok?`${conta} Pode marcar a visita.`:`${conta} Abaixo do mínimo de ${real(MIN())}: não conta como visita.`;b.disabled=!ok||!f.comanda.value.trim()}
 document.addEventListener('input',e=>{const f=e.target.closest('.vform');if(f)vcalc(f)});
 document.addEventListener('submit',async e=>{const f=e.target.closest('.vform');if(!f)return;e.preventDefault();vcalc(f);const b=f.querySelector('button');if(b.disabled)return;b.disabled=true;
   const{error}=await sb.from('visitas').insert({membro:f.dataset.m,data:hoje(),comanda:f.comanda.value.trim(),valor:num(f.valor.value),pessoas:+f.pessoas.value});
-  if(error){const el=f.querySelector('.vcalc');el.className='vcalc msg bad';el.textContent=/minimo/.test(error.message)?`Abaixo do mínimo de ${real(MIN())} por pessoa.`:/duplicate|unique/.test(error.message)?'A visita de hoje já foi marcada.':'Não salvou. Tente de novo.';b.disabled=false;return}
+  if(error){const el=f.querySelector('.vcalc');el.className='vcalc msg bad';el.textContent=/minimo/.test(error.message)?`Abaixo do mínimo de ${real(MIN())} por pessoa.`:/usada/.test(error.message)?'Essa comanda já valeu visita para outro cliente hoje. É uma por mesa.':/duplicate|unique/.test(error.message)?'A visita de hoje já foi marcada.':'Não salvou. Tente de novo.';b.disabled=false;return}
   await carregar()});
 function mesa(){const q=semAc($('busca').value.trim()),qd=dig(q);
   if(!q){$('achados').innerHTML='';return}
