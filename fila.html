@@ -7,31 +7,55 @@
 <meta name="description" content="Entre na fila do Musta pelo celular e acompanhe a sua vez.">
 <meta name="theme-color" content="#FDC51C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
 <style>
-body{background:var(--y)}
-main{max-width:480px;margin:0 auto;padding:20px 18px 40px;min-height:100dvh;display:flex;flex-direction:column}
-.logo{height:64px;width:auto;align-self:center;margin:4px 0 16px}
-h1{font-size:clamp(46px,14vw,60px)}.lead{font-size:18px;margin:8px 0 20px}
-.cx{background:#fff;border-radius:22px;padding:22px 20px}
-.stepper{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:4px 0 14px}
-.stepper button{width:64px;height:64px;border-radius:50%;font-size:32px;padding:0}
-.stepper output{font:800 72px/1 "Barlow Condensed",sans-serif;text-align:center;flex:1}
-.cx label:first-child{margin-top:0}.go{width:100%;margin-top:18px;min-height:60px;font-size:20px}
-.pos{font:800 128px/1 "Barlow Condensed",sans-serif;margin:8px 0 0}.cen{text-align:center}.cen p{margin:0}
-.prox{font:800 52px/1.02 "Barlow Condensed",sans-serif;margin:18px 0 10px}
-.nota{margin-top:18px!important;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:16px}
-.ch{background:var(--k);color:#fff;border-radius:22px;padding:34px 20px;text-align:center}.ch h1{color:var(--y)}.ch .ms{font:800 104px/1 "Barlow Condensed",sans-serif;color:var(--y);margin:16px 0 4px}.ch p{margin:0;font-size:19px}
-.links{display:grid;gap:10px;margin-top:16px}.links .ghost{background:transparent}
-.cb{margin-top:16px}.cb h2{font-size:32px}.cb p{margin:6px 0 12px}
-.pr{background:var(--k);color:#fff;border-radius:22px;padding:24px 20px;text-align:center;margin-top:16px}.pr b{display:block;font:800 40px/1.05 "Barlow Condensed",sans-serif;color:var(--y)}.pr p{margin:10px 0 0;font-size:19px}.pr .oq{font-weight:700;font-size:22px}
-.ch+.pr{background:#fff;color:inherit}.ch+.pr b{color:inherit}
+/* Mesma linguagem da página inicial: Poppins leve, branco sobre amarelo, bigode ao fundo e círculo amarelo com ícone fino. */
+html{background:var(--y)}
+body{background:none;font:400 16px/1.55 Poppins,system-ui,sans-serif;min-height:100dvh}
+h1,h2{font-family:inherit;font-weight:600;line-height:1.25;letter-spacing:-.01em;text-wrap:balance}
+.desenho{position:fixed;inset:0;z-index:-1;overflow:hidden;color:#F9BC0C}
+.desenho svg{position:absolute;width:560px;height:210px;fill:currentColor}
+.desenho svg:nth-child(1){top:-3%;left:-190px;rotate:-14deg}
+.desenho svg:nth-child(2){top:42%;right:-260px;rotate:12deg}
+.desenho svg:nth-child(3){bottom:-4%;left:-150px;rotate:-8deg}
+main{max-width:460px;margin:0 auto;padding:28px 18px 32px;min-height:100dvh;display:flex;flex-direction:column}
+.logo{height:46px;width:auto;align-self:center;margin:0 0 26px}
+h1{font-size:26px;text-align:center}.lead{font-size:16px;margin:6px 0 20px;text-align:center;text-wrap:balance}
+.cx{background:#fff;border-radius:28px;padding:26px 22px}
+.cx p,.cen{text-wrap:pretty}
+label{font-weight:500;font-size:15px;margin:16px 0 6px}
+input,select{border-width:1px;border-radius:16px;min-height:52px}
+button,.btn{font-weight:500;border-radius:28px;min-height:54px}
+.ghost{border:1px solid rgba(20,19,16,.4)}
+.msg{font-weight:500;font-size:15px}.msg:empty{display:none}
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:4px 0 10px}
+.stepper button{width:54px;height:54px;border-radius:50%;font-size:26px;font-weight:400;padding:0;background:#fff;color:var(--k);border:1px solid var(--k)}
+.stepper button:disabled{opacity:.3}
+.stepper output{font-size:48px;font-weight:500;line-height:1.1;text-align:center;flex:1}
+.cx label:first-child{margin-top:0;text-align:center}.go{width:100%;margin-top:22px}
+.cen{text-align:center}.cen p{margin:0}
+.ola{color:var(--mute);font-size:15px}
+.pos{font-size:64px;font-weight:500;line-height:1.1;margin:10px 0 0}
+.prox{font-size:26px;font-weight:600;line-height:1.25;margin:10px 0 6px}
+.nota{margin-top:20px!important;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.fica{margin:18px 8px 0;font-size:15px;font-weight:500}
+.ic{width:52px;height:52px;border-radius:50%;background:var(--y);display:grid;place-items:center;margin:0 auto 14px}
+.ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ch{background:#fff;border-radius:28px;padding:28px 22px 30px;text-align:center}.ch .ms{font-size:clamp(48px,17vw,68px);font-weight:600;line-height:1.1;letter-spacing:-.02em;margin:8px 0 10px}.ch p{margin:0;text-wrap:balance}
+.links{display:grid;gap:10px;margin-top:18px}.links .ghost{background:transparent}.links .btn{background:#fff;color:var(--k)}
+.cb{margin-top:18px}.cb h2{font-size:19px}.cb p{margin:8px 0 0;font-size:15px}.cb .two{margin-top:16px}
+.pr{background:#fff;border-radius:28px;padding:22px 22px 24px;text-align:center;margin-top:14px}
+.pr b{display:block;font-weight:600;font-size:18px;line-height:1.35;text-wrap:balance}.pr p{margin:4px 0 0;text-wrap:balance}
+.pr .peq{color:var(--mute);font-size:14px;margin-top:12px}
+.rod{margin:auto 0 0;padding-top:28px;font-size:13px;text-align:center;text-wrap:balance}
 .hidden{display:none!important}
-.rod{margin:auto 0 0;padding-top:24px;font-size:14px;text-align:center}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bg" viewBox="0 0 64 24"><path fill="currentColor" d="M32 9c-3-6-10-8-15-5-4 2-6 6-11 6-3 0-5-2-6-3 0 6 5 12 13 12 9 0 14-5 19-8 5 3 10 8 19 8 8 0 13-6 13-12-1 1-3 3-6 3-5 0-7-4-11-6-5-3-12-1-15 5z"/></symbol></svg>
+<div class="desenho" aria-hidden="true"><svg><use href="#bg"/></svg><svg><use href="#bg"/></svg><svg><use href="#bg"/></svg></div>
 <main>
 <img class="logo" src="img/logo-preto.png" alt="Musta">
 <div id="t_carrega" class="cx cen"><p id="cg">Abrindo a fila...</p></div>
@@ -51,12 +75,12 @@ h1{font-size:clamp(46px,14vw,60px)}.lead{font-size:18px;margin:8px 0 20px}
 </form>
 
 <div id="t_vez" class="hidden">
-  <div class="cx cen" aria-live="polite"><p id="ola" style="font-weight:600"></p><div id="pos"></div>
+  <div class="cx cen" aria-live="polite"><p id="ola" class="ola"></p><div id="pos"></div>
     <p class="nota">A ordem é por chegada e pelo tamanho da mesa. Por isso, um grupo menor ou maior que o seu pode entrar antes.</p></div>
-  <p class="cen" style="margin:16px 0 0;font-weight:600">Deixe esta tela aberta e fique por perto. Ela avisa quando a sua mesa estiver pronta.</p>
-  <form id="cb" class="cx cb hidden" novalidate><h2>Clube do Musta</h2><p><b>Já é do Clube?</b> Diga o seu aniversário e veja se tem prêmio para retirar hoje.</p><p><b>Ainda não é?</b> É grátis: tem prêmio pelas suas visitas e presente no aniversário.</p>
+  <p class="cen fica">Deixe esta tela aberta e fique por perto. Ela avisa quando a sua mesa estiver pronta.</p>
+  <form id="cb" class="cx cb hidden" novalidate><h2>Clube do Musta</h2><p><span style="font-weight:500">Já é do Clube?</span> Diga o seu aniversário e veja se tem prêmio para retirar hoje.</p><p><span style="font-weight:500">Ainda não é?</span> É grátis: tem prêmio pelas suas visitas e presente no aniversário.</p>
     <div class="two"><select id="cd" aria-label="Dia"><option value="">Dia</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option></select><select id="cm" aria-label="Mês"><option value="">Mês</option><option value="01">jan</option><option value="02">fev</option><option value="03">mar</option><option value="04">abr</option><option value="05">mai</option><option value="06">jun</option><option value="07">jul</option><option value="08">ago</option><option value="09">set</option><option value="10">out</option><option value="11">nov</option><option value="12">dez</option></select></div><button class="y" style="width:100%;margin-top:12px">Continuar</button><p class="sm" style="margin-top:10px">Ao entrar, você aceita receber avisos do Clube no WhatsApp.</p><div id="cbm" class="msg bad" role="alert"></div></form>
-  <p id="cbok" class="cx cen hidden" style="margin:16px 0 0;font-weight:600" role="status"></p>
+  <p id="cbok" class="cx cen hidden" style="margin-top:14px;font-size:15px" role="status"></p>
   <div class="links"><a class="btn" href="cardapio.html#bar-da-fila">Pedir no Bar da Fila</a><button type="button" class="ghost sai">Sair da fila</button></div>
 </div>
 
@@ -64,7 +88,7 @@ h1{font-size:clamp(46px,14vw,60px)}.lead{font-size:18px;margin:8px 0 20px}
 
 <div id="t_fim" class="hidden"><h1 id="fimt"></h1><p class="lead" id="fimp"></p><div class="links"><a class="btn" href="cardapio.html">Ver o cardápio</a><button type="button" class="ghost" id="denovo">Entrar na fila de novo</button></div></div>
 
-<div id="pr" class="pr hidden" role="status"><b>Você tem um prêmio para retirar hoje!</b><p class="oq" id="prt"></p><p>Quando sentar, fale para a nossa equipe que você é do Clube. Vale um prêmio por mesa.</p></div>
+<div id="pr" class="pr hidden" role="status"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7C9 7 7 6 7 4.500S9 2.500 10 3.500 12 7 12 7s1-2.500 2-3.500 3-.5 3 1S15 7 12 7z"/></svg></div><b>Você tem um prêmio para retirar hoje!</b><p id="prt"></p><p class="peq">Quando sentar, fale para a nossa equipe que você é do Clube. Vale um prêmio por mesa.</p></div>
 
 <p class="rod">Seu nome e WhatsApp são usados só para a fila de hoje, a não ser que você entre no Clube.</p>
 </main>
@@ -106,10 +130,10 @@ async function olha(){
   if(data.status==='sentou')return fim('Bom apetite!','Que bom ter vocês aqui.',true);
   if(data.status==='desistiu')return fim('Você saiu da fila','Se mudar de ideia, é só entrar de novo.');
   if(data.status==='chamado'){const m=[...(data.mesas||[])].sort((a,b)=>a-b).map(pad);
-    $('ms').textContent=m.length?(m.length>1?'Mesas ':'Mesa ')+m.join(' + '):'';$('ms').style.fontSize=m.length>1?'60px':'';$('chn').textContent=`${pri(data.nome)}, venha até o portão e fale o seu nome.`;
+    $('ms').textContent=m.length?(m.length>1?'Mesas ':'Mesa ')+m.join(' + '):'';$('ms').style.fontSize=m.length>2?'34px':m.length>1?'44px':'';$('chn').textContent=`${pri(data.nome)}, venha até o portão e fale o seu nome.`;
     if(tela!=='ch'){document.title='Sua mesa está pronta!';mostra('ch');toca()}return}
   document.title='Fila do Musta';$('ola').textContent=`Oi, ${pri(data.nome)}! Mesa para ${data.pessoas} ${data.pessoas>1?'pessoas':'pessoa'}.`;
-  $('pos').innerHTML=data.frente?`<div class="pos">${+data.frente}</div><p style="font-weight:600;font-size:19px">${data.frente===1?'grupo na sua frente':'grupos na sua frente'}</p>`:'<div class="prox">Você é o próximo!</div><p>Assim que liberar uma mesa do seu tamanho, é a sua vez.</p>';
+  $('pos').innerHTML=data.frente?`<div class="pos">${+data.frente}</div><p style="font-weight:500">${data.frente===1?'grupo na sua frente':'grupos na sua frente'}</p>`:'<div class="prox">Você é o próximo!</div><p>Assim que liberar uma mesa do seu tamanho, é a sua vez.</p>';
   if(visto!==id){const a=aniv();visto=id;vePremio(id,a).then(r=>{if(r&&r.erro)visto=null;else if(a&&!r){ls.set('musta_aniv',null);convite()}})}
   mostra('vez');acorda()}
 $('t_form').addEventListener('submit',async e=>{e.preventDefault();const m=$('msg');m.textContent='';
