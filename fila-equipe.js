@@ -64,6 +64,8 @@ function topo(){const e=esperando(),ab=aberta();
   $('fq_st').textContent=ab?'Fila aberta':'Fila fechada';$('fq_st').className='fq-st'+(ab?' on':'');
   $('fq_qr').textContent=ab?'Mostrar QR Code':'Abrir a fila e mostrar o QR Code';$('fq_fecha').classList.toggle('hidden',!ab)}
 
+// Aviso do prêmio no WhatsApp do próprio cliente: só ele recebe, mesmo que outra pessoa tenha digitado o número.
+const zapPremio=(z,nome)=>C.CLUBE_NA_FILA!==false&&z&&temPremio(z)?`<a class="btn ghost" href="https://wa.me/55${esc(z)}?text=${encodeURIComponent(`Oi, ${pri(nome)}! Você tem um prêmio do Clube do Musta para retirar hoje: ${premioTxt()}. Quando sentar, fale para a nossa equipe.`)}" target="_blank" rel="noopener">Avisar do prêmio</a>`:'';
 function agora(){const e=esperando().filter(f=>!f.mesas.length),s=sugere(livres(),e,opt()),el=$('fq_agora'),L=lug();
   if(!s.sugestoes.length&&!s.semGente.length){el.innerHTML=`<p class="fq-vazio">Quando uma mesa liberar, toque nela no mapa. Eu mostro aqui quem é o próximo que cabe nela.</p>`;return}
   const pos=new Map(esperando().map((f,i)=>[f.id,i+1]));
@@ -82,7 +84,7 @@ function chama(){const c=chamados();$('fq_chb').classList.toggle('hidden',!c.len
 
 function filaL(){const e=esperando();
   $('fq_l').innerHTML=e.length?e.map((f,i)=>{const ab=abertaDe===f.id;return `<li><button type="button" class="fq-linha" data-fq="abre" data-id="${f.id}" aria-expanded="${ab}"><span class="fq-pos">${i+1}</span><span class="fq-quem"><span class="nm">${esc(f.nome)}</span>${selo(f.zap)}<span class="sm">${espera(f.min)}${f.origem==='site'?', entrou pelo site':f.origem==='equipe'?', sem celular':''}${f.zap&&membros().some(m=>m.zap===f.zap)?', do Clube':''}${f.mesas.length?`, <b>${lista(f.mesas)} guardada${f.mesas.length>1?'s':''}</b>`:''}</span></span><span class="fq-pes" aria-label="${pes(f.pessoas)}">${f.pessoas}<small>${f.pessoas>1?'pessoas':'pessoa'}</small></span></button>
-    ${ab?`<div class="fq-bt"><span class="fq-pm"><button type="button" data-fq="menos" data-id="${f.id}" aria-label="Menos uma pessoa">−</button><b>${f.pessoas}</b><button type="button" data-fq="mais" data-id="${f.id}" aria-label="Mais uma pessoa">+</button></span><button type="button" class="y" data-fq="pick" data-id="${f.id}">Escolher mesa</button><button type="button" class="ghost" data-fq="desistiu" data-id="${f.id}">Desistiu</button>${f.zap?`<span class="sm">${esc(fone(f.zap))}</span>`:''}</div>`:''}</li>`}).join(''):'<li class="fq-vazio">Ninguém na fila.</li>'}
+    ${ab?`<div class="fq-bt"><span class="fq-pm"><button type="button" data-fq="menos" data-id="${f.id}" aria-label="Menos uma pessoa">−</button><b>${f.pessoas}</b><button type="button" data-fq="mais" data-id="${f.id}" aria-label="Mais uma pessoa">+</button></span><button type="button" class="y" data-fq="pick" data-id="${f.id}">Escolher mesa</button><button type="button" class="ghost" data-fq="desistiu" data-id="${f.id}">Desistiu</button>${zapPremio(f.zap,f.nome)}${f.zap?`<span class="sm">${esc(fone(f.zap))}</span>`:''}</div>`:''}</li>`}).join(''):'<li class="fq-vazio">Ninguém na fila.</li>'}
 
 function mapa(){const p=presas(PICK&&PICK.id),lv=new Set(livres()),L=lug(),oc=new Map([...p].map(([n,f])=>[n,pri(f.nome)]));RESV.forEach((r,n)=>{if(!oc.has(n))oc.set(n,'reserva de '+pri(r.nome))});
   MustaMapa.render($('fq_mapa'),{modo:'equipe',fila:true,lugares:L,fora:new Set(),ocupadas:oc,verdes:lv,sel:PICK?PICK.sel:new Set(),onTap:toca});
@@ -125,7 +127,7 @@ $('fq_fecha').onclick=()=>abre(false);
 $('fq_sem').onclick=()=>{const f=$('fq_form');f.classList.toggle('hidden');if(!f.classList.contains('hidden'))$('fq_fn').focus()};
 // Cadastro no portão: põe na fila ou senta direto. O Clube só entra se o cliente disser que quer.
 // Digitou o WhatsApp de quem já é do Clube: avisa a recepção, com o prêmio se houver.
-$('fq_fz').oninput=()=>{const z=dig($('fq_fz').value),m=z.length>=10&&membros().find(x=>x.zap===z);$('fq_cli').innerHTML=m?`${esc(pri(m.nome))} já é do Clube. ${selo(z)}`:''};
+$('fq_fz').oninput=()=>{const z=dig($('fq_fz').value),m=z.length>=10&&membros().find(x=>x.zap===z);$('fq_cli').innerHTML=m?`${esc(pri(m.nome))} já é do Clube. ${selo(z)} ${zapPremio(z,m.nome)}`:''};
 $('fq_fc').onchange=()=>$('fq_niv').classList.toggle('hidden',!$('fq_fc').checked);
 function lido(){const z=dig($('fq_fz').value),nome=$('fq_fn').value.trim(),clube=$('fq_fc').checked,d=$('fq_fd').value,m=$('fq_fm').value;
   if(nome.length<2)return aviso('Escreva o nome.',true);

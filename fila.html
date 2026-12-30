@@ -25,6 +25,8 @@ h1{font-size:clamp(46px,14vw,60px)}.lead{font-size:18px;margin:8px 0 20px}
 .ch{background:var(--k);color:#fff;border-radius:22px;padding:34px 20px;text-align:center}.ch h1{color:var(--y)}.ch .ms{font:800 104px/1 "Barlow Condensed",sans-serif;color:var(--y);margin:16px 0 4px}.ch p{margin:0;font-size:19px}
 .links{display:grid;gap:10px;margin-top:16px}.links .ghost{background:transparent}
 .cb{margin-top:16px}.cb h2{font-size:32px}.cb p{margin:6px 0 12px}
+.pr{background:var(--k);color:#fff;border-radius:22px;padding:24px 20px;text-align:center;margin-top:16px}.pr b{display:block;font:800 40px/1.05 "Barlow Condensed",sans-serif;color:var(--y)}.pr p{margin:10px 0 0;font-size:19px}.pr .oq{font-weight:700;font-size:22px}
+.ch+.pr{background:#fff;color:inherit}.ch+.pr b{color:inherit}
 .hidden{display:none!important}
 .rod{margin:auto 0 0;padding-top:24px;font-size:14px;text-align:center}
 </style>
@@ -52,8 +54,8 @@ h1{font-size:clamp(46px,14vw,60px)}.lead{font-size:18px;margin:8px 0 20px}
   <div class="cx cen" aria-live="polite"><p id="ola" style="font-weight:600"></p><div id="pos"></div>
     <p class="nota">A ordem é por chegada e pelo tamanho da mesa. Por isso, um grupo menor ou maior que o seu pode entrar antes.</p></div>
   <p class="cen" style="margin:16px 0 0;font-weight:600">Deixe esta tela aberta e fique por perto. Ela avisa quando a sua mesa estiver pronta.</p>
-  <form id="cb" class="cx cb hidden" novalidate><h2>Entre no Clube do Musta</h2><p>É grátis: tem prêmio pelas suas visitas e presente no aniversário. Só falta a data do seu aniversário.</p>
-    <div class="two"><select id="cd" aria-label="Dia"><option value="">Dia</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option></select><select id="cm" aria-label="Mês"><option value="">Mês</option><option value="01">jan</option><option value="02">fev</option><option value="03">mar</option><option value="04">abr</option><option value="05">mai</option><option value="06">jun</option><option value="07">jul</option><option value="08">ago</option><option value="09">set</option><option value="10">out</option><option value="11">nov</option><option value="12">dez</option></select></div><button class="y" style="width:100%;margin-top:12px">Quero entrar no Clube</button><p class="sm" style="margin-top:10px">Ao entrar, você aceita receber avisos do Clube no WhatsApp.</p><div id="cbm" class="msg bad" role="alert"></div></form>
+  <form id="cb" class="cx cb hidden" novalidate><h2>Clube do Musta</h2><p><b>Já é do Clube?</b> Diga o seu aniversário e veja se tem prêmio para retirar hoje.</p><p><b>Ainda não é?</b> É grátis: tem prêmio pelas suas visitas e presente no aniversário.</p>
+    <div class="two"><select id="cd" aria-label="Dia"><option value="">Dia</option><option>01</option><option>02</option><option>03</option><option>04</option><option>05</option><option>06</option><option>07</option><option>08</option><option>09</option><option>10</option><option>11</option><option>12</option><option>13</option><option>14</option><option>15</option><option>16</option><option>17</option><option>18</option><option>19</option><option>20</option><option>21</option><option>22</option><option>23</option><option>24</option><option>25</option><option>26</option><option>27</option><option>28</option><option>29</option><option>30</option><option>31</option></select><select id="cm" aria-label="Mês"><option value="">Mês</option><option value="01">jan</option><option value="02">fev</option><option value="03">mar</option><option value="04">abr</option><option value="05">mai</option><option value="06">jun</option><option value="07">jul</option><option value="08">ago</option><option value="09">set</option><option value="10">out</option><option value="11">nov</option><option value="12">dez</option></select></div><button class="y" style="width:100%;margin-top:12px">Continuar</button><p class="sm" style="margin-top:10px">Ao entrar, você aceita receber avisos do Clube no WhatsApp.</p><div id="cbm" class="msg bad" role="alert"></div></form>
   <p id="cbok" class="cx cen hidden" style="margin:16px 0 0;font-weight:600" role="status"></p>
   <div class="links"><a class="btn" href="cardapio.html#bar-da-fila">Pedir no Bar da Fila</a><button type="button" class="ghost sai">Sair da fila</button></div>
 </div>
@@ -61,6 +63,8 @@ h1{font-size:clamp(46px,14vw,60px)}.lead{font-size:18px;margin:8px 0 20px}
 <div id="t_ch" class="hidden"><div class="ch" role="alert"><h1>Sua mesa está pronta!</h1><div class="ms" id="ms"></div><p id="chn"></p></div><div class="links"><button type="button" class="ghost sai">Não vou mais</button></div></div>
 
 <div id="t_fim" class="hidden"><h1 id="fimt"></h1><p class="lead" id="fimp"></p><div class="links"><a class="btn" href="cardapio.html">Ver o cardápio</a><button type="button" class="ghost" id="denovo">Entrar na fila de novo</button></div></div>
+
+<div id="pr" class="pr hidden" role="status"><b>Você tem um prêmio para retirar hoje!</b><p class="oq" id="prt"></p><p>Quando sentar, fale para a nossa equipe que você é do Clube. Vale um prêmio por mesa.</p></div>
 
 <p class="rod">Seu nome e WhatsApp são usados só para a fila de hoje, a não ser que você entre no Clube.</p>
 </main>
@@ -74,9 +78,15 @@ const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:
 const pri=s=>s.trim().split(/\s+/).slice(0,/^(fam[ií]lia|seu|dona|sr\.?|sra\.?|dr\.?|dra\.?)\s/i.test(s.trim())?2:1).join(' ');
 const origem=new URLSearchParams(location.search).get('de')==='site'?'site':'portao';
 let quem=null;try{quem=JSON.parse(ls.get('musta_fila_eu'))}catch(e){}
-const convite=()=>$('cb').classList.toggle('hidden',(window.MUSTA||{}).CLUBE_NA_FILA===false||!quem||ls.get('musta_clube')===quem.z);
+const convite=()=>$('cb').classList.toggle('hidden',!ligado||!quem||(ls.get('musta_clube')===quem.z&&!!aniv()));
+// Prêmio do Clube: só aparece para quem confirma o aniversário. O celular guarda a data e, na próxima visita, o aviso vem sozinho.
+const ligado=(window.MUSTA||{}).CLUBE_NA_FILA!==false;let premio=null,visto=null;
+const aniv=()=>{try{const a=JSON.parse(ls.get('musta_aniv'));return a&&quem&&a.z===quem.z?a:null}catch(e){return null}};
+const poePremio=()=>{const c=$('pr'),lugar={vez:'#t_vez .cx',ch:'#t_ch .ch',fim:'#fimp'}[tela];if(premio&&lugar&&(tela!=='fim'||fimBom))document.querySelector(lugar).after(c);c.classList.toggle('hidden',!premio||!lugar||(tela==='fim'&&!fimBom))};
+async function vePremio(f,a){if(!ligado||!f||!a)return null;const{data,error}=await sb.rpc('meu_premio',{p_id:f,p_dia:a.d,p_mes:a.m});if(error)return{erro:true};if(data){premio=data.premio||null;$('prt').textContent=premio||'';poePremio()}return data}
+let fimBom=false;
 let id=ls.get('musta_fila'),p=2,tela='carrega',som=null,trava=null;
-const mostra=t=>{if(t===tela)return;tela=t;['carrega','fechada','form','vez','ch','fim'].forEach(x=>$('t_'+x).classList.toggle('hidden',x!==t));scrollTo(0,0)};
+const mostra=t=>{if(t===tela)return;tela=t;['carrega','fechada','form','vez','ch','fim'].forEach(x=>$('t_'+x).classList.toggle('hidden',x!==t));poePremio();scrollTo(0,0)};
 const conta=()=>{$('num').textContent=p;$('menos').disabled=p<=1;$('mais').disabled=p>=40};
 $('menos').onclick=()=>{p=Math.max(1,p-1);conta()};$('mais').onclick=()=>{p=Math.min(40,p+1);conta()};conta();
 // o toque do cliente libera o som; a tela fica acesa quando o celular deixa
@@ -84,7 +94,7 @@ function prepara(){try{som=som||new (window.AudioContext||window.webkitAudioCont
 async function acorda(){try{if(id&&!trava&&navigator.wakeLock){trava=await navigator.wakeLock.request('screen');trava.addEventListener('release',()=>trava=null)}}catch(e){}}
 function toca(){try{navigator.vibrate&&navigator.vibrate([400,150,400,150,600])}catch(e){}
   if(!som)return;[0,.35,.7].forEach((t,i)=>{const o=som.createOscillator(),g=som.createGain(),a=som.currentTime+t;o.frequency.value=[660,880,1100][i];g.gain.setValueAtTime(.0001,a);g.gain.exponentialRampToValueAtTime(.4,a+.03);g.gain.exponentialRampToValueAtTime(.0001,a+.3);o.connect(g).connect(som.destination);o.start(a);o.stop(a+.32)})}
-function fim(t,x){ls.set('musta_fila',null);id=null;document.title='Fila do Musta';$('fimt').textContent=t;$('fimp').textContent=x;mostra('fim');if(trava)trava.release()}
+function fim(t,x,bom){fimBom=!!bom;ls.set('musta_fila',null);id=null;document.title='Fila do Musta';$('fimt').textContent=t;$('fimp').textContent=x;mostra('fim');if(trava)trava.release()}
 async function olha(){
   if(tela==='fim')return;
   if(!id){const{data,error}=await sb.rpc('fila_tamanho');if(id||tela==='fim')return;
@@ -93,13 +103,14 @@ async function olha(){
     mostra(data.aberta?'form':'fechada');return}
   const meu=id,{data,error}=await sb.rpc('minha_fila',{p_id:id});if(error||meu!==id)return;
   if(!data){ls.set('musta_fila',null);id=null;return olha()}
-  if(data.status==='sentou')return fim('Bom apetite!','Que bom ter vocês aqui.');
+  if(data.status==='sentou')return fim('Bom apetite!','Que bom ter vocês aqui.',true);
   if(data.status==='desistiu')return fim('Você saiu da fila','Se mudar de ideia, é só entrar de novo.');
   if(data.status==='chamado'){const m=[...(data.mesas||[])].sort((a,b)=>a-b).map(pad);
     $('ms').textContent=m.length?(m.length>1?'Mesas ':'Mesa ')+m.join(' + '):'';$('ms').style.fontSize=m.length>1?'60px':'';$('chn').textContent=`${pri(data.nome)}, venha até o portão e fale o seu nome.`;
     if(tela!=='ch'){document.title='Sua mesa está pronta!';mostra('ch');toca()}return}
   document.title='Fila do Musta';$('ola').textContent=`Oi, ${pri(data.nome)}! Mesa para ${data.pessoas} ${data.pessoas>1?'pessoas':'pessoa'}.`;
   $('pos').innerHTML=data.frente?`<div class="pos">${+data.frente}</div><p style="font-weight:600;font-size:19px">${data.frente===1?'grupo na sua frente':'grupos na sua frente'}</p>`:'<div class="prox">Você é o próximo!</div><p>Assim que liberar uma mesa do seu tamanho, é a sua vez.</p>';
+  if(visto!==id){const a=aniv();visto=id;vePremio(id,a).then(r=>{if(r&&r.erro)visto=null;else if(a&&!r){ls.set('musta_aniv',null);convite()}})}
   mostra('vez');acorda()}
 $('t_form').addEventListener('submit',async e=>{e.preventDefault();const m=$('msg');m.textContent='';
   if($('nome').value.trim().length<2){m.textContent='Escreva seu nome.';$('nome').focus();return}
@@ -117,8 +128,12 @@ $('cb').addEventListener('submit',async e=>{e.preventDefault();const m=$('cbm'),
   if(!d||!me){m.textContent='Escolha o dia e o mês do seu aniversário.';return}
   b.disabled=true;const{data,error}=await sb.rpc('entrar_clube',{p_nome:quem.n,p_zap:quem.z,p_dia:d,p_mes:me,p_aceita:true});b.disabled=false;
   if(error||!['ok','ja'].includes(data)){m.textContent='Não deu certo agora. Tente de novo.';return}
-  ls.set('musta_clube',quem.z);convite();$('cbok').textContent=data==='ok'?'Pronto, você é do Clube do Musta! Na hora da conta, fale o seu nome para marcar a visita.':'Você já é do Clube do Musta. Na hora da conta, fale o seu nome para marcar a visita.';$('cbok').classList.remove('hidden')});
-$('denovo').onclick=()=>{tela='';mostra('carrega');olha()};
+  if(data==='ja'){b.disabled=true;const r=await vePremio(id,{d,m:me});b.disabled=false;
+    if(r&&r.erro){m.textContent='Não deu certo agora. Tente de novo.';return}
+    if(!r){m.textContent='Não achamos o seu cadastro com essa data. Confira o dia e o mês ou fale com a equipe no portão.';return}}
+  ls.set('musta_clube',quem.z);ls.set('musta_aniv',JSON.stringify({z:quem.z,d,m:me}));convite();
+  $('cbok').textContent=data==='ok'?'Pronto, você é do Clube do Musta! Na hora da conta, fale o seu nome para marcar a visita.':premio?'Na hora da conta, fale o seu nome para marcar a visita.':'Você é do Clube do Musta. Ainda não tem prêmio para hoje. Na hora da conta, fale o seu nome para marcar a visita.';$('cbok').classList.remove('hidden')});
+$('denovo').onclick=()=>{premio=null;visto=null;$('cbok').classList.add('hidden');tela='';mostra('carrega');olha()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)olha()});
 convite();olha();setInterval(olha,8000);
 }

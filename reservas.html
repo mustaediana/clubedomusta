@@ -366,7 +366,7 @@ $('fvis').addEventListener('submit',async e=>{e.preventDefault();const r=$('vres
   const h=document.createElement('h3');h.style.fontSize='30px';h.textContent=`Oi, ${data.nome}!`;
   const p=document.createElement('p');p.textContent=`Você veio ${data.total} ${data.total==1?'vez':'vezes'} ao Musta, ${data.mes} neste mês.`;
   box.append(h,p);
-  if(data.premio_cada){const f=data.premio_cada-(data.total%data.premio_cada);const q=document.createElement('p');q.style.fontWeight='700';q.textContent=f===data.premio_cada&&data.total>0?`Você acabou de ganhar ${lc(data.premio)||'o prêmio'}! Fale com o garçom.`:`Faltam ${f} visita${f===1?'':'s'} para ganhar ${lc(data.premio)||'o prêmio'}.`;box.append(q)}
+  if(data.premio_cada){const f=data.premio_cada-(data.total%data.premio_cada);const q=document.createElement('p');q.style.fontWeight='700';q.textContent=f===data.premio_cada&&data.total>0?`Na sua próxima visita, você ganha ${lc(data.premio)||'o prêmio'}!`:`Faltam ${f} visita${f===1?'':'s'} para ganhar ${lc(data.premio)||'o prêmio'}.`;box.append(q)}
   r.append(box)});
 }
 </script>
